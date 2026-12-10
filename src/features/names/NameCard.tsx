@@ -11,7 +11,7 @@ import type { Origin, Meaning, Style } from "@/data/names"
  * color — so this stays a single constant burgundy-stroke glyph.
  */
 function MobileHeartGlyph() {
-  return <PhosphorIcon icon={Heart} size={16} color="#6f1e35" weight="regular" />
+  return <PhosphorIcon icon={Heart} size={16} color="#861b3b" weight="regular" />
 }
 
 export type NameCardData = {
@@ -38,7 +38,7 @@ const GENDER_LABEL: Record<"boy" | "girl" | "unisex", string> = {
 // made the desktop card read as a different product from mobile.
 function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#544245]">
+    <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#76676a]">
       {GENDER_LABEL[gender]}
     </span>
   )
@@ -52,7 +52,7 @@ function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
  */
 function TagDesktop({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#544245]">
+    <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#76676a]">
       {tag.label}
     </span>
   )
@@ -67,7 +67,7 @@ function TagDesktop({ tag }: { tag: CardTag }) {
  */
 function TagMobile({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-3 text-[13px] font-medium text-[#544245]">
+    <span className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-3 text-[13px] font-medium text-[#76676a]">
       {tag.label}
     </span>
   )
@@ -115,12 +115,12 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
       ------------------------------------------------------------------ */}
       <article className="flex w-full items-start justify-between gap-4 rounded-xl bg-white p-5 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
         <div className="flex min-w-0 flex-1 flex-col items-start text-right">
-          <p dir="auto" className="mb-1 w-full text-right font-sans text-[20px] font-semibold leading-7 text-[#6f1e35]">
+          <p dir="auto" className="mb-1 w-full text-right font-sans text-[20px] font-semibold leading-7 text-[#861b3b]">
             {name.text}
           </p>
 
           {name.meaningHe ? (
-            <p className="mb-3 font-sans text-[15px] leading-5 text-[#1d1b19]">
+            <p className="mb-3 font-sans text-[15px] leading-5 text-[#35252a]">
               {name.meaningHe}
               {name.meaningConfidence === "uncertain" ? (
                 <span className="me-1 opacity-70" title="מקור המשמעות אינו ודאי">
@@ -150,7 +150,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
           }}
           className={cn(
             "flex size-10 shrink-0 items-center justify-center rounded-full transition-colors",
-            favorited ? "bg-[#ffd9de]" : "bg-[#f8f3ee]",
+            favorited ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
           )}
         >
           <MobileHeartGlyph />

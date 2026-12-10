@@ -106,12 +106,12 @@ export function MobileNav({
                 <span
                   className={cn(
                     "flex size-11 shrink-0 items-center justify-center rounded-full",
-                    active ? "bg-[#ffd9de]" : "bg-[#f8f3ee]",
+                    active ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
                   )}
                 >
-                  <PhosphorIcon icon={category.icon} size={22} weight="duotone" color="#6f1e35" />
+                  <PhosphorIcon icon={category.icon} size={22} weight="duotone" color="#861b3b" />
                 </span>
-                <span className="min-w-0 truncate text-[21px] font-bold leading-7 text-[#6f1e35]">
+                <span className="min-w-0 truncate text-[21px] font-bold leading-7 text-[#861b3b]">
                   {category.label}
                 </span>
               </button>

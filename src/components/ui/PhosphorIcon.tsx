@@ -16,14 +16,14 @@ import type { Icon as PhosphorIconComponent, IconWeight } from "@phosphor-icons/
  * icon, "fill" only for an intentional selected/active state (a favorited
  * heart, a selected filter, the active nav item).
  *
- * Default color is the brief's primary icon color (#6F1E35); pass `color`
- * for the secondary (#544245) or muted (#877275) tone, or white when the
+ * Default color is the brief's primary icon color (#861b3b); pass `color`
+ * for the secondary (#76676a) or muted (#76676a) tone, or white when the
  * icon sits on a solid dark/burgundy chip background.
  */
 export function Icon({
   icon: IconComponent,
   size = 20,
-  color = "#6f1e35",
+  color = "#861b3b",
   weight = "regular",
   className,
 }: {

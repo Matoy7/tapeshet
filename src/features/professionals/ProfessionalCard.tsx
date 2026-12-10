@@ -9,7 +9,7 @@ function Tag({ label, size = "sm" }: { label: string; size?: "sm" | "md" }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] font-medium text-[#544245]",
+        "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] font-medium text-[#76676a]",
         size === "md" ? "h-7 px-3 text-[13px]" : "h-6 px-2.5 text-caption",
       )}
     >
@@ -20,13 +20,13 @@ function Tag({ label, size = "sm" }: { label: string; size?: "sm" | "md" }) {
 
 function RatingRow({ rating, reviewCount }: { rating: number | null; reviewCount: number }) {
   if (rating === null) {
-    return <p className="text-[13px] text-[#877275]">אין עדיין דירוגים</p>
+    return <p className="text-[13px] text-[#76676a]">אין עדיין דירוגים</p>
   }
   return (
-    <p className="flex items-center gap-1 text-[13px] font-medium text-[#1d1b19]">
+    <p className="flex items-center gap-1 text-[13px] font-medium text-[#35252a]">
       <PhosphorIcon icon={Star} size={14} color="#f0a63a" weight="fill" />
       <span>{rating.toFixed(1)}</span>
-      <span className="text-[#877275]">· {reviewCount} דירוגים</span>
+      <span className="text-[#76676a]">· {reviewCount} דירוגים</span>
     </p>
   )
 }
@@ -60,7 +60,7 @@ export function ShowPhoneButton({
         href={`tel:${phone}`}
         dir="ltr"
         className={cn(
-          "flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#ffd9de] text-[15px] font-bold text-[#6f1e35]",
+          "flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#fce8ed] text-[15px] font-bold text-[#861b3b]",
           hoverEffect && "transition-opacity hover:opacity-90",
           className,
         )}
@@ -75,12 +75,12 @@ export function ShowPhoneButton({
       type="button"
       onClick={() => setRevealed(true)}
       className={cn(
-        "flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#ffd9de] text-[15px] font-bold text-[#6f1e35]",
+        "flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#fce8ed] text-[15px] font-bold text-[#861b3b]",
         hoverEffect && "transition-opacity hover:opacity-90",
         className,
       )}
     >
-      <PhosphorIcon icon={Phone} size={15} color="#6f1e35" weight="fill" />
+      <PhosphorIcon icon={Phone} size={15} color="#861b3b" weight="fill" />
       הצגת מספר
     </button>
   )
@@ -130,8 +130,8 @@ export function ProfessionalCard({
           )}
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[17px] font-bold leading-6 text-[#6f1e35]">{p.name}</p>
-            <p className="truncate text-[13px] leading-[18px] text-[#8a5a63]">{p.title}</p>
+            <p className="truncate text-[17px] font-bold leading-6 text-[#861b3b]">{p.name}</p>
+            <p className="truncate text-[13px] leading-[18px] text-[#76676a]">{p.title}</p>
           </div>
 
           <button
@@ -141,17 +141,17 @@ export function ProfessionalCard({
             onClick={() => onToggleFavorite(p.id)}
             className={cn(
               "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors",
-              favorited ? "bg-[#ffd9de]" : "bg-[#f8f3ee]",
+              favorited ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
             )}
           >
-            <PhosphorIcon icon={Heart} size={16} color="#6f1e35" weight={favorited ? "fill" : "regular"} />
+            <PhosphorIcon icon={Heart} size={16} color="#861b3b" weight={favorited ? "fill" : "regular"} />
           </button>
         </div>
 
         <RatingRow rating={p.rating} reviewCount={p.reviewCount} />
 
-        <p className="flex items-center gap-1 text-[13px] text-[#544245]">
-          <PhosphorIcon icon={MapPin} size={13} color="#877275" />
+        <p className="flex items-center gap-1 text-[13px] text-[#76676a]">
+          <PhosphorIcon icon={MapPin} size={13} color="#76676a" />
           {p.areaLabel}
         </p>
 
@@ -189,7 +189,7 @@ export function ProfessionalCard({
                   <p className="mt-0.5 truncate text-body-sm text-content-muted">{p.title}</p>
                 </div>
                 <p className="flex items-center gap-1 text-body-sm text-content-secondary">
-                  <PhosphorIcon icon={MapPin} size={13} color="#877275" />
+                  <PhosphorIcon icon={MapPin} size={13} color="#76676a" />
                   {p.areaLabel}
                 </p>
                 <RatingRow rating={p.rating} reviewCount={p.reviewCount} />
@@ -201,7 +201,7 @@ export function ProfessionalCard({
                 onClick={() => onToggleFavorite(p.id)}
                 className="shrink-0"
               >
-                <PhosphorIcon icon={Heart} size={18} color="#6f1e35" weight={favorited ? "fill" : "regular"} />
+                <PhosphorIcon icon={Heart} size={18} color="#861b3b" weight={favorited ? "fill" : "regular"} />
               </button>
             </div>
           ) : (
@@ -214,7 +214,7 @@ export function ProfessionalCard({
               onClick={() => onToggleFavorite(p.id)}
               className="shrink-0"
             >
-              <PhosphorIcon icon={Heart} size={18} color="#6f1e35" weight={favorited ? "fill" : "regular"} />
+              <PhosphorIcon icon={Heart} size={18} color="#861b3b" weight={favorited ? "fill" : "regular"} />
             </button>
             <div className="min-w-0 flex-1 text-right">
               <p className="truncate font-display text-card-title font-bold text-primary">{p.name}</p>
@@ -224,7 +224,7 @@ export function ProfessionalCard({
 
           <p className="flex items-center justify-end gap-1 text-body-sm text-content-secondary">
             {p.areaLabel}
-            <PhosphorIcon icon={MapPin} size={13} color="#877275" />
+            <PhosphorIcon icon={MapPin} size={13} color="#76676a" />
           </p>
 
           <div className="flex items-center justify-end gap-1">

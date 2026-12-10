@@ -48,14 +48,14 @@ export function Section({
                   screens' hero title — same DOM node, just different
                   text/size below sm:, so nothing about the desktop
                   heading's markup or styling changes. */}
-              <span className={mobileTitle ? "text-[26px] font-black leading-[34px] text-[#6f1e35] sm:hidden" : "sm:contents"}>
+              <span className={mobileTitle ? "text-[26px] font-black leading-[34px] text-[#861b3b] sm:hidden" : "sm:contents"}>
                 {mobileTitle ?? title}
               </span>
               <span className={mobileTitle ? "hidden sm:inline" : "sm:contents"}>{title}</span>
             </h2>
 
             {description ? (
-              <p className="mt-1 text-[14px] leading-[22px] text-[#544245] sm:mt-0 sm:hidden">{description}</p>
+              <p className="mt-1 text-[14px] leading-[22px] text-[#76676a] sm:mt-0 sm:hidden">{description}</p>
             ) : null}
             {description ? (
               <p className="hidden text-body-sm text-content-muted sm:block">{description}</p>

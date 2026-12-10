@@ -25,7 +25,7 @@ export function CategoryBarChart({ bars }: { bars: CategoryBar[] }) {
     <div className="flex flex-col gap-4">
       {bars.map((bar) => (
         <div key={bar.id} className="flex flex-col gap-2">
-          <span className="text-[14px] font-semibold leading-5 text-[#1d1b19]">{bar.label}</span>
+          <span className="text-[14px] font-semibold leading-5 text-[#35252a]">{bar.label}</span>
           {/* 24px pill track; the % sits inside the fill, white, at the
               fill's leading edge (left in RTL). The fill never shrinks below
               the width its own label needs (min-w), so even a low value

@@ -39,7 +39,7 @@ function Row({
         aria-hidden
         className={cn(
           "flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors",
-          checked ? "border-[#6f1e35] bg-[#6f1e35]" : "border-[#e0d5cd] bg-white",
+          checked ? "border-[#861b3b] bg-[#861b3b]" : "border-[#e0d5cd] bg-white",
         )}
       >
         {checked ? <PhosphorIcon icon={Check} size={10} color="white" weight="bold" /> : null}
@@ -47,7 +47,7 @@ function Row({
       <span
         className={cn(
           variant === "mobile" ? "text-[14px] leading-5" : "text-[15px] leading-5",
-          checked ? "text-[#877275] line-through" : "text-[#1d1b19]",
+          checked ? "text-[#76676a] line-through" : "text-[#35252a]",
         )}
       >
         {item.label}
@@ -106,7 +106,7 @@ export function ChecklistItemList({ items, checked, onToggle, variant }: Checkli
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-1 flex items-center gap-1 self-start text-[13px] font-medium text-[#6f1e35]/70"
+          className="mt-1 flex items-center gap-1 self-start text-[13px] font-medium text-[#861b3b]/70"
         >
           <span>{expanded ? "הצג פחות" : `הצג עוד ${remaining} פריטים`}</span>
           <PhosphorIcon

@@ -44,13 +44,13 @@ export function DesktopScreenHeader({ image, icon, title, subtitle, progressLabe
           </span>
         ) : null}
         <div className="min-w-0">
-          <h1 className="text-[26px] font-bold leading-[32px] text-[#6f1e35]">{title}</h1>
-          <p className="mt-0.5 text-[15px] leading-5 text-[#544245]">{subtitle}</p>
+          <h1 className="text-[26px] font-bold leading-[32px] text-[#861b3b]">{title}</h1>
+          <p className="mt-0.5 text-[15px] leading-5 text-[#76676a]">{subtitle}</p>
         </div>
       </div>
       {progressLabel || action ? (
         <div className="flex shrink-0 items-center gap-3">
-          {progressLabel ? <p className="text-[15px] font-medium text-[#544245]">{progressLabel}</p> : null}
+          {progressLabel ? <p className="text-[15px] font-medium text-[#76676a]">{progressLabel}</p> : null}
           {action}
         </div>
       ) : null}

@@ -17,11 +17,11 @@ export { rampAt, rampStep }
 export const CHART_GRID_STROKE = "#f0e8e0"
 
 /** Axis tick / secondary label color — `--color-tafsheet-text-muted`. */
-export const CHART_TICK_COLOR = "#877275"
+export const CHART_TICK_COLOR = "#76676a"
 
 /** Primary on-chart label color (in-slice %, bar % labels) when sitting on
  * a light fill — `--color-tafsheet-text-primary`. */
-export const CHART_LABEL_COLOR = "#1d1b19"
+export const CHART_LABEL_COLOR = "#35252a"
 
 /** In-slice / on-fill % labels need to flip between the app's dark text
  * color and white depending on how light or dark the fill under them is —

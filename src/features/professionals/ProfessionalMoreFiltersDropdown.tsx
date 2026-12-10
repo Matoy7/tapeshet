@@ -89,7 +89,7 @@ export function ProfessionalMoreFiltersDropdown({
     <div className={cn("flex flex-col gap-4", isCompact ? "max-h-[60vh] overflow-y-auto px-4" : "max-h-96 overflow-y-auto p-3")}>
       {fields.map((field) => (
         <div key={field.id}>
-          <p className="px-1 pb-1.5 text-caption font-semibold text-[#877275]">{field.label}</p>
+          <p className="px-1 pb-1.5 text-caption font-semibold text-[#76676a]">{field.label}</p>
           <div className="flex flex-col gap-0.5">
             {field.options.map((opt) => {
               const checked = (draft[field.id] ?? []).includes(opt.value)
@@ -106,12 +106,12 @@ export function ProfessionalMoreFiltersDropdown({
                     aria-hidden
                     className={cn(
                       "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
-                      checked ? "border-[#6f1e35] bg-[#6f1e35] text-white" : "border-[#e0d5cd] bg-white",
+                      checked ? "border-[#861b3b] bg-[#861b3b] text-white" : "border-[#e0d5cd] bg-white",
                     )}
                   >
                     {checked ? <PhosphorIcon icon={Check} size={10} color="currentColor" weight="bold" /> : null}
                   </span>
-                  <span className={checked ? "font-medium text-[#1d1b19]" : "text-[#544245]"}>{opt.label}</span>
+                  <span className={checked ? "font-medium text-[#35252a]" : "text-[#76676a]"}>{opt.label}</span>
                 </button>
               )
             })}
@@ -126,14 +126,14 @@ export function ProfessionalMoreFiltersDropdown({
       <button
         type="button"
         onClick={() => setDraft({})}
-        className="text-caption font-medium text-[#877275] hover:text-[#544245]"
+        className="text-caption font-medium text-[#76676a] hover:text-[#76676a]"
       >
         ניקוי
       </button>
       <button
         type="button"
         onClick={commitAndClose}
-        className="rounded-md bg-[#6f1e35] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90"
+        className="rounded-md bg-[#861b3b] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90"
       >
         החלה
       </button>
@@ -149,17 +149,17 @@ export function ProfessionalMoreFiltersDropdown({
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#6f1e35]",
+          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#861b3b]",
           "shadow-[0px_2px_3px_rgba(0,0,0,0.05)] transition-colors duration-150 whitespace-nowrap",
           "sm:h-9 sm:px-3.5 sm:font-medium",
         )}
       >
-        <span className="shrink-0 text-[#6f1e35]/60">
+        <span className="shrink-0 text-[#861b3b]/60">
           <PhosphorIcon icon={Funnel} size={16} color="currentColor" />
         </span>
         <span>עוד פילטרים</span>
         {activeCount > 0 ? (
-          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#6f1e35] text-[10px] font-semibold leading-none text-white">
+          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#861b3b] text-[10px] font-semibold leading-none text-white">
             {activeCount}
           </span>
         ) : null}
@@ -192,7 +192,7 @@ export function ProfessionalMoreFiltersDropdown({
                 className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col rounded-t-lg border border-border-subtle bg-surface pb-6 shadow-overlay"
               >
                 <span aria-hidden className="mx-auto mb-2 mt-3 block h-1 w-10 shrink-0 rounded-full bg-[#e0d5cd]/50" />
-                <p className="px-4 pb-2 text-body font-semibold text-[#1d1b19]">עוד פילטרים</p>
+                <p className="px-4 pb-2 text-body font-semibold text-[#35252a]">עוד פילטרים</p>
                 {body}
                 {footer}
               </div>

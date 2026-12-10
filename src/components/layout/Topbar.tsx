@@ -39,7 +39,7 @@ export function Topbar({
   onSignOut,
 }: TopbarProps) {
   return (
-    <header className="sticky top-0 z-20 border-b border-[#f0e8e0] bg-[#fef8f3]/90 backdrop-blur-sm sm:border-border sm:bg-bg/85">
+    <header className="sticky top-0 z-20 border-b border-[#f0e8e0] bg-[#e5d7ce]/90 backdrop-blur-sm sm:border-border sm:bg-bg/85">
       {/* Mobile-only header: hamburger first in DOM (renders right, RTL
           inline-start) and avatar second (renders left, RTL inline-end) —
           this order is what actually produces "avatar left, menu right" in

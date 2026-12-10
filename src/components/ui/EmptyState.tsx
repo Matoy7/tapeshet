@@ -36,7 +36,7 @@ export function EmptyState({ image, title, description, action }: EmptyStateProp
         <h3
           className={
             image
-              ? "text-card-title font-semibold text-content-primary sm:text-[30px] sm:font-bold sm:leading-9 sm:text-[#6f1e35]"
+              ? "text-card-title font-semibold text-content-primary sm:text-[30px] sm:font-bold sm:leading-9 sm:text-[#861b3b]"
               : "text-card-title font-semibold text-content-primary"
           }
         >
@@ -46,7 +46,7 @@ export function EmptyState({ image, title, description, action }: EmptyStateProp
           <p
             className={
               image
-                ? "max-w-[420px] text-body-sm text-content-muted sm:max-w-[480px] sm:text-[17px] sm:font-normal sm:leading-6 sm:text-[#6f1e35]/70"
+                ? "max-w-[420px] text-body-sm text-content-muted sm:max-w-[480px] sm:text-[17px] sm:font-normal sm:leading-6 sm:text-[#861b3b]/70"
                 : "max-w-[420px] text-body-sm text-content-muted"
             }
           >

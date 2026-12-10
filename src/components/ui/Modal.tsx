@@ -90,7 +90,7 @@ export function Modal({
           </div>
 
           <IconButton label="סגירה" variant="ghost" size="sm" onClick={onClose}>
-            <PhosphorIcon icon={X} size={16} color="#544245" />
+            <PhosphorIcon icon={X} size={16} color="#76676a" />
           </IconButton>
         </div>
 

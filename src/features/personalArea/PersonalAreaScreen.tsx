@@ -59,12 +59,12 @@ type Chip = { key: string; label: string; onRemove: () => void }
  * chose and can undo" reads consistently across the app. */
 function RemovableChip({ chip }: { chip: Chip }) {
   return (
-    <span className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f3ede8] ps-1 pe-3 text-[16px] font-medium text-[#1d1b19]">
+    <span className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f3ede8] ps-1 pe-3 text-[16px] font-medium text-[#35252a]">
       <button
         type="button"
         onClick={chip.onRemove}
         aria-label={`הסרת ${chip.label}`}
-        className="flex size-6 shrink-0 items-center justify-center rounded-full text-[#877275]"
+        className="flex size-6 shrink-0 items-center justify-center rounded-full text-[#76676a]"
       >
         <PhosphorIcon icon={X} size={11} color="currentColor" weight="bold" />
       </button>
@@ -79,9 +79,6 @@ function RemovableChip({ chip }: { chip: Chip }) {
  * items — see `hasAnyItems`/the per-section `.length > 0` guards below: once
  * anything is saved anywhere, a still-empty section is left out entirely
  * rather than shown with a placeholder message. */
-/** Hides a scroller's scrollbar in every engine while keeping it scrollable. */
-const HIDE_SCROLLBAR = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-
 function PersonalAreaCard({
   icon,
   title,
@@ -106,9 +103,9 @@ function PersonalAreaCard({
           <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[rgba(255,217,222,0.4)]">
             {icon}
           </span>
-          <span className="text-[18px] font-bold leading-7 text-[#1d1b19]">{title}</span>
+          <span className="text-[18px] font-bold leading-7 text-[#35252a]">{title}</span>
         </div>
-        <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[#f3ede8] px-2 text-[14px] font-medium text-[#544245]">
+        <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[#f3ede8] px-2 text-[14px] font-medium text-[#76676a]">
           {count}
         </span>
       </div>
@@ -333,9 +330,9 @@ export function PersonalAreaScreen({
         aria-label="שמות שמורים"
         className={cn(
           "grid h-[256px] auto-rows-[256px] grid-cols-1 gap-3 overflow-y-auto overscroll-y-contain scroll-smooth",
-          "snap-y snap-mandatory rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#6f1e35]/25",
+          "snap-y snap-mandatory rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
           "@xs:grid-cols-2 @[26rem]:grid-cols-3",
-          HIDE_SCROLLBAR,
+          "scrollbar-none",
         )}
       >
         {favoriteNameRecords.map((name) => (
@@ -354,8 +351,8 @@ export function PersonalAreaScreen({
         aria-label="בעלי מקצוע שמורים"
         className={cn(
           "flex h-[248px] gap-4 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory",
-          "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#6f1e35]/25",
-          HIDE_SCROLLBAR,
+          "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
+          "scrollbar-none",
         )}
       >
         {favoriteProfessionalRecords.map((p) => (
@@ -386,7 +383,7 @@ export function PersonalAreaScreen({
   const namesCard =
     favoriteNames.length > 0 ? (
       <PersonalAreaCard
-        icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#6f1e35" />}
+        icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
         title="שמות מועדפים"
         count={favoriteNames.length}
       >
@@ -400,14 +397,14 @@ export function PersonalAreaScreen({
   // grid instead of leaving that row with a single, full-width card.
   const desktopNameSelectionCard = (
     <PersonalAreaCard
-      icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#6f1e35" />}
+      icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
       title="בחירת שם"
       count={favoriteNames.length}
     >
       {favoriteNames.length > 0 ? (
         desktopNameCardsGrid
       ) : (
-        <p className="h-[256px] text-[14px] leading-5 text-[#877275]">עדיין לא נבחרו שמות</p>
+        <p className="h-[256px] text-[14px] leading-5 text-[#76676a]">עדיין לא נבחרו שמות</p>
       )}
     </PersonalAreaCard>
   )
@@ -448,15 +445,15 @@ export function PersonalAreaScreen({
     <div className="mt-4 grid max-w-[1200px] grid-cols-1 gap-4 lg:grid-cols-2">
       {leavingGroups.length > 0 ? (
         <PersonalAreaCard
-          icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#6f1e35" />}
+          icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
           title="דברים שצריך לעשות לפני יציאה"
           count={leavingCount}
         >
           <div className="flex flex-col gap-3">
             {leavingGroups.map((group) => (
               <div key={group.id} className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#877275]">
-                  <PhosphorIcon icon={group.icon} size={14} weight="duotone" color="#877275" />
+                <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#76676a]">
+                  <PhosphorIcon icon={group.icon} size={14} weight="duotone" color="#76676a" />
                   <span>{group.title}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -475,7 +472,7 @@ export function PersonalAreaScreen({
 
       {favoriteProfessionals.length > 0 ? (
         <PersonalAreaCard
-          icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#6f1e35" />}
+          icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#861b3b" />}
           title="בעלי מקצוע מועדפים"
           count={favoriteProfessionals.length}
         >
@@ -511,7 +508,7 @@ export function PersonalAreaScreen({
 
         {showLeavingCharts ? (
           <PersonalAreaCard
-            icon={<PhosphorIcon icon={CarSimple} size={18} weight="duotone" color="#6f1e35" />}
+            icon={<PhosphorIcon icon={CarSimple} size={18} weight="duotone" color="#861b3b" />}
             title="דברים שצריך לעשות לפני יציאה"
             count={leavingCount}
             centerContent
@@ -527,7 +524,7 @@ export function PersonalAreaScreen({
         {favoriteProfessionalRecords.length > 0 ? (
           <div className="grid @4xl:col-span-2">
             <PersonalAreaCard
-              icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#6f1e35" />}
+              icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#861b3b" />}
               title="בעלי מקצוע מומלצים"
               count={favoriteProfessionalRecords.length}
             >
@@ -556,8 +553,8 @@ export function PersonalAreaScreen({
       <div className="sm:hidden">
         <div className="flex flex-col items-center pb-2 pt-1 text-center">
           <img src={assets.homePersonalArea} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-          <h1 className="text-[26px] font-black leading-[34px] text-[#6f1e35]">אזור אישי</h1>
-          <p className="mt-1 text-[16px] leading-[22px] text-[#544245]">כל מה ששמרת בטפשת במקום אחד</p>
+          <h1 className="text-[26px] font-black leading-[34px] text-[#861b3b]">אזור אישי</h1>
+          <p className="mt-1 text-[16px] leading-[22px] text-[#76676a]">כל מה ששמרת בטפשת במקום אחד</p>
         </div>
 
         {content}
