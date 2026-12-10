@@ -5,10 +5,9 @@ import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Button } from "@/components/ui/Button"
 import { cn } from "@/lib/cn"
 import { DonutChart, type DonutSegment } from "@/components/ui/DonutChart"
-import { CategoryBarChart, type CategoryBar } from "@/components/ui/CategoryBarChart"
 import { FitToBox } from "@/components/ui/FitToBox"
 import { assets } from "@/lib/assets"
-import { rampAt, rampStep } from "@/lib/colorRamp"
+import { rampStep } from "@/lib/colorRamp"
 import { GEAR_CATEGORIES } from "@/data/babyGear"
 import { LEAVING_CATEGORIES } from "@/data/leaving"
 import { PROFESSIONALS } from "@/data/professionals"
@@ -19,7 +18,7 @@ import {
   UsersThree,
   WhatsappLogo,
   X,
-  ChartBar,
+  CarSimple,
 } from "@phosphor-icons/react"
 
 /**
@@ -263,25 +262,6 @@ export function PersonalAreaScreen({
     ),
   }))
 
-  // "התקדמות לפי קטגוריות" — % of each לפני יציאה sub-category's own items
-  // that are checked, one bar per category. A category with zero progress
-  // is left out entirely (per the latest brief: only categories with real
-  // progress compete for space), so the remaining bars can run wide and
-  // evenly spread rather than sharing room with empty ones. Color follows
-  // the bar's own value on the same ramp, so the highest-progress bar reads
-  // as the deepest accent without singling one out by hand.
-  const leavingProgressBars: CategoryBar[] = LEAVING_CATEGORIES.filter((category) => category.items.length > 0)
-    .map((category) => {
-      const total = category.items.length
-      const done = category.items.filter((item) => leavingChecked.has(item.id)).length
-      const percent = Math.round((done / total) * 100)
-      // The % label now sits inside the fill in white, so the fill stays on
-      // the deeper part of the same pink→burgundy ramp (0.65–1): the old
-      // full 0–1 range made low values near-white, where a white label
-      // can't be read. Higher progress still reads as a deeper burgundy.
-      return { id: category.id, label: category.title, percent, color: rampAt(0.65 + 0.35 * (percent / 100)) }
-    })
-    .filter((bar) => bar.percent > 0)
   const showLeavingCharts = leavingGroups.length > 0
 
   // Opens WhatsApp's own share/deep-link (wa.me) with the whole page's
@@ -328,6 +308,40 @@ export function PersonalAreaScreen({
     </ul>
   )
 
+  // Desktop dashboard versions of the same two lists: same cards, laid out
+  // as fixed rows that fill their section (3 across once there's room),
+  // following the dashboard composition reference. Columns follow the
+  // section's own width (container query), not the viewport's.
+  const desktopNameCardsGrid = (
+    <div className="@container">
+      <ul className="grid grid-cols-1 gap-3 @xs:grid-cols-2 @[26rem]:grid-cols-3">
+        {favoriteNameRecords.map((name) => (
+          <li key={name.nameId} className="flex">
+            <NameCard name={name} favorited onToggleFavorite={onToggleNameFavorite} hoverEffect={false} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+  const desktopProfessionalCardsGrid = (
+    <div className="@container">
+      <ul className="grid grid-cols-1 gap-4 @xl:grid-cols-2 @4xl:grid-cols-3">
+        {favoriteProfessionalRecords.map((p) => (
+          <li key={p.id} className="flex">
+            <ProfessionalCard
+              professional={p}
+              favorited
+              onToggleFavorite={onToggleProfessionalFavorite}
+              alwaysShowPhone
+              hoverEffect={false}
+              showAvatar
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+
   // ---- שמות מועדפים — kept as its own variable so the mobile chip-grid
   // (`content`) and the desktop layout (`desktopContent`) don't keep two
   // copies of this JSX in sync by hand. ציוד שנבחר no longer has a card of
@@ -356,7 +370,7 @@ export function PersonalAreaScreen({
       count={favoriteNames.length}
     >
       {favoriteNames.length > 0 ? (
-        nameCardsGrid
+        desktopNameCardsGrid
       ) : (
         <p className="text-[14px] leading-5 text-[#877275]">עדיין לא נבחרו שמות</p>
       )}
@@ -446,61 +460,46 @@ export function PersonalAreaScreen({
     </div>
   )
 
-  // ---- Desktop-only layout: one 2-column grid holding all four cards —
-  // bar chart + donut on top, בעלי מקצוע מומלצים + בחירת שם beneath — so
-  // both rows share the exact same column tracks and line up edge to edge.
-  // It spans the full content column (no max-width cap: that cap, while the
-  // header row above stayed full-width, is what left an empty strip beside
-  // the grid and pushed the WhatsApp action out past the grid's edge).
-  // Columns switch on the grid's own width (container query), not the
-  // viewport's: the sidebar appears at `lg`, so viewport width alone says
-  // little about how much room the cards actually have — two columns only
-  // once each card has room for the donut + its legend side by side.
-  // בחירת שם always renders (see desktopNameSelectionCard above) so the
-  // second row never collapses to one lonely card. ציוד שנבחר is
-  // mobile-only on this dashboard (see `content` above). -----------------
+  // ---- Desktop-only layout (dashboard composition reference): בחירת שם
+  // and the לפני יציאה donut side by side in two equal columns — בחירת שם
+  // first, so it sits on the right in RTL — then בעלי מקצוע מומלצים as one
+  // full-width card beneath them. One grid, so both rows share the same
+  // edges. Columns switch on the grid's own width (container query): the
+  // sidebar appears at `lg`, so the viewport alone says little about the
+  // room the cards actually have. בחירת שם always renders (see
+  // desktopNameSelectionCard above); with no donut beside it, it takes the
+  // full row instead of leaving an empty half. ---------------------------
   const desktopContent = hasAnyItems ? (
     <div className="@container mt-6">
       <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
+        <div className={cn("grid", !showLeavingCharts && "@4xl:col-span-2")}>{desktopNameSelectionCard}</div>
+
         {showLeavingCharts ? (
-          <>
-            <PersonalAreaCard
-              icon={<PhosphorIcon icon={ChartBar} size={18} weight="duotone" color="#6f1e35" />}
-              title="ההתקדמות שלי"
-              count={leavingProgressBars.length}
-              centerContent
-            >
-              {/* Content scales up uniformly to fill the card's existing space
-                  (card size itself is unchanged) — see FitToBox. */}
-              <FitToBox fluidWidth maxScale={1}>
-                <CategoryBarChart bars={leavingProgressBars} />
-              </FitToBox>
-            </PersonalAreaCard>
-
-            <PersonalAreaCard
-              icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#6f1e35" />}
-              title="דברים שצריך לעשות לפני יציאה"
-              count={leavingCount}
-              centerContent
-            >
-              <FitToBox maxScale={1.1}>
-                <DonutChart segments={leavingDonutSegments} />
-              </FitToBox>
-            </PersonalAreaCard>
-          </>
-        ) : null}
-
-        {favoriteProfessionalRecords.length > 0 ? (
           <PersonalAreaCard
-            icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#6f1e35" />}
-            title="בעלי מקצוע מומלצים"
-            count={favoriteProfessionalRecords.length}
+            icon={<PhosphorIcon icon={CarSimple} size={18} weight="duotone" color="#6f1e35" />}
+            title="דברים שצריך לעשות לפני יציאה"
+            count={leavingCount}
+            centerContent
           >
-            {professionalCardsGrid}
+            {/* Scales up uniformly to fill the card (sized by the row) —
+                see FitToBox. */}
+            <FitToBox maxScale={1.5}>
+              <DonutChart segments={leavingDonutSegments} center={{ value: leavingCount, caption: "פריטים בסך הכל" }} />
+            </FitToBox>
           </PersonalAreaCard>
         ) : null}
 
-        {desktopNameSelectionCard}
+        {favoriteProfessionalRecords.length > 0 ? (
+          <div className="grid @4xl:col-span-2">
+            <PersonalAreaCard
+              icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#6f1e35" />}
+              title="בעלי מקצוע מומלצים"
+              count={favoriteProfessionalRecords.length}
+            >
+              {desktopProfessionalCardsGrid}
+            </PersonalAreaCard>
+          </div>
+        ) : null}
       </div>
     </div>
   ) : (

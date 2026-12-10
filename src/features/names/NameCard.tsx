@@ -167,10 +167,14 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
         )}
       >
         <div>
-          <div className="flex items-start justify-between gap-3">
+          {/* The name keeps its full width (up to the card's) and the gender
+              pill wraps under it when both don't fit on one line — instead
+              of the name being cut off to make room for the pill. Only a
+              name wider than the whole card still ends in an ellipsis. */}
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
             <p
               dir="auto"
-              className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap font-display text-quote font-bold leading-snug text-primary"
+              className="min-w-fit flex-1 overflow-hidden text-ellipsis whitespace-nowrap font-display text-quote font-bold leading-snug text-primary"
             >
               {name.text}
             </p>

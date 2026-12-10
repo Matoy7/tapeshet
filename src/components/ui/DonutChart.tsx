@@ -16,6 +16,9 @@ export type DonutSegment = {
 
 type DonutChartProps = {
   segments: DonutSegment[]
+  /** Optional total in the ring's hole, with a short caption under it
+   * (e.g. 6 / "פריטים בסך הכל"). Omitted → the hole stays empty. */
+  center?: { value: number; caption: string }
 }
 
 // ~14% larger overall, ~23% thicker ring than the first pass — the donut
@@ -80,7 +83,7 @@ function renderSliceLabel(props: SliceLabelProps) {
  * in an RTL flex row it lands on the right per the brief, with the ring
  * itself to its left.
  */
-export function DonutChart({ segments }: DonutChartProps) {
+export function DonutChart({ segments, center }: DonutChartProps) {
   const config: ChartConfig = Object.fromEntries(
     segments.map((segment) => [segment.id, { label: segment.label, color: segment.color }]),
   )
@@ -165,6 +168,14 @@ export function DonutChart({ segments }: DonutChartProps) {
             </Pie>
           </PieChart>
         </ChartContainer>
+        {center ? (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-[30px] font-extrabold leading-8 text-tafsheet-text-primary">{center.value}</span>
+            <span className="mt-0.5 max-w-[96px] text-center text-[14px] leading-[18px] text-tafsheet-text-muted">
+              {center.caption}
+            </span>
+          </div>
+        ) : null}
       </div>
     </div>
   )

@@ -94,6 +94,10 @@ type ProfessionalCardProps = {
   alwaysShowPhone?: boolean
   /** Hover feedback on/off (card shadow + phone button). On by default. */
   hoverEffect?: boolean
+  /** Desktop card only: show the round profile photo beside the name, as
+   * the mobile card always does. Off by default (the בעלי מקצוע screen's
+   * desktop grid has no photo); אזור אישי turns it on. */
+  showAvatar?: boolean
 }
 
 /**
@@ -110,6 +114,7 @@ export function ProfessionalCard({
   onToggleFavorite,
   alwaysShowPhone = false,
   hoverEffect = true,
+  showAvatar = false,
 }: ProfessionalCardProps) {
   const avatar = useGeneratedAvatar(p.id)
 
@@ -169,6 +174,38 @@ export function ProfessionalCard({
         )}
       >
         <div className="flex flex-col gap-3">
+          {showAvatar ? (
+            /* Profile layout (אזור אישי): round photo beside the name, with
+               role, area and rating stacked next to it; heart on the far side. */
+            <div className="flex items-start gap-4">
+              {avatar ? (
+                <img src={avatar} alt="" aria-hidden className="size-16 shrink-0 rounded-full bg-[#f8f3ee] object-cover" />
+              ) : (
+                <span aria-hidden className="size-16 shrink-0 rounded-full bg-[#f8f3ee]" />
+              )}
+              <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                <div>
+                  <p className="truncate font-display text-card-title font-bold text-primary">{p.name}</p>
+                  <p className="mt-0.5 truncate text-body-sm text-content-muted">{p.title}</p>
+                </div>
+                <p className="flex items-center gap-1 text-body-sm text-content-secondary">
+                  <PhosphorIcon icon={MapPin} size={13} color="#877275" />
+                  {p.areaLabel}
+                </p>
+                <RatingRow rating={p.rating} reviewCount={p.reviewCount} />
+              </div>
+              <button
+                type="button"
+                aria-pressed={favorited}
+                aria-label={favorited ? "הסירו מהמועדפים" : "הוסיפו למועדפים"}
+                onClick={() => onToggleFavorite(p.id)}
+                className="shrink-0"
+              >
+                <PhosphorIcon icon={Heart} size={18} color="#6f1e35" weight={favorited ? "fill" : "regular"} />
+              </button>
+            </div>
+          ) : (
+            <>
           <div className="flex items-start justify-between gap-2">
             <button
               type="button"
@@ -193,6 +230,9 @@ export function ProfessionalCard({
           <div className="flex items-center justify-end gap-1">
             <RatingRow rating={p.rating} reviewCount={p.reviewCount} />
           </div>
+
+            </>
+          )}
 
           {p.displayTags.length > 0 ? (
             <div className="flex flex-wrap items-center justify-end gap-1.5">
