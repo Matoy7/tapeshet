@@ -8,6 +8,7 @@ import { DonutChart, type DonutSegment } from "@/components/ui/DonutChart"
 import { FitToBox } from "@/components/ui/FitToBox"
 import { assets } from "@/lib/assets"
 import { rampStep } from "@/lib/colorRamp"
+import { useWheelToHorizontalScroll } from "@/lib/useWheelToHorizontalScroll"
 import { GEAR_CATEGORIES } from "@/data/babyGear"
 import { LEAVING_CATEGORIES } from "@/data/leaving"
 import { PROFESSIONALS } from "@/data/professionals"
@@ -78,6 +79,9 @@ function RemovableChip({ chip }: { chip: Chip }) {
  * items — see `hasAnyItems`/the per-section `.length > 0` guards below: once
  * anything is saved anywhere, a still-empty section is left out entirely
  * rather than shown with a placeholder message. */
+/** Hides a scroller's scrollbar in every engine while keeping it scrollable. */
+const HIDE_SCROLLBAR = "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+
 function PersonalAreaCard({
   icon,
   title,
@@ -264,6 +268,12 @@ export function PersonalAreaScreen({
 
   const showLeavingCharts = leavingGroups.length > 0
 
+  // Mouse wheel → professionals scroller, one card per notch.
+  const professionalsScrollerRef = useWheelToHorizontalScroll<HTMLUListElement>((el) => {
+    const card = el.firstElementChild as HTMLElement | null
+    return card ? card.offsetWidth + 16 : el.clientWidth
+  })
+
   // Opens WhatsApp's own share/deep-link (wa.me) with the whole page's
   // contents pre-filled as the message — the app launches on a phone if
   // it's installed, WhatsApp Web otherwise, exactly like any other "share
@@ -308,15 +318,28 @@ export function PersonalAreaScreen({
     </ul>
   )
 
-  // Desktop dashboard versions of the same two lists: same cards, laid out
-  // as fixed rows that fill their section (3 across once there's room),
-  // following the dashboard composition reference. Columns follow the
+  // Desktop dashboard versions of the same two lists — same cards, but in
+  // fixed-size sections: how many names or professionals are saved never
+  // changes a card's or a section's size. Extra items scroll *inside* the
+  // section (names vertically, professionals horizontally); the section
+  // header and its count badge stay put. Scrollbars are hidden but every
+  // input still scrolls: wheel, trackpad, touch, and arrow keys once the
+  // list is focused (it's a focusable, labelled region). Columns follow the
   // section's own width (container query), not the viewport's.
   const desktopNameCardsGrid = (
     <div className="@container">
-      <ul className="grid grid-cols-1 gap-3 @xs:grid-cols-2 @[26rem]:grid-cols-3">
+      <ul
+        tabIndex={0}
+        aria-label="שמות שמורים"
+        className={cn(
+          "grid h-[256px] auto-rows-[256px] grid-cols-1 gap-3 overflow-y-auto overscroll-y-contain scroll-smooth",
+          "snap-y snap-mandatory rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#6f1e35]/25",
+          "@xs:grid-cols-2 @[26rem]:grid-cols-3",
+          HIDE_SCROLLBAR,
+        )}
+      >
         {favoriteNameRecords.map((name) => (
-          <li key={name.nameId} className="flex">
+          <li key={name.nameId} className="flex snap-start">
             <NameCard name={name} favorited onToggleFavorite={onToggleNameFavorite} hoverEffect={false} />
           </li>
         ))}
@@ -325,9 +348,21 @@ export function PersonalAreaScreen({
   )
   const desktopProfessionalCardsGrid = (
     <div className="@container">
-      <ul className="grid grid-cols-1 gap-4 @xl:grid-cols-2 @4xl:grid-cols-3">
+      <ul
+        ref={professionalsScrollerRef}
+        tabIndex={0}
+        aria-label="בעלי מקצוע שמורים"
+        className={cn(
+          "flex h-[248px] gap-4 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory",
+          "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#6f1e35]/25",
+          HIDE_SCROLLBAR,
+        )}
+      >
         {favoriteProfessionalRecords.map((p) => (
-          <li key={p.id} className="flex">
+          <li
+            key={p.id}
+            className="flex h-full w-full shrink-0 snap-start @xl:w-[calc((100%-1rem)/2)] @4xl:w-[calc((100%-2rem)/3)]"
+          >
             <ProfessionalCard
               professional={p}
               favorited
@@ -372,7 +407,7 @@ export function PersonalAreaScreen({
       {favoriteNames.length > 0 ? (
         desktopNameCardsGrid
       ) : (
-        <p className="text-[14px] leading-5 text-[#877275]">עדיין לא נבחרו שמות</p>
+        <p className="h-[256px] text-[14px] leading-5 text-[#877275]">עדיין לא נבחרו שמות</p>
       )}
     </PersonalAreaCard>
   )
