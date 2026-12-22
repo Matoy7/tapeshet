@@ -1,5 +1,5 @@
 import { FavoriteButton } from "./FavoriteButton"
-import { originTag, meaningTag, styleTag, type CardTag } from "./tagColors"
+import { originTag, meaningTag, styleTag, type CardTag } from "./tagLabels"
 import { cn } from "@/lib/cn"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Heart } from "@phosphor-icons/react"
@@ -37,7 +37,7 @@ function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
 
 /**
  * Desktop tag — same warm-neutral fill/text as the mobile tag (TagMobile
- * below), not the old per-value rainbow swatch from tagColors.ts. Filters
+ * below). Filters
  * and name cards now share one color language across breakpoints, per the
  * Tafsheet visual language: no rainbow tag system anywhere.
  */
@@ -53,8 +53,7 @@ function TagDesktop({ tag }: { tag: CardTag }) {
  * Mobile tag — one shared warm-neutral treatment for every tag regardless
  * of origin/meaning/style, per the approved Tafsheet visual language: no
  * rainbow tag system, everything stays inside the cream/burgundy/pink
- * family. `tag.swatch` (the desktop rainbow color) is deliberately unused
- * here — mobile tags are visually uniform on purpose.
+ * family.
  */
 function TagMobile({ tag }: { tag: CardTag }) {
   return (
