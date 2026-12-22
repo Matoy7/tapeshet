@@ -106,7 +106,7 @@ export function ProfessionalMoreFiltersDropdown({
                     aria-hidden
                     className={cn(
                       "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
-                      checked ? "border-[#861b3b] bg-[#861b3b] text-white" : "border-[#e0d5cd] bg-white",
+                      checked ? "border-[#861b3b] bg-[#861b3b] text-white" : "border-[#877275] bg-white",
                     )}
                   >
                     {checked ? <PhosphorIcon icon={Check} size={10} color="currentColor" weight="bold" /> : null}

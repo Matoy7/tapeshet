@@ -39,7 +39,7 @@ function Row({
         aria-hidden
         className={cn(
           "flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors",
-          checked ? "border-[#861b3b] bg-[#861b3b]" : "border-[#e0d5cd] bg-white",
+          checked ? "border-[#861b3b] bg-[#861b3b]" : "border-[#877275] bg-white",
         )}
       >
         {checked ? <PhosphorIcon icon={Check} size={10} color="white" weight="bold" /> : null}
