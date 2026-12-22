@@ -77,7 +77,7 @@ export function HomeScreen({
             className="flex min-h-[168px] flex-col items-center justify-center gap-1 rounded-lg border border-[#d9cbc2] bg-white p-4 text-center transition-transform duration-100 active:scale-[0.96] active:bg-[#fff0f2] disabled:active:scale-100 disabled:active:bg-white"
           >
             <img src={card.img} alt="" aria-hidden className="mb-1 h-14 w-14 object-contain" />
-            <p className="text-[17px] font-semibold leading-[23px] text-[#861b3b]">{card.title}</p>
+            <p className="text-[17px] font-semibold leading-[23px] text-primary">{card.title}</p>
           </button>
         ))}
       </div>
@@ -86,7 +86,7 @@ export function HomeScreen({
         type="button"
         onClick={onNavigateToPersonal}
         onTouchStart={() => {}}
-        className="mt-4 flex h-14 w-full items-center justify-center rounded-md bg-[#861b3b] text-[17px] font-semibold text-white transition-transform duration-100 active:scale-[0.98]"
+        className="mt-4 flex h-14 w-full items-center justify-center rounded-md bg-primary text-[17px] font-semibold text-white transition-transform duration-100 active:scale-[0.98]"
       >
         אזור אישי
       </button>

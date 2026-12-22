@@ -48,7 +48,7 @@ export function Section({
                   screens' hero title — same DOM node, just different
                   text/size below sm:, so nothing about the desktop
                   heading's markup or styling changes. */}
-              <span className={mobileTitle ? "text-[26px] font-semibold leading-[34px] text-[#861b3b] sm:hidden" : "sm:contents"}>
+              <span className={mobileTitle ? "text-[26px] font-semibold leading-[34px] text-primary sm:hidden" : "sm:contents"}>
                 {mobileTitle ?? title}
               </span>
               <span className={mobileTitle ? "hidden sm:inline" : "sm:contents"}>{title}</span>

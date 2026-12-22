@@ -36,7 +36,7 @@ export function EmptyState({ image, title, description, action }: EmptyStateProp
         <h3
           className={
             image
-              ? "text-card-title font-semibold text-content-primary sm:text-[30px] sm:font-semibold sm:leading-9 sm:text-[#861b3b]"
+              ? "text-card-title font-semibold text-content-primary sm:text-[30px] sm:font-semibold sm:leading-9 sm:text-primary"
               : "text-card-title font-semibold text-content-primary"
           }
         >

@@ -99,7 +99,7 @@ export function ChecklistItemList({ items, checked, onToggle, variant }: Checkli
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex min-h-11 items-center gap-1 self-start text-body-sm font-medium text-[#861b3b]"
+          className="flex min-h-11 items-center gap-1 self-start text-body-sm font-medium text-primary"
         >
           <span>{expanded ? "הצג פחות" : `הצג עוד ${remaining} פריטים`}</span>
           <PhosphorIcon

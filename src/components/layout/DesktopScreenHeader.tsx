@@ -44,7 +44,7 @@ export function DesktopScreenHeader({ image, icon, title, subtitle, progressLabe
           </span>
         ) : null}
         <div className="min-w-0">
-          <h1 className="text-[26px] font-semibold leading-[32px] text-[#861b3b]">{title}</h1>
+          <h1 className="text-[26px] font-semibold leading-[32px] text-primary">{title}</h1>
           <p className="mt-0.5 text-[15px] leading-5 text-[#76676a]">{subtitle}</p>
         </div>
       </div>

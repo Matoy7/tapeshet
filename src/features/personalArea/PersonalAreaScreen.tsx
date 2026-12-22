@@ -310,7 +310,7 @@ export function PersonalAreaScreen({
         aria-label="שמות שמורים"
         className={cn(
           "grid h-[256px] auto-rows-[256px] grid-cols-1 gap-3 overflow-y-auto overscroll-y-contain scroll-smooth",
-          "snap-y snap-mandatory rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
+          "snap-y snap-mandatory rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/25",
           "@xs:grid-cols-2 @[26rem]:grid-cols-3",
           "scrollbar-none",
         )}
@@ -331,7 +331,7 @@ export function PersonalAreaScreen({
         aria-label="בעלי מקצוע שמורים"
         className={cn(
           "flex h-[248px] gap-4 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory",
-          "rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
+          "rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/25",
           "scrollbar-none",
         )}
       >
@@ -364,7 +364,7 @@ export function PersonalAreaScreen({
   const namesCard =
     favoriteNames.length > 0 ? (
       <PersonalAreaCard
-        icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
+        icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" />}
         title="שמות מועדפים"
         count={favoriteNames.length}
       >
@@ -378,7 +378,7 @@ export function PersonalAreaScreen({
   // grid instead of leaving that row with a single, full-width card.
   const desktopNameSelectionCard = (
     <PersonalAreaCard
-      icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
+      icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" />}
       title="בחירת שם"
       count={favoriteNames.length}
     >
@@ -426,7 +426,7 @@ export function PersonalAreaScreen({
     <div className="mt-4 grid max-w-[1200px] grid-cols-1 gap-4 lg:grid-cols-2">
       {leavingGroups.length > 0 ? (
         <PersonalAreaCard
-          icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
+          icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" />}
           title="דברים שצריך לעשות לפני יציאה"
           count={leavingCount}
         >
@@ -455,7 +455,7 @@ export function PersonalAreaScreen({
 
       {favoriteProfessionals.length > 0 ? (
         <PersonalAreaCard
-          icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#861b3b" />}
+          icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" />}
           title="בעלי מקצוע מועדפים"
           count={favoriteProfessionals.length}
         >
@@ -491,7 +491,7 @@ export function PersonalAreaScreen({
 
         {showLeavingCharts ? (
           <PersonalAreaCard
-            icon={<PhosphorIcon icon={CarSimple} size={18} weight="duotone" color="#861b3b" />}
+            icon={<PhosphorIcon icon={CarSimple} size={18} weight="duotone" />}
             title="דברים שצריך לעשות לפני יציאה"
             count={leavingCount}
             centerContent
@@ -507,7 +507,7 @@ export function PersonalAreaScreen({
         {favoriteProfessionalRecords.length > 0 ? (
           <div className="grid @4xl:col-span-2">
             <PersonalAreaCard
-              icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#861b3b" />}
+              icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" />}
               title="בעלי מקצוע מומלצים"
               count={favoriteProfessionalRecords.length}
             >
@@ -536,7 +536,7 @@ export function PersonalAreaScreen({
       <div className="sm:hidden">
         <div className="flex flex-col items-center pb-2 pt-1 text-center">
           <img src={assets.homePersonalArea} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-          <h1 className="text-[26px] font-semibold leading-[34px] text-[#861b3b]">אזור אישי</h1>
+          <h1 className="text-[26px] font-semibold leading-[34px] text-primary">אזור אישי</h1>
           <p className="mt-1 text-[16px] leading-[22px] text-[#76676a]">כל מה ששמרת בטפשת במקום אחד</p>
         </div>
 

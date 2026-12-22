@@ -33,8 +33,8 @@ export function ProfessionalCategories({ value, onChange }: ProfessionalCategori
             className={cn(
               "flex h-11 shrink-0 items-center rounded-md border px-4 text-body-sm font-medium transition-colors duration-150 sm:h-9",
               active
-                ? "border-[#fce8ed] bg-[#fce8ed] text-[#861b3b]"
-                : "border-border-strong bg-white text-[#35252a] hover:text-[#861b3b]",
+                ? "border-[#fce8ed] bg-[#fce8ed] text-primary"
+                : "border-border-strong bg-white text-[#35252a] hover:text-primary",
             )}
           >
             {tab.label}

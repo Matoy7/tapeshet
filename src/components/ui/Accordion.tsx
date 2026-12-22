@@ -65,7 +65,7 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
           <div className="flex shrink-0 items-center gap-2">
             {badge}
             <span className={cn("shrink-0 transition-transform duration-200", open ? "rotate-180" : "")}>
-              <PhosphorIcon icon={CaretDown} size={16} color="#861b3b" />
+              <PhosphorIcon icon={CaretDown} size={16} />
             </span>
           </div>
         </button>

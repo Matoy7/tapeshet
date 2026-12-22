@@ -109,9 +109,9 @@ export function MobileNav({
                     active ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
                   )}
                 >
-                  <PhosphorIcon icon={category.icon} size={22} weight="duotone" color="#861b3b" />
+                  <PhosphorIcon icon={category.icon} size={22} weight="duotone" />
                 </span>
-                <span className="min-w-0 truncate text-[18px] font-medium leading-6 text-[#861b3b]">
+                <span className="min-w-0 truncate text-[18px] font-medium leading-6 text-primary">
                   {category.label}
                 </span>
               </button>

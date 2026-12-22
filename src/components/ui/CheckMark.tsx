@@ -14,7 +14,7 @@ export function CheckMark({ checked, size = "sm" }: { checked: boolean; size?: "
       className={cn(
         "flex shrink-0 items-center justify-center rounded-xs border transition-colors duration-150",
         size === "md" ? "size-5" : "size-4",
-        checked ? "border-[#861b3b] bg-[#861b3b]" : "border-[#877275] bg-white",
+        checked ? "border-primary bg-primary" : "border-[#877275] bg-white",
       )}
     >
       {checked ? <PhosphorIcon icon={Check} size={12} color="#ffffff" weight="bold" /> : null}

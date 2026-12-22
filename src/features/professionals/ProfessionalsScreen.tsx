@@ -40,7 +40,7 @@ export function ProfessionalsScreen({ favorites, onToggleFavorite: toggleFavorit
       <div className="sm:hidden">
         <div className="flex flex-col items-center pb-2 pt-1 text-center">
           <img src={assets.homeProfessionals} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-          <h1 className="text-[26px] font-semibold leading-[34px] text-[#861b3b]">בעלי מקצוע</h1>
+          <h1 className="text-[26px] font-semibold leading-[34px] text-primary">בעלי מקצוע</h1>
           <p className="mt-1 text-[14px] leading-[22px] text-[#76676a]">
             אנשים שיכולים לעזור לך בתקופת ההריון, הלידה והחודשים הראשונים
           </p>

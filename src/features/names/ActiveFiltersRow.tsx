@@ -105,7 +105,7 @@ export function ActiveFiltersRow({ value, onChange }: ActiveFiltersRowProps) {
       <button
         type="button"
         onClick={() => onChange(EMPTY_NAME_FILTERS)}
-        className="min-h-11 px-1 text-body-sm font-medium text-[#861b3b] underline-offset-4 hover:underline sm:min-h-8"
+        className="min-h-11 px-1 text-body-sm font-medium text-primary underline-offset-4 hover:underline sm:min-h-8"
       >
         ניקוי הכל
       </button>

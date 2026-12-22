@@ -396,7 +396,7 @@ export default function App() {
               <div className="sm:hidden">
                 <div className="flex flex-col items-center pb-2 pt-1 text-center">
                   <img src={assets.homeNames} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-                  <h1 className="text-[26px] font-semibold leading-[34px] text-[#861b3b]">בחירת שם</h1>
+                  <h1 className="text-[26px] font-semibold leading-[34px] text-primary">בחירת שם</h1>
                   <p className="mt-1 text-[14px] leading-[22px] text-[#76676a]">
                     עיינו, חפשו וסננו מתוך הקטלוג המשותף של טפשת, ושמרו את השמות שאהבתם.
                   </p>

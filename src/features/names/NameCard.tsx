@@ -112,7 +112,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
         )}
       >
         <div className="flex min-w-0 flex-1 flex-col items-start text-start">
-          <p className="mb-1 w-full text-start font-sans text-[20px] font-semibold leading-7 text-[#861b3b]">
+          <p className="mb-1 w-full text-start font-sans text-[20px] font-semibold leading-7 text-primary">
             <bdi>{name.text}</bdi>
           </p>
 
@@ -150,7 +150,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
             favorited ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
           )}
         >
-          <PhosphorIcon icon={Heart} size={16} color="#861b3b" weight={favorited ? "fill" : "regular"} />
+          <PhosphorIcon icon={Heart} size={16} weight={favorited ? "fill" : "regular"} />
         </button>
       </article>
 
@@ -161,7 +161,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
         className={cn(
           "hidden h-full min-h-[196px] w-full flex-col justify-between sm:flex",
           nested ? "rounded-md bg-bg [&_[data-tag]]:bg-white p-4" : "rounded-lg border border-[#d9cbc2] bg-surface p-5",
-          hoverEffect && "transition-colors duration-150 hover:border-[#861b3b]/40",
+          hoverEffect && "transition-colors duration-150 hover:border-primary/40",
         )}
       >
         <div>

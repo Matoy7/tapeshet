@@ -61,7 +61,7 @@ function LetterPicker({
             className={cn(
               "flex size-11 shrink-0 items-center justify-center rounded-sm border text-body-sm font-medium transition-colors duration-150 sm:size-7",
               selected === letter
-                ? "border-[#861b3b] bg-[#861b3b] text-white"
+                ? "border-primary bg-primary text-white"
                 : "border-border bg-surface text-content-secondary hover:bg-surface-hover",
             )}
           >
@@ -189,7 +189,7 @@ export function MoreFiltersDropdown({ value, onChange, onOptionClick }: MoreFilt
       <button
         type="button"
         onClick={commitAndClose}
-        className="h-11 rounded-md bg-[#861b3b] px-4 text-body-sm font-medium text-white transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
+        className="h-11 rounded-md bg-primary px-4 text-body-sm font-medium text-white transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
       >
         החלה
       </button>

@@ -40,7 +40,7 @@ export function ChecklistCategoryCard({ icon, title, items, checked, onToggle }:
         <span
           className={
             "shrink-0 rounded-full px-2 py-0.5 text-[13px] font-semibold tabular-nums leading-[18px] " +
-            (hasProgress ? "bg-[#fce8ed] text-[#861b3b]" : "bg-[#f3ede8] text-[#76676a]")
+            (hasProgress ? "bg-[#fce8ed] text-primary" : "bg-[#f3ede8] text-[#76676a]")
           }
         >
           {doneCount}/{total}

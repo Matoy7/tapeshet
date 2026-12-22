@@ -129,7 +129,7 @@ export function ProfessionalMoreFiltersDropdown({
       <button
         type="button"
         onClick={commitAndClose}
-        className="h-11 rounded-md bg-[#861b3b] px-4 text-body-sm font-medium text-white transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
+        className="h-11 rounded-md bg-primary px-4 text-body-sm font-medium text-white transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
       >
         החלה
       </button>
