@@ -12,7 +12,7 @@
  */
 const PINK_LIGHT = "#fff0f2"
 /** Same value as --color-tafsheet-primary in index.css; the ramp needs the raw hex to mix. */
-const BURGUNDY = "#713b4b"
+const BURGUNDY = "#8a2f42"
 
 function mixHex(from: string, to: string, t: number): string {
   const clamped = Math.max(0, Math.min(1, t))
