@@ -35,7 +35,7 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
   const bodyRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="w-full overflow-hidden rounded-xl bg-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="w-full overflow-hidden rounded-xl border-[0.5px] border-[#d9cbc2] bg-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
       <h3 id={headingId} className="m-0">
         <button
           type="button"

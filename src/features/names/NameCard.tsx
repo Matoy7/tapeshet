@@ -113,7 +113,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
           it, burgundy type, warm-neutral tags, heart pinned beside the
           text column (not in a header/footer split).
       ------------------------------------------------------------------ */}
-      <article className="flex w-full items-start justify-between gap-4 rounded-xl bg-white p-5 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
+      <article className="flex w-full items-start justify-between gap-4 rounded-xl border-[0.5px] border-[#d9cbc2] bg-white p-5 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
         <div className="flex min-w-0 flex-1 flex-col items-start text-right">
           <p dir="auto" className="mb-1 w-full text-right font-sans text-[20px] font-semibold leading-7 text-[#861b3b]">
             {name.text}
@@ -162,7 +162,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
       ------------------------------------------------------------------ */}
       <article
         className={cn(
-          "hidden h-full min-h-[196px] w-full flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 shadow-name-card sm:flex",
+          "hidden h-full min-h-[196px] w-full flex-col justify-between rounded-xl border-[0.5px] border-[#d9cbc2] bg-surface p-6 shadow-name-card sm:flex",
           hoverEffect && "transition-shadow duration-150 hover:shadow-name-card-hover",
         )}
       >

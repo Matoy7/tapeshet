@@ -121,7 +121,7 @@ export function ProfessionalCard({
   return (
     <>
       {/* ---------------------------------------------------------------- Mobile */}
-      <article className="flex w-full flex-col gap-3 rounded-xl bg-white p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
+      <article className="flex w-full flex-col gap-3 rounded-xl border-[0.5px] border-[#d9cbc2] bg-white p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
         <div className="flex items-start gap-3">
           {avatar ? (
             <img src={avatar} alt="" aria-hidden className="size-14 shrink-0 rounded-full bg-[#f8f3ee] object-cover" />
@@ -169,7 +169,7 @@ export function ProfessionalCard({
       {/* --------------------------------------------------------------- Desktop */}
       <article
         className={cn(
-          "hidden h-full w-full flex-col justify-between gap-4 rounded-xl border border-border-subtle bg-surface p-5 shadow-name-card sm:flex",
+          "hidden h-full w-full flex-col justify-between gap-4 rounded-xl border-[0.5px] border-[#d9cbc2] bg-surface p-5 shadow-name-card sm:flex",
           hoverEffect && "transition-shadow duration-150 hover:shadow-name-card-hover",
         )}
       >

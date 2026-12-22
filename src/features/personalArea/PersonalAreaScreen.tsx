@@ -97,7 +97,7 @@ function PersonalAreaCard({
   children: ReactNode
 }) {
   return (
-    <div className="flex h-full flex-col gap-3 rounded-xl border border-[#f0e8e0] bg-white p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="flex h-full flex-col gap-3 rounded-xl border-[0.5px] border-[#d9cbc2] bg-white p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[rgba(255,217,222,0.4)]">

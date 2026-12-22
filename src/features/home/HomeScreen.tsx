@@ -72,7 +72,7 @@ export function HomeScreen({
             // effect below silently never showed up on iPhone.
             onTouchStart={() => {}}
             disabled={!card.onNavigate}
-            className="flex min-h-[168px] flex-col items-center justify-center gap-1 rounded-[28px] bg-white p-4 text-center shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-transform duration-100 active:scale-[0.96] active:bg-[#fff0f2] disabled:active:scale-100 disabled:active:bg-white"
+            className="flex min-h-[168px] flex-col items-center justify-center gap-1 rounded-[28px] border-[0.5px] border-[#d9cbc2] bg-white p-4 text-center shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-transform duration-100 active:scale-[0.96] active:bg-[#fff0f2] disabled:active:scale-100 disabled:active:bg-white"
           >
             <img src={card.img} alt="" aria-hidden className="mb-1 h-14 w-14 object-contain" />
             <p className="text-[17px] font-bold leading-[23px] text-[#861b3b]">{card.title}</p>
