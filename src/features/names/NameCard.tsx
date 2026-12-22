@@ -11,7 +11,7 @@ import type { Origin, Meaning, Style } from "@/data/names"
  * color — so this stays a single constant burgundy-stroke glyph.
  */
 function MobileHeartGlyph() {
-  return <PhosphorIcon icon={Heart} size={16} color="#6f1e35" weight="regular" />
+  return <PhosphorIcon icon={Heart} size={16} color="#861b3b" weight="regular" />
 }
 
 export type NameCardData = {
@@ -38,7 +38,7 @@ const GENDER_LABEL: Record<"boy" | "girl" | "unisex", string> = {
 // made the desktop card read as a different product from mobile.
 function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#544245]">
+    <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#76676a]">
       {GENDER_LABEL[gender]}
     </span>
   )
@@ -52,7 +52,7 @@ function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
  */
 function TagDesktop({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#544245]">
+    <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#76676a]">
       {tag.label}
     </span>
   )
@@ -67,7 +67,7 @@ function TagDesktop({ tag }: { tag: CardTag }) {
  */
 function TagMobile({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-3 text-[13px] font-medium text-[#544245]">
+    <span className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-3 text-[13px] font-medium text-[#76676a]">
       {tag.label}
     </span>
   )
@@ -77,6 +77,8 @@ type NameCardProps = {
   name: NameCardData
   favorited: boolean
   onToggleFavorite: (nameId: string) => void
+  /** Hover feedback on/off (card shadow + heart). On by default. */
+  hoverEffect?: boolean
 }
 
 /**
@@ -97,7 +99,7 @@ type NameCardProps = {
  * rather than reproducing either layout faithfully. Desktop's block below
  * is untouched, byte-for-byte, from before this mobile pass.
  */
-export function NameCard({ name, favorited, onToggleFavorite }: NameCardProps) {
+export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true }: NameCardProps) {
   const tags: CardTag[] = [
     ...name.origins.slice(0, 1).map(originTag),
     ...name.meanings.slice(0, 1).map(meaningTag),
@@ -113,12 +115,12 @@ export function NameCard({ name, favorited, onToggleFavorite }: NameCardProps) {
       ------------------------------------------------------------------ */}
       <article className="flex w-full items-start justify-between gap-4 rounded-xl bg-white p-5 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
         <div className="flex min-w-0 flex-1 flex-col items-start text-right">
-          <p dir="auto" className="mb-1 w-full text-right font-sans text-[20px] font-semibold leading-7 text-[#6f1e35]">
+          <p dir="auto" className="mb-1 w-full text-right font-sans text-[20px] font-semibold leading-7 text-[#861b3b]">
             {name.text}
           </p>
 
           {name.meaningHe ? (
-            <p className="mb-3 font-sans text-[15px] leading-5 text-[#1d1b19]">
+            <p className="mb-3 font-sans text-[15px] leading-5 text-[#35252a]">
               {name.meaningHe}
               {name.meaningConfidence === "uncertain" ? (
                 <span className="me-1 opacity-70" title="מקור המשמעות אינו ודאי">
@@ -148,7 +150,7 @@ export function NameCard({ name, favorited, onToggleFavorite }: NameCardProps) {
           }}
           className={cn(
             "flex size-10 shrink-0 items-center justify-center rounded-full transition-colors",
-            favorited ? "bg-[#ffd9de]" : "bg-[#f8f3ee]",
+            favorited ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
           )}
         >
           <MobileHeartGlyph />
@@ -158,12 +160,21 @@ export function NameCard({ name, favorited, onToggleFavorite }: NameCardProps) {
       {/* ------------------------------------------------------------------
           Desktop — unchanged from before the mobile pass.
       ------------------------------------------------------------------ */}
-      <article className="hidden h-full min-h-[196px] w-full flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 shadow-name-card transition-shadow duration-150 hover:shadow-name-card-hover sm:flex">
+      <article
+        className={cn(
+          "hidden h-full min-h-[196px] w-full flex-col justify-between rounded-xl border border-border-subtle bg-surface p-6 shadow-name-card sm:flex",
+          hoverEffect && "transition-shadow duration-150 hover:shadow-name-card-hover",
+        )}
+      >
         <div>
-          <div className="flex items-start justify-between gap-3">
+          {/* The name keeps its full width (up to the card's) and the gender
+              pill wraps under it when both don't fit on one line — instead
+              of the name being cut off to make room for the pill. Only a
+              name wider than the whole card still ends in an ellipsis. */}
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
             <p
               dir="auto"
-              className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap font-display text-quote font-bold leading-snug text-primary"
+              className="min-w-fit flex-1 overflow-hidden text-ellipsis whitespace-nowrap font-display text-quote font-bold leading-snug text-primary"
             >
               {name.text}
             </p>
@@ -190,7 +201,7 @@ export function NameCard({ name, favorited, onToggleFavorite }: NameCardProps) {
                 <TagDesktop key={tag.key} tag={tag} />
               ))}
             </div>
-            <FavoriteButton favorited={favorited} onToggle={() => onToggleFavorite(name.nameId)} />
+            <FavoriteButton favorited={favorited} onToggle={() => onToggleFavorite(name.nameId)} hoverEffect={hoverEffect} />
           </div>
         </div>
       </article>

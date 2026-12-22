@@ -11,7 +11,7 @@
  *    category" effect falls out of the data rather than being hardcoded).
  */
 const PINK_LIGHT = "#fff0f2"
-const BURGUNDY = "#6f1e35"
+const BURGUNDY = "#861b3b"
 
 function mixHex(from: string, to: string, t: number): string {
   const clamped = Math.max(0, Math.min(1, t))

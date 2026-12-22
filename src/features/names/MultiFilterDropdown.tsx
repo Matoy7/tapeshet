@@ -127,7 +127,7 @@ export function MultiFilterDropdown<T extends string>({
               className={cn(
                 "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
                 checked
-                  ? "border-[#6f1e35] bg-[#6f1e35] text-white"
+                  ? "border-[#861b3b] bg-[#861b3b] text-white"
                   : "border-[#e0d5cd] bg-white",
               )}
             >
@@ -135,7 +135,7 @@ export function MultiFilterDropdown<T extends string>({
                 <PhosphorIcon icon={Check} size={10} color="currentColor" weight="bold" />
               ) : null}
             </span>
-            <span className={checked ? "font-medium text-[#1d1b19]" : "text-[#544245]"}>{opt.label}</span>
+            <span className={checked ? "font-medium text-[#35252a]" : "text-[#76676a]"}>{opt.label}</span>
           </button>
         )
       })}
@@ -147,14 +147,14 @@ export function MultiFilterDropdown<T extends string>({
       <button
         type="button"
         onClick={() => setDraft([])}
-        className="text-caption font-medium text-[#877275] hover:text-[#544245]"
+        className="text-caption font-medium text-[#76676a] hover:text-[#76676a]"
       >
         ניקוי
       </button>
       <button
         type="button"
         onClick={commitAndClose}
-        className="rounded-md bg-[#6f1e35] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90"
+        className="rounded-md bg-[#861b3b] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90"
       >
         החלה
       </button>
@@ -170,18 +170,18 @@ export function MultiFilterDropdown<T extends string>({
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#6f1e35]",
+          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#861b3b]",
           "shadow-[0px_2px_3px_rgba(0,0,0,0.05)] transition-colors duration-150 whitespace-nowrap",
           "sm:h-9 sm:px-3.5 sm:font-medium sm:hover:bg-[#fff0f2]",
         )}
       >
         <span>{label}</span>
         {active ? (
-          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#6f1e35] text-[10px] font-semibold leading-none text-white">
+          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#861b3b] text-[10px] font-semibold leading-none text-white">
             {values.length}
           </span>
         ) : null}
-        <ChevronDown className={cn("text-[#877275]", open ? "-scale-y-100" : undefined)} />
+        <ChevronDown className={cn("text-[#76676a]", open ? "-scale-y-100" : undefined)} />
       </button>
 
       {open && !isCompact ? (
@@ -195,7 +195,7 @@ export function MultiFilterDropdown<T extends string>({
             "bg-surface shadow-overlay animate-notifications-in",
           )}
         >
-          <p className="px-3 pt-3 pb-1 text-caption font-semibold text-[#877275]">{label}</p>
+          <p className="px-3 pt-3 pb-1 text-caption font-semibold text-[#76676a]">{label}</p>
           {optionsList}
           {footer}
         </div>
@@ -214,7 +214,7 @@ export function MultiFilterDropdown<T extends string>({
                 className="fixed inset-x-0 bottom-0 z-50 flex max-h-[80vh] flex-col rounded-t-lg border border-border-subtle bg-surface pb-6 shadow-overlay"
               >
                 <span aria-hidden className="mx-auto mb-2 mt-3 block h-1 w-10 shrink-0 rounded-full bg-[#e0d5cd]/50" />
-                <p className="px-4 pb-2 text-body font-semibold text-[#1d1b19]">{label}</p>
+                <p className="px-4 pb-2 text-body font-semibold text-[#35252a]">{label}</p>
                 <div className="px-2.5">{optionsList}</div>
                 {footer}
               </div>

@@ -5,16 +5,22 @@ import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Button } from "@/components/ui/Button"
 import { cn } from "@/lib/cn"
 import { DonutChart, type DonutSegment } from "@/components/ui/DonutChart"
-import { CategoryBarChart, type CategoryBar } from "@/components/ui/CategoryBarChart"
-import { ShowPhoneButton } from "@/features/professionals/ProfessionalCard"
-import { useGeneratedAvatar } from "@/lib/avatar"
+import { FitToBox } from "@/components/ui/FitToBox"
 import { assets } from "@/lib/assets"
-import { rampAt, rampStep } from "@/lib/colorRamp"
+import { rampStep } from "@/lib/colorRamp"
+import { useWheelToHorizontalScroll } from "@/lib/useWheelToHorizontalScroll"
 import { GEAR_CATEGORIES } from "@/data/babyGear"
 import { LEAVING_CATEGORIES } from "@/data/leaving"
-import { PROFESSIONALS, type Professional } from "@/data/professionals"
-import type { NameCardData } from "@/features/names/NameCard"
-import { Heart, UsersThree, WhatsappLogo, X, ChartBar, Star, MapPin } from "@phosphor-icons/react"
+import { PROFESSIONALS } from "@/data/professionals"
+import { ProfessionalCard } from "@/features/professionals/ProfessionalCard"
+import { NameCard, type NameCardData } from "@/features/names/NameCard"
+import {
+  Heart,
+  UsersThree,
+  WhatsappLogo,
+  X,
+  CarSimple,
+} from "@phosphor-icons/react"
 
 /**
  * "אזור אישי" (Personal Area) — the single place that gathers everything the
@@ -44,11 +50,6 @@ type PersonalAreaScreenProps = {
   onToggleLeaving: (id: string) => void
   professionalFavorites: Set<string>
   onToggleProfessionalFavorite: (id: string) => void
-  /** Desktop-only "בעלי מקצוע מומלצים" card: each category row is
-   * clickable and takes the person to בעלי מקצוע, same as the sidebar/
-   * drawer entry — reuses the app's existing navigation rather than
-   * introducing a second way to get there. */
-  onNavigateToProfessionals: () => void
 }
 
 type Chip = { key: string; label: string; onRemove: () => void }
@@ -58,12 +59,12 @@ type Chip = { key: string; label: string; onRemove: () => void }
  * chose and can undo" reads consistently across the app. */
 function RemovableChip({ chip }: { chip: Chip }) {
   return (
-    <span className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f3ede8] ps-1 pe-3 text-[16px] font-medium text-[#1d1b19]">
+    <span className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f3ede8] ps-1 pe-3 text-[16px] font-medium text-[#35252a]">
       <button
         type="button"
         onClick={chip.onRemove}
         aria-label={`הסרת ${chip.label}`}
-        className="flex size-6 shrink-0 items-center justify-center rounded-full text-[#877275] transition-colors duration-150 hover:bg-[#e9e1d9] hover:text-[#1d1b19]"
+        className="flex size-6 shrink-0 items-center justify-center rounded-full text-[#76676a]"
       >
         <PhosphorIcon icon={X} size={11} color="currentColor" weight="bold" />
       </button>
@@ -99,12 +100,12 @@ function PersonalAreaCard({
     <div className="flex h-full flex-col gap-3 rounded-xl border border-[#f0e8e0] bg-white p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[rgba(255,217,222,0.4)]">
+          <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[rgba(255,217,222,0.4)]">
             {icon}
           </span>
-          <span className="text-[20px] font-bold leading-7 text-[#1d1b19]">{title}</span>
+          <span className="text-[18px] font-bold leading-7 text-[#35252a]">{title}</span>
         </div>
-        <span className="shrink-0 rounded-full bg-[#f3ede8] px-2.5 py-1 text-[16px] font-medium leading-5 text-[#544245]">
+        <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[#f3ede8] px-2 text-[14px] font-medium text-[#76676a]">
           {count}
         </span>
       </div>
@@ -116,61 +117,6 @@ function PersonalAreaCard({
         )}
       >
         {children}
-      </div>
-    </div>
-  )
-}
-
-/** One favorited professional's card in "בעלי מקצוע מומלצים" — photo, name,
- * role, location, rating and a contact button, all visible directly (never
- * collapsed behind a click). The photo reuses the app's existing generated-
- * avatar system (`useGeneratedAvatar`, also used on the main בעלי מקצוע
- * screen) rather than a real photo service, so a saved professional looks
- * exactly the same here as everywhere else in the app. The whole card still
- * opens בעלי מקצוע on click, same as before this pass — except the contact
- * button, which stops that click from bubbling so it can act on its own. */
-function RecommendedProfessionalCard({ professional: p, onOpen }: { professional: Professional; onOpen: () => void }) {
-  const avatar = useGeneratedAvatar(p.id)
-
-  return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={onOpen}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") onOpen()
-      }}
-      className="flex w-[272px] max-w-full cursor-pointer flex-col gap-3 rounded-lg border border-[#f0e8e0] bg-white p-3 transition-colors duration-150 hover:bg-[#fff7f5]"
-    >
-      <div className="flex items-center gap-3">
-        {avatar ? (
-          <img src={avatar} alt="" aria-hidden className="size-14 shrink-0 rounded-full bg-[#f8f3ee] object-cover" />
-        ) : (
-          <span aria-hidden className="size-14 shrink-0 rounded-full bg-[#f8f3ee]" />
-        )}
-        <div className="min-w-0 flex-1">
-          <p className="text-[16px] font-semibold leading-5 text-[#1d1b19]">{p.name}</p>
-          <p className="text-[16px] leading-5 text-[#877275]">{p.title}</p>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between gap-2">
-        <span className="flex min-w-0 items-center gap-1 text-[16px] text-[#877275]">
-          <PhosphorIcon icon={MapPin} size={14} color="#877275" />
-          <span className="truncate">{p.areaLabel}</span>
-        </span>
-        {p.rating !== null ? (
-          <span className="flex shrink-0 items-center gap-1 text-[16px] font-medium text-[#1d1b19]">
-            <PhosphorIcon icon={Star} size={14} color="#f0a63a" weight="fill" />
-            {p.rating.toFixed(1)}
-          </span>
-        ) : null}
-      </div>
-
-      {/* Stops the click here so revealing/calling the number doesn't also
-          fire the card's own onOpen. */}
-      <div onClick={(event) => event.stopPropagation()}>
-        <ShowPhoneButton phone={p.phone} style={{ fontSize: 16 }} />
       </div>
     </div>
   )
@@ -247,7 +193,6 @@ export function PersonalAreaScreen({
   onToggleLeaving,
   professionalFavorites,
   onToggleProfessionalFavorite,
-  onNavigateToProfessionals,
 }: PersonalAreaScreenProps) {
   // ---- דברים שצריך לעשות לפני יציאה — checked "לפני שיוצאים" items,
   // grouped by their original checklist sub-category (same pattern as the
@@ -289,8 +234,8 @@ export function PersonalAreaScreen({
   }))
 
   // ---- Favorite Names -----------------------------------------------------
-  const favoriteNames: Chip[] = names
-    .filter((n) => nameFavorites.get(n.nameId))
+  const favoriteNameRecords = names.filter((n) => nameFavorites.get(n.nameId))
+  const favoriteNames: Chip[] = favoriteNameRecords
     .map((n) => ({
       key: n.nameId,
       label: n.text,
@@ -318,22 +263,13 @@ export function PersonalAreaScreen({
     ),
   }))
 
-  // "התקדמות לפי קטגוריות" — % of each לפני יציאה sub-category's own items
-  // that are checked, one bar per category. A category with zero progress
-  // is left out entirely (per the latest brief: only categories with real
-  // progress compete for space), so the remaining bars can run wide and
-  // evenly spread rather than sharing room with empty ones. Color follows
-  // the bar's own value on the same ramp, so the highest-progress bar reads
-  // as the deepest accent without singling one out by hand.
-  const leavingProgressBars: CategoryBar[] = LEAVING_CATEGORIES.filter((category) => category.items.length > 0)
-    .map((category) => {
-      const total = category.items.length
-      const done = category.items.filter((item) => leavingChecked.has(item.id)).length
-      const percent = Math.round((done / total) * 100)
-      return { id: category.id, label: category.title, percent, color: rampAt(percent / 100) }
-    })
-    .filter((bar) => bar.percent > 0)
   const showLeavingCharts = leavingGroups.length > 0
+
+  // Mouse wheel → professionals scroller, one card per notch.
+  const professionalsScrollerRef = useWheelToHorizontalScroll<HTMLUListElement>((el) => {
+    const card = el.firstElementChild as HTMLElement | null
+    return card ? card.offsetWidth + 16 : el.clientWidth
+  })
 
   // Opens WhatsApp's own share/deep-link (wa.me) with the whole page's
   // contents pre-filled as the message — the app launches on a phone if
@@ -345,6 +281,99 @@ export function PersonalAreaScreen({
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer")
   }
 
+  // ---- Saved names / professionals render with the exact same cards as
+  // the בחירת שם and בעלי מקצוע screens (NameCard / ProfessionalCard) —
+  // not a separate dashboard-only card — with hover effects off (this
+  // screen has none) and the phone number always shown. Toggling a card's
+  // heart un-saves it here and on its own screen alike (shared state).
+  // On mobile those cards are white-on-white inside this screen's white
+  // section cards, so they get this screen's hairline border to stay
+  // distinguishable; desktop cards already carry their own border.
+  const savedCardList = "max-sm:[&_article]:border max-sm:[&_article]:border-[#f0e8e0]"
+  const nameCardsGrid = (
+    <ul className={cn("grid grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] gap-3", savedCardList)}>
+      {favoriteNameRecords.map((name) => (
+        <li key={name.nameId} className="flex">
+          <NameCard name={name} favorited onToggleFavorite={onToggleNameFavorite} hoverEffect={false} />
+        </li>
+      ))}
+    </ul>
+  )
+  const professionalCardsGrid = (
+    <ul className={cn("grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3", savedCardList)}>
+      {favoriteProfessionalRecords.map((p) => (
+        <li key={p.id} className="flex">
+          <ProfessionalCard
+            professional={p}
+            favorited
+            onToggleFavorite={onToggleProfessionalFavorite}
+            alwaysShowPhone
+            hoverEffect={false}
+          />
+        </li>
+      ))}
+    </ul>
+  )
+
+  // Desktop dashboard versions of the same two lists — same cards, but in
+  // fixed-size sections: how many names or professionals are saved never
+  // changes a card's or a section's size. Extra items scroll *inside* the
+  // section (names vertically, professionals horizontally); the section
+  // header and its count badge stay put. Scrollbars are hidden but every
+  // input still scrolls: wheel, trackpad, touch, and arrow keys once the
+  // list is focused (it's a focusable, labelled region). Columns follow the
+  // section's own width (container query), not the viewport's.
+  const desktopNameCardsGrid = (
+    <div className="@container">
+      <ul
+        tabIndex={0}
+        aria-label="שמות שמורים"
+        className={cn(
+          "grid h-[256px] auto-rows-[256px] grid-cols-1 gap-3 overflow-y-auto overscroll-y-contain scroll-smooth",
+          "snap-y snap-mandatory rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
+          "@xs:grid-cols-2 @[26rem]:grid-cols-3",
+          "scrollbar-none",
+        )}
+      >
+        {favoriteNameRecords.map((name) => (
+          <li key={name.nameId} className="flex snap-start">
+            <NameCard name={name} favorited onToggleFavorite={onToggleNameFavorite} hoverEffect={false} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+  const desktopProfessionalCardsGrid = (
+    <div className="@container">
+      <ul
+        ref={professionalsScrollerRef}
+        tabIndex={0}
+        aria-label="בעלי מקצוע שמורים"
+        className={cn(
+          "flex h-[248px] gap-4 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory",
+          "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
+          "scrollbar-none",
+        )}
+      >
+        {favoriteProfessionalRecords.map((p) => (
+          <li
+            key={p.id}
+            className="flex h-full w-full shrink-0 snap-start @xl:w-[calc((100%-1rem)/2)] @4xl:w-[calc((100%-2rem)/3)]"
+          >
+            <ProfessionalCard
+              professional={p}
+              favorited
+              onToggleFavorite={onToggleProfessionalFavorite}
+              alwaysShowPhone
+              hoverEffect={false}
+              showAvatar
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+
   // ---- שמות מועדפים — kept as its own variable so the mobile chip-grid
   // (`content`) and the desktop layout (`desktopContent`) don't keep two
   // copies of this JSX in sync by hand. ציוד שנבחר no longer has a card of
@@ -354,15 +383,11 @@ export function PersonalAreaScreen({
   const namesCard =
     favoriteNames.length > 0 ? (
       <PersonalAreaCard
-        icon={<PhosphorIcon icon={Heart} size={22} weight="duotone" color="#6f1e35" />}
+        icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
         title="שמות מועדפים"
         count={favoriteNames.length}
       >
-        <div className="flex flex-wrap items-center gap-2">
-          {favoriteNames.map((chip) => (
-            <RemovableChip key={chip.key} chip={chip} />
-          ))}
-        </div>
+        {nameCardsGrid}
       </PersonalAreaCard>
     ) : null
 
@@ -372,18 +397,14 @@ export function PersonalAreaScreen({
   // grid instead of leaving that row with a single, full-width card.
   const desktopNameSelectionCard = (
     <PersonalAreaCard
-      icon={<PhosphorIcon icon={Heart} size={22} weight="duotone" color="#6f1e35" />}
+      icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
       title="בחירת שם"
       count={favoriteNames.length}
     >
       {favoriteNames.length > 0 ? (
-        <div className="flex flex-wrap items-center gap-2">
-          {favoriteNames.map((chip) => (
-            <RemovableChip key={chip.key} chip={chip} />
-          ))}
-        </div>
+        desktopNameCardsGrid
       ) : (
-        <p className="text-[16px] leading-6 text-[#877275]">עדיין לא נבחרו שמות</p>
+        <p className="h-[256px] text-[14px] leading-5 text-[#76676a]">עדיין לא נבחרו שמות</p>
       )}
     </PersonalAreaCard>
   )
@@ -400,6 +421,7 @@ export function PersonalAreaScreen({
         size="lg"
         fullWidth
         onClick={shareToWhatsApp}
+        hoverEffect={false}
         iconStart={<PhosphorIcon icon={WhatsappLogo} size={20} weight="fill" color="#ffffff" />}
       >
         שלחי את הרשימה בוואטסאפ
@@ -412,11 +434,7 @@ export function PersonalAreaScreen({
       variant="primary"
       size="md"
       onClick={shareToWhatsApp}
-      // The shared Button "md" size is 15px everywhere else in the app;
-      // overridden here (inline style beats a shared class regardless of
-      // stylesheet order) only for this one instance, to meet this page's
-      // own 16px-minimum text rule without changing every other md button.
-      style={{ fontSize: 16 }}
+        hoverEffect={false}
       iconStart={<PhosphorIcon icon={WhatsappLogo} size={16} weight="fill" color="#ffffff" />}
     >
       שלח את הרשימה בוואטסאפ
@@ -427,15 +445,15 @@ export function PersonalAreaScreen({
     <div className="mt-4 grid max-w-[1200px] grid-cols-1 gap-4 lg:grid-cols-2">
       {leavingGroups.length > 0 ? (
         <PersonalAreaCard
-          icon={<PhosphorIcon icon={Heart} size={22} weight="duotone" color="#6f1e35" />}
+          icon={<PhosphorIcon icon={Heart} size={18} weight="duotone" color="#861b3b" />}
           title="דברים שצריך לעשות לפני יציאה"
           count={leavingCount}
         >
           <div className="flex flex-col gap-3">
             {leavingGroups.map((group) => (
               <div key={group.id} className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#877275]">
-                  <PhosphorIcon icon={group.icon} size={14} weight="duotone" color="#877275" />
+                <div className="flex items-center gap-1.5 text-[16px] font-semibold text-[#76676a]">
+                  <PhosphorIcon icon={group.icon} size={14} weight="duotone" color="#76676a" />
                   <span>{group.title}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -454,15 +472,11 @@ export function PersonalAreaScreen({
 
       {favoriteProfessionals.length > 0 ? (
         <PersonalAreaCard
-          icon={<PhosphorIcon icon={UsersThree} size={22} weight="duotone" color="#6f1e35" />}
+          icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#861b3b" />}
           title="בעלי מקצוע מועדפים"
           count={favoriteProfessionals.length}
         >
-          <div className="flex flex-wrap items-center gap-2">
-            {favoriteProfessionals.map((chip) => (
-              <RemovableChip key={chip.key} chip={chip} />
-            ))}
-          </div>
+          {professionalCardsGrid}
         </PersonalAreaCard>
       ) : null}
 
@@ -478,60 +492,50 @@ export function PersonalAreaScreen({
     </div>
   )
 
-  // ---- Desktop-only layout: an even 2-on-2 grid — bar chart + donut on
-  // top, בעלי מקצוע מומלצים + בחירת שם beneath. בחירת שם always renders
-  // (see desktopNameSelectionCard above) specifically so that second row
-  // never collapses to one lonely full-width card the way it used to when
-  // nothing was favorited yet. ציוד שנבחר is mobile-only on this dashboard
-  // per the previous refinement pass (see `content` above). --------------
+  // ---- Desktop-only layout (dashboard composition reference): בחירת שם
+  // and the לפני יציאה donut side by side in two equal columns — בחירת שם
+  // first, so it sits on the right in RTL — then בעלי מקצוע מומלצים as one
+  // full-width card beneath them. One grid, so both rows share the same
+  // edges. Columns switch on the grid's own width (container query): the
+  // sidebar appears at `lg`, so the viewport alone says little about the
+  // room the cards actually have. בחירת שם always renders (see
+  // desktopNameSelectionCard above); with no donut beside it, it takes the
+  // full row instead of leaving an empty half. ---------------------------
   const desktopContent = hasAnyItems ? (
-    <div className="mt-4 max-w-[1200px]">
-      {showLeavingCharts ? (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <PersonalAreaCard
-            icon={<PhosphorIcon icon={ChartBar} size={22} weight="duotone" color="#6f1e35" />}
-            title="ההתקדמות שלי"
-            count={leavingProgressBars.length}
-            centerContent
-          >
-            <CategoryBarChart bars={leavingProgressBars} />
-          </PersonalAreaCard>
+    <div className="@container mt-6">
+      <div className="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
+        <div className={cn("grid", !showLeavingCharts && "@4xl:col-span-2")}>{desktopNameSelectionCard}</div>
 
+        {showLeavingCharts ? (
           <PersonalAreaCard
-            icon={<PhosphorIcon icon={Heart} size={22} weight="duotone" color="#6f1e35" />}
+            icon={<PhosphorIcon icon={CarSimple} size={18} weight="duotone" color="#861b3b" />}
             title="דברים שצריך לעשות לפני יציאה"
             count={leavingCount}
             centerContent
           >
-            <DonutChart segments={leavingDonutSegments} total={leavingCount} centerCaption="פריטים בסך הכל" />
-          </PersonalAreaCard>
-        </div>
-      ) : null}
-
-      <div className={`grid grid-cols-1 gap-4 lg:grid-cols-2 ${showLeavingCharts ? "mt-4" : ""}`}>
-        {favoriteProfessionalRecords.length > 0 ? (
-          <PersonalAreaCard
-            icon={<PhosphorIcon icon={UsersThree} size={22} weight="duotone" color="#6f1e35" />}
-            title="בעלי מקצוע מומלצים"
-            count={favoriteProfessionals.length}
-          >
-            <div className="flex flex-wrap gap-3">
-              {favoriteProfessionalRecords.map((professional) => (
-                <RecommendedProfessionalCard
-                  key={professional.id}
-                  professional={professional}
-                  onOpen={onNavigateToProfessionals}
-                />
-              ))}
-            </div>
+            {/* Scales up uniformly to fill the card (sized by the row) —
+                see FitToBox. */}
+            <FitToBox maxScale={1.5}>
+              <DonutChart segments={leavingDonutSegments} center={{ value: leavingCount, caption: "פריטים בסך הכל" }} />
+            </FitToBox>
           </PersonalAreaCard>
         ) : null}
 
-        {desktopNameSelectionCard}
+        {favoriteProfessionalRecords.length > 0 ? (
+          <div className="grid @4xl:col-span-2">
+            <PersonalAreaCard
+              icon={<PhosphorIcon icon={UsersThree} size={18} weight="duotone" color="#861b3b" />}
+              title="בעלי מקצוע מומלצים"
+              count={favoriteProfessionalRecords.length}
+            >
+              {desktopProfessionalCardsGrid}
+            </PersonalAreaCard>
+          </div>
+        ) : null}
       </div>
     </div>
   ) : (
-    <div className="mt-4 max-w-[1200px]">
+    <div className="mt-4">
       <EmptyState
         image={assets.emptyStateBrain}
         title="אין עדיין פריטים להצגה"
@@ -549,8 +553,8 @@ export function PersonalAreaScreen({
       <div className="sm:hidden">
         <div className="flex flex-col items-center pb-2 pt-1 text-center">
           <img src={assets.homePersonalArea} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-          <h1 className="text-[26px] font-black leading-[34px] text-[#6f1e35]">אזור אישי</h1>
-          <p className="mt-1 text-[16px] leading-[22px] text-[#544245]">כל מה ששמרת בטפשת במקום אחד</p>
+          <h1 className="text-[26px] font-black leading-[34px] text-[#861b3b]">אזור אישי</h1>
+          <p className="mt-1 text-[16px] leading-[22px] text-[#76676a]">כל מה ששמרת בטפשת במקום אחד</p>
         </div>
 
         {content}

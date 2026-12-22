@@ -24,16 +24,19 @@ export function CategoryBarChart({ bars }: { bars: CategoryBar[] }) {
   return (
     <div className="flex flex-col gap-4">
       {bars.map((bar) => (
-        <div key={bar.id} className="flex flex-col gap-1.5">
-          <div className="flex items-start justify-between gap-3">
-            <span className="text-[16px] font-semibold leading-5 text-[#1d1b19]">{bar.label}</span>
-            <span className="shrink-0 text-[16px] font-bold leading-5 text-[#6f1e35]">{bar.percent}%</span>
-          </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: TRACK_COLOR }}>
+        <div key={bar.id} className="flex flex-col gap-2">
+          <span className="text-[14px] font-semibold leading-5 text-[#35252a]">{bar.label}</span>
+          {/* 24px pill track; the % sits inside the fill, white, at the
+              fill's leading edge (left in RTL). The fill never shrinks below
+              the width its own label needs (min-w), so even a low value
+              keeps its % fully inside the bar with padding on both sides. */}
+          <div className="h-6 w-full overflow-hidden rounded-full" style={{ backgroundColor: TRACK_COLOR }}>
             <div
-              className="h-full rounded-full"
-              style={{ width: `${Math.max(bar.percent, 3)}%`, backgroundColor: bar.color }}
-            />
+              className="flex h-full min-w-12 items-center justify-end rounded-full px-2"
+              style={{ width: `${bar.percent}%`, backgroundColor: bar.color }}
+            >
+              <span className="text-[13px] font-semibold leading-none text-white">{bar.percent}%</span>
+            </div>
           </div>
         </div>
       ))}

@@ -76,8 +76,8 @@ export function NameFiltersBar({ value, onChange, onFilterClick }: NameFiltersBa
                 "flex h-9 shrink-0 items-center rounded-full px-4 text-body-sm font-semibold transition-colors duration-150",
                 "sm:h-7 sm:px-3 sm:font-medium",
                 active
-                  ? "bg-[#ffd9de] text-[#6f1e35] shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-                  : "bg-white text-[#544245] sm:bg-transparent sm:hover:text-[#6f1e35]",
+                  ? "bg-[#fce8ed] text-[#861b3b] shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
+                  : "bg-white text-[#76676a] sm:bg-transparent sm:hover:text-[#861b3b]",
               )}
             >
               {tab.label}

@@ -44,7 +44,7 @@ function Checkbox({ checked }: { checked: boolean }) {
       className={cn(
         "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
         checked
-          ? "border-[#6f1e35] bg-[#6f1e35] text-white sm:border-accent sm:bg-accent sm:text-content-inverse"
+          ? "border-[#861b3b] bg-[#861b3b] text-white sm:border-accent sm:bg-accent sm:text-content-inverse"
           : "border-border-strong bg-surface",
       )}
     >
@@ -76,7 +76,7 @@ function LetterPicker({
             className={cn(
               "flex size-7 shrink-0 items-center justify-center rounded-full border text-caption font-medium transition-colors duration-150",
               selected === letter
-                ? "border-[#6f1e35] bg-[#6f1e35] text-white sm:border-accent sm:bg-accent sm:text-content-inverse"
+                ? "border-[#861b3b] bg-[#861b3b] text-white sm:border-accent sm:bg-accent sm:text-content-inverse"
                 : "border-border bg-surface text-content-secondary hover:bg-surface-hover",
             )}
           >
@@ -203,7 +203,7 @@ export function MoreFiltersDropdown({ value, onChange, onOptionClick }: MoreFilt
       <button
         type="button"
         onClick={commitAndClose}
-        className="rounded-md bg-[#6f1e35] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90 sm:bg-accent sm:text-content-inverse"
+        className="rounded-md bg-[#861b3b] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90 sm:bg-accent sm:text-content-inverse"
       >
         החלה
       </button>
@@ -219,18 +219,18 @@ export function MoreFiltersDropdown({ value, onChange, onOptionClick }: MoreFilt
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#6f1e35]",
+          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#861b3b]",
           "shadow-[0px_2px_3px_rgba(0,0,0,0.05)] transition-colors duration-150 whitespace-nowrap",
           "sm:h-9 sm:rounded-full sm:border sm:bg-surface sm:px-3.5 sm:font-medium sm:text-content-secondary sm:shadow-none sm:hover:bg-surface-hover",
           activeCount > 0 ? "sm:border-accent/40" : "sm:border-border",
         )}
       >
-        <span className="shrink-0 text-[#6f1e35]/60 sm:text-content-muted">
+        <span className="shrink-0 text-[#861b3b]/60 sm:text-content-muted">
           <PhosphorIcon icon={Funnel} size={16} color="currentColor" />
         </span>
         <span>עוד פילטרים</span>
         {activeCount > 0 ? (
-          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#6f1e35] text-[10px] font-semibold leading-none text-white sm:bg-accent sm:text-content-inverse">
+          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#861b3b] text-[10px] font-semibold leading-none text-white sm:bg-accent sm:text-content-inverse">
             {activeCount}
           </span>
         ) : null}

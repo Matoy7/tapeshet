@@ -55,9 +55,9 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
               {icon}
             </span>
             <div className="flex min-w-0 flex-col items-start text-right">
-              <span className="text-[17px] font-semibold leading-6 text-[#1d1b19]">{title}</span>
+              <span className="text-[17px] font-semibold leading-6 text-[#35252a]">{title}</span>
               {subtitle ? (
-                <span className="text-[12px] font-normal leading-[18px] text-[#544245]">{subtitle}</span>
+                <span className="text-[12px] font-normal leading-[18px] text-[#76676a]">{subtitle}</span>
               ) : null}
             </div>
           </div>
@@ -65,7 +65,7 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
           <div className="flex shrink-0 items-center gap-2">
             {badge}
             <span className={cn("shrink-0 transition-transform duration-200", open ? "rotate-180" : "")}>
-              <PhosphorIcon icon={CaretDown} size={16} color="#6f1e35" />
+              <PhosphorIcon icon={CaretDown} size={16} color="#861b3b" />
             </span>
           </div>
         </button>

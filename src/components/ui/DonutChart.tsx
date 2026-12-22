@@ -1,6 +1,11 @@
 import { Cell, Pie, PieChart } from "recharts"
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
-import { CHART_GRID_STROKE, CHART_MIN_LABEL_PERCENT, getOnFillLabelColor } from "@/lib/chartTheme"
+import { ChartContainer, type ChartConfig } from "@/components/ui/chart"
+import {
+  CHART_GRID_STROKE,
+  CHART_LIGHT_FILL_EDGE,
+  getOnFillLabelColor,
+  isNearWhiteFill,
+} from "@/lib/chartTheme"
 
 export type DonutSegment = {
   id: string
@@ -11,9 +16,9 @@ export type DonutSegment = {
 
 type DonutChartProps = {
   segments: DonutSegment[]
-  total: number
-  /** Shown under the big total number in the center, e.g. "פריטים בסך הכל". */
-  centerCaption: string
+  /** Optional total in the ring's hole, with a short caption under it
+   * (e.g. 6 / "פריטים בסך הכל"). Omitted → the hole stays empty. */
+  center?: { value: number; caption: string }
 }
 
 // ~14% larger overall, ~23% thicker ring than the first pass — the donut
@@ -40,15 +45,14 @@ type SliceLabelProps = {
   payload: DonutSegment
 }
 
-/** A % label centered on a slice's own arc — only for slices large enough
- * to hold one legibly; smaller slices are still identified via the legend
- * (color is never the only way to tell slices apart). Text color follows
+/** The slice's item count (not a percentage — the donut shows how the
+ * items are distributed across categories, not progress), centered on its
+ * own arc. Every slice gets its count: the legend lists category names
+ * only, so the ring is the one place a count appears. Text color follows
  * the slice's own fill (light fills get dark text, dark fills get white)
  * rather than assuming every slice is dark enough for white. */
 function renderSliceLabel(props: SliceLabelProps) {
-  const { cx, cy, midAngle, innerRadius, outerRadius, percent, index, payload } = props
-  const roundedPercent = Math.round(percent * 100)
-  if (roundedPercent < CHART_MIN_LABEL_PERCENT) return null
+  const { cx, cy, midAngle, innerRadius, outerRadius, index, payload } = props
 
   const radius = (innerRadius + outerRadius) / 2
   const radians = (-midAngle * Math.PI) / 180
@@ -62,11 +66,11 @@ function renderSliceLabel(props: SliceLabelProps) {
       y={y}
       textAnchor="middle"
       dominantBaseline="middle"
-      fontSize={16}
+      fontSize={14}
       fontWeight={700}
       fill={getOnFillLabelColor(payload.color)}
     >
-      {roundedPercent}%
+      {payload.count}
     </text>
   )
 }
@@ -79,7 +83,7 @@ function renderSliceLabel(props: SliceLabelProps) {
  * in an RTL flex row it lands on the right per the brief, with the ring
  * itself to its left.
  */
-export function DonutChart({ segments, total, centerCaption }: DonutChartProps) {
+export function DonutChart({ segments, center }: DonutChartProps) {
   const config: ChartConfig = Object.fromEntries(
     segments.map((segment) => [segment.id, { label: segment.label, color: segment.color }]),
   )
@@ -88,28 +92,28 @@ export function DonutChart({ segments, total, centerCaption }: DonutChartProps) 
     // gap-4 rather than the wider gap the first pass used — legend and ring
     // read as one connected unit instead of two separate elements.
     <div className="flex items-center justify-center gap-4">
-      <ul className="flex min-w-0 flex-col gap-2.5">
+      <ul className="flex min-w-0 flex-col gap-2">
         {segments.map((segment) => (
-          <li key={segment.id} className="flex min-w-0 items-center gap-2.5">
+          <li key={segment.id} className="flex min-w-0 items-center gap-2">
             {/* A thin white ring around each dot separates it from its own
                 fill's neighbors and reads as a deliberate, finished mark
                 rather than a flat color swatch. */}
             <span
               aria-hidden
-              className="size-3 shrink-0 rounded-full ring-2 ring-white"
-              style={{ backgroundColor: segment.color, boxShadow: "0 0 0 1px rgba(29,27,25,0.06)" }}
+              className="size-2.5 shrink-0 rounded-full ring-2 ring-white"
+              style={{
+                backgroundColor: segment.color,
+                // Near-white swatches get the same hairline edge as their
+                // slice, so the legend dot doesn't vanish either.
+                boxShadow: isNearWhiteFill(segment.color)
+                  ? `inset 0 0 0 1px ${CHART_LIGHT_FILL_EDGE}`
+                  : "0 0 0 1px rgba(29,27,25,0.06)",
+              }}
             />
-            <span className="flex min-w-0 flex-col">
-              {/* Hierarchy through weight + color, not through shrinking
-                  below the page's 16px minimum: category name stronger,
-                  item count lighter and muted. No truncate — a category
-                  name should never be cut off, it wraps instead. */}
-              <span className="text-[16px] font-semibold leading-5 text-tafsheet-text-primary">
-                {segment.label}
-              </span>
-              <span className="text-[16px] font-normal leading-5 text-tafsheet-text-muted">
-                {segment.count} פריטים
-              </span>
+            {/* Category name only — the count lives on the slice itself. No
+                truncate: a category name wraps rather than being cut off. */}
+            <span className="min-w-0 text-[14px] font-semibold leading-5 text-tafsheet-text-primary">
+              {segment.label}
             </span>
           </li>
         ))}
@@ -151,23 +155,27 @@ export function DonutChart({ segments, total, centerCaption }: DonutChartProps) 
               labelLine={false}
               isAnimationActive={false}
             >
-              {segments.map((segment) => (
-                <Cell key={segment.id} fill={segment.color} />
-              ))}
+              {/* A near-white slice (the pink-light end of the ramp) would
+                  melt into the white card — it gets a 1px dusty-pink
+                  hairline edge; every other slice stays edge-less. */}
+              {segments.map((segment) =>
+                isNearWhiteFill(segment.color) ? (
+                  <Cell key={segment.id} fill={segment.color} stroke={CHART_LIGHT_FILL_EDGE} strokeWidth={1} />
+                ) : (
+                  <Cell key={segment.id} fill={segment.color} />
+                ),
+              )}
             </Pie>
-            <ChartTooltip
-              content={<ChartTooltipContent hideLabel formatter={(value) => `${value} פריטים`} />}
-            />
           </PieChart>
         </ChartContainer>
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-[30px] font-extrabold leading-8 text-tafsheet-text-primary">{total}</span>
-          {/* Kept clearly secondary to the total — smaller, lighter weight,
-              muted color — while still meeting the page's 16px floor. */}
-          <span className="mt-0.5 max-w-[104px] text-center text-[16px] font-normal leading-[18px] text-tafsheet-text-muted">
-            {centerCaption}
-          </span>
-        </div>
+        {center ? (
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-[30px] font-extrabold leading-8 text-tafsheet-text-primary">{center.value}</span>
+            <span className="mt-0.5 max-w-[96px] text-center text-[14px] leading-[18px] text-tafsheet-text-muted">
+              {center.caption}
+            </span>
+          </div>
+        ) : null}
       </div>
     </div>
   )

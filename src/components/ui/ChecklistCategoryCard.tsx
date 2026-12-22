@@ -34,13 +34,13 @@ export function ChecklistCategoryCard({ icon, title, items, checked, onToggle }:
             {icon}
           </span>
           <div className="flex min-w-0 flex-col items-start text-right">
-            <span className="text-[20px] font-semibold leading-6 text-[#1d1b19]">{title}</span>
+            <span className="text-[20px] font-semibold leading-6 text-[#35252a]">{title}</span>
           </div>
         </div>
         <span
           className={
             "shrink-0 rounded-full px-2 py-0.5 text-[13px] font-semibold leading-[18px] " +
-            (hasProgress ? "bg-[#ffd9de] text-[#6f1e35]" : "bg-[#f3ede8] text-[#544245]")
+            (hasProgress ? "bg-[#fce8ed] text-[#861b3b]" : "bg-[#f3ede8] text-[#76676a]")
           }
         >
           {doneCount}/{total}

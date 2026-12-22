@@ -302,6 +302,7 @@ export default function App() {
         activeNavId={mobileView}
         mobileCategories={mobileCategories}
         activeMobileCategoryId={mobileView}
+        fullWidthContent={mobileView === "personal"}
         userName={userName}
         avatarUrl={avatarUrl}
         canUpgrade={canUpgradeAccount(session.user)}
@@ -369,7 +370,6 @@ export default function App() {
             onToggleLeaving={toggleLeaving}
             professionalFavorites={professionalFavorites}
             onToggleProfessionalFavorite={toggleProfessionalFavorite}
-            onNavigateToProfessionals={() => setMobileView("professionals")}
           />
         </div>
 
@@ -390,8 +390,8 @@ export default function App() {
               <div className="sm:hidden">
                 <div className="flex flex-col items-center pb-2 pt-1 text-center">
                   <img src={assets.homeNames} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-                  <h1 className="text-[26px] font-black leading-[34px] text-[#6f1e35]">בחירת שם</h1>
-                  <p className="mt-1 text-[14px] leading-[22px] text-[#544245]">
+                  <h1 className="text-[26px] font-black leading-[34px] text-[#861b3b]">בחירת שם</h1>
+                  <p className="mt-1 text-[14px] leading-[22px] text-[#76676a]">
                     עיינו, חפשו וסננו מתוך הקטלוג המשותף של טפשת, ושמרו את השמות שאהבתם.
                   </p>
                 </div>
@@ -426,15 +426,15 @@ export default function App() {
 
             {!namesLoading && !namesError ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-[15px] font-medium text-[#544245] sm:text-body-sm sm:text-content-secondary">
+                <p className="text-[15px] font-medium text-[#76676a] sm:text-body-sm sm:text-content-secondary">
                   {names.length} שמות נמצאו
                 </p>
-                <label className="flex items-center gap-1.5 text-[15px] font-medium text-[#6f1e35] sm:text-caption sm:font-normal sm:text-content-muted">
+                <label className="flex items-center gap-1.5 text-[15px] font-medium text-[#861b3b] sm:text-caption sm:font-normal sm:text-content-muted">
                   מיון:
                   <select
                     value={sort}
                     onChange={(e) => setSort(e.target.value as "alphabetical" | "popularity")}
-                    className="rounded-md border-0 bg-transparent px-1 py-1 text-[15px] font-medium text-[#6f1e35] sm:border sm:border-border sm:bg-surface sm:px-2 sm:text-caption sm:text-content-primary"
+                    className="rounded-md border-0 bg-transparent px-1 py-1 text-[15px] font-medium text-[#861b3b] sm:border sm:border-border sm:bg-surface sm:px-2 sm:text-caption sm:text-content-primary"
                   >
                     <option value="alphabetical">לפי א-ב</option>
                     <option value="popularity">לפי פופולריות</option>
