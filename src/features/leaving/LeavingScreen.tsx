@@ -276,7 +276,7 @@ export function LeavingScreen({ checked, onToggle: toggle }: LeavingScreenProps)
         <span aria-hidden className="mt-0.5 shrink-0">
           <PhosphorIcon icon={ShieldCheck} size={16} weight="duotone" color="#861b3b" />
         </span>
-        <p className="text-right text-[12px] leading-[16.5px] text-[#35252a] sm:text-[14px] sm:leading-5">
+        <p className="text-start text-[12px] leading-[16.5px] text-[#35252a] sm:text-[14px] sm:leading-5">
           <span className="font-semibold">טיפ: </span>
           <span className="font-normal">
             עדיף להכין מראש כדי לצאת בנחת ולהינות מהרגע. גם אם שכחתם משהו — את עדיין עושה את זה מעולה.

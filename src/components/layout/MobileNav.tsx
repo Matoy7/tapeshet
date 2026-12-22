@@ -63,7 +63,7 @@ export function MobileNav({
   return (
     <div
       className={cn("lg:hidden", !open && "pointer-events-none")}
-      aria-hidden={!open}
+      inert={!open}
     >
       <div
         onClick={onClose}

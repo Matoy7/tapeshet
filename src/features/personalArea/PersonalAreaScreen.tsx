@@ -267,21 +267,19 @@ export function PersonalAreaScreen({
   // not a separate dashboard-only card — with hover effects off (this
   // screen has none) and the phone number always shown. Toggling a card's
   // heart un-saves it here and on its own screen alike (shared state).
-  // On mobile those cards are white-on-white inside this screen's white
-  // section cards, so they get this screen's hairline border to stay
-  // distinguishable; desktop cards already carry their own border.
-  const savedCardList = "max-sm:[&_article]:border max-sm:[&_article]:border-[#f0e8e0]"
+  // They sit inside this screen's section cards, so they are `nested`: a
+  // tint of the page color, not a second bordered card inside the first.
   const nameCardsGrid = (
-    <ul className={cn("grid grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] gap-3", savedCardList)}>
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] gap-3">
       {favoriteNameRecords.map((name) => (
         <li key={name.nameId} className="flex">
-          <NameCard name={name} favorited onToggleFavorite={onToggleNameFavorite} hoverEffect={false} />
+          <NameCard name={name} favorited onToggleFavorite={onToggleNameFavorite} hoverEffect={false} nested />
         </li>
       ))}
     </ul>
   )
   const professionalCardsGrid = (
-    <ul className={cn("grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3", savedCardList)}>
+    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3">
       {favoriteProfessionalRecords.map((p) => (
         <li key={p.id} className="flex">
           <ProfessionalCard
@@ -290,6 +288,7 @@ export function PersonalAreaScreen({
             onToggleFavorite={onToggleProfessionalFavorite}
             alwaysShowPhone
             hoverEffect={false}
+            nested
           />
         </li>
       ))}
@@ -318,7 +317,7 @@ export function PersonalAreaScreen({
       >
         {favoriteNameRecords.map((name) => (
           <li key={name.nameId} className="flex snap-start">
-            <NameCard name={name} favorited onToggleFavorite={onToggleNameFavorite} hoverEffect={false} />
+            <NameCard name={name} favorited onToggleFavorite={onToggleNameFavorite} hoverEffect={false} nested />
           </li>
         ))}
       </ul>
@@ -347,6 +346,7 @@ export function PersonalAreaScreen({
               onToggleFavorite={onToggleProfessionalFavorite}
               alwaysShowPhone
               hoverEffect={false}
+              nested
               showAvatar
             />
           </li>

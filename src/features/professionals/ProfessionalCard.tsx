@@ -8,6 +8,7 @@ import type { Professional } from "@/data/professionals"
 function Tag({ label, size = "sm" }: { label: string; size?: "sm" | "md" }) {
   return (
     <span
+      data-tag
       className={cn(
         "inline-flex shrink-0 items-center whitespace-nowrap rounded-sm bg-[#f3ede8] font-medium text-[#76676a]",
         size === "md" ? "h-7 px-2.5 text-[13px]" : "h-6 px-2 text-caption",
@@ -60,7 +61,7 @@ export function ShowPhoneButton({
         href={`tel:${phone}`}
         dir="ltr"
         className={cn(
-          "flex h-10 w-full items-center justify-center gap-2 rounded-md bg-[#fce8ed] text-[15px] font-semibold text-[#861b3b]",
+          "flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#fce8ed] text-body font-medium text-[#861b3b] sm:h-10",
           hoverEffect && "transition-colors duration-150 hover:bg-[#fff0f2]",
           className,
         )}
@@ -75,7 +76,7 @@ export function ShowPhoneButton({
       type="button"
       onClick={() => setRevealed(true)}
       className={cn(
-        "flex h-10 w-full items-center justify-center gap-1.5 rounded-md bg-[#fce8ed] text-[15px] font-semibold text-[#861b3b]",
+        "flex h-11 w-full items-center justify-center gap-1.5 rounded-md bg-[#fce8ed] text-body font-medium text-[#861b3b] sm:h-10",
         hoverEffect && "transition-colors duration-150 hover:bg-[#fff0f2]",
         className,
       )}
@@ -92,12 +93,14 @@ type ProfessionalCardProps = {
   onToggleFavorite: (id: string) => void
   /** Show the phone number directly instead of behind "הצגת מספר". */
   alwaysShowPhone?: boolean
-  /** Hover feedback on/off (card shadow + phone button). On by default. */
+  /** Hover feedback on/off (card border + phone button). On by default. */
   hoverEffect?: boolean
   /** Desktop card only: show the round profile photo beside the name, as
    * the mobile card always does. Off by default (the בעלי מקצוע screen's
    * desktop grid has no photo); אזור אישי turns it on. */
   showAvatar?: boolean
+  /** Inside another card: a tint instead of a second bordered card. */
+  nested?: boolean
 }
 
 /**
@@ -115,13 +118,19 @@ export function ProfessionalCard({
   alwaysShowPhone = false,
   hoverEffect = true,
   showAvatar = false,
+  nested = false,
 }: ProfessionalCardProps) {
   const avatar = useGeneratedAvatar(p.id)
 
   return (
     <>
       {/* ---------------------------------------------------------------- Mobile */}
-      <article className="flex w-full flex-col gap-3 rounded-lg border border-[#d9cbc2] bg-white p-4 sm:hidden">
+      <article
+        className={cn(
+          "flex w-full flex-col gap-3 p-4 sm:hidden",
+          nested ? "rounded-md bg-bg [&_[data-tag]]:bg-white" : "rounded-lg border border-[#d9cbc2] bg-white",
+        )}
+      >
         <div className="flex items-start gap-3">
           {avatar ? (
             <img src={avatar} alt="" aria-hidden className="size-14 shrink-0 rounded-full bg-[#f8f3ee] object-cover" />
@@ -140,7 +149,7 @@ export function ProfessionalCard({
             aria-label={favorited ? "הסירו מהמועדפים" : "הוסיפו למועדפים"}
             onClick={() => onToggleFavorite(p.id)}
             className={cn(
-              "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors",
+              "flex size-11 shrink-0 items-center justify-center rounded-full transition-colors",
               favorited ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
             )}
           >
@@ -169,7 +178,8 @@ export function ProfessionalCard({
       {/* --------------------------------------------------------------- Desktop */}
       <article
         className={cn(
-          "hidden h-full w-full flex-col justify-between gap-4 rounded-lg border border-[#d9cbc2] bg-surface p-5 sm:flex",
+          "hidden h-full w-full flex-col justify-between gap-4 sm:flex",
+          nested ? "rounded-md bg-bg [&_[data-tag]]:bg-white p-4" : "rounded-lg border border-[#d9cbc2] bg-surface p-5",
           hoverEffect && "transition-colors duration-150 hover:border-[#861b3b]/40",
         )}
       >
@@ -199,43 +209,40 @@ export function ProfessionalCard({
                 aria-pressed={favorited}
                 aria-label={favorited ? "הסירו מהמועדפים" : "הוסיפו למועדפים"}
                 onClick={() => onToggleFavorite(p.id)}
-                className="shrink-0"
+                className="-m-2 flex size-9 shrink-0 items-center justify-center rounded-md transition-colors duration-150 hover:bg-[#fff0f2]"
               >
                 <PhosphorIcon icon={Heart} size={18} color="#861b3b" weight={favorited ? "fill" : "regular"} />
               </button>
             </div>
           ) : (
             <>
-          <div className="flex items-start justify-between gap-2">
-            <button
-              type="button"
-              aria-pressed={favorited}
-              aria-label={favorited ? "הסירו מהמועדפים" : "הוסיפו למועדפים"}
-              onClick={() => onToggleFavorite(p.id)}
-              className="shrink-0"
-            >
-              <PhosphorIcon icon={Heart} size={18} color="#861b3b" weight={favorited ? "fill" : "regular"} />
-            </button>
-            <div className="min-w-0 flex-1 text-right">
-              <p className="truncate font-display text-card-title font-bold text-primary">{p.name}</p>
-              <p className="mt-0.5 truncate text-body-sm text-content-muted">{p.title}</p>
-            </div>
-          </div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-display text-card-title font-bold text-primary">{p.name}</p>
+                  <p className="mt-0.5 truncate text-body-sm text-content-muted">{p.title}</p>
+                </div>
+                <button
+                  type="button"
+                  aria-pressed={favorited}
+                  aria-label={favorited ? "הסירו מהמועדפים" : "הוסיפו למועדפים"}
+                  onClick={() => onToggleFavorite(p.id)}
+                  className="-m-2 flex size-9 shrink-0 items-center justify-center rounded-md transition-colors duration-150 hover:bg-[#fff0f2]"
+                >
+                  <PhosphorIcon icon={Heart} size={18} color="#861b3b" weight={favorited ? "fill" : "regular"} />
+                </button>
+              </div>
 
-          <p className="flex items-center justify-end gap-1 text-body-sm text-content-secondary">
-            {p.areaLabel}
-            <PhosphorIcon icon={MapPin} size={16} color="#76676a" />
-          </p>
+              <p className="flex items-center gap-1 text-body-sm text-content-secondary">
+                <PhosphorIcon icon={MapPin} size={16} color="#76676a" />
+                {p.areaLabel}
+              </p>
 
-          <div className="flex items-center justify-end gap-1">
-            <RatingRow rating={p.rating} reviewCount={p.reviewCount} />
-          </div>
-
+              <RatingRow rating={p.rating} reviewCount={p.reviewCount} />
             </>
           )}
 
           {p.displayTags.length > 0 ? (
-            <div className="flex flex-wrap items-center justify-end gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {p.displayTags.slice(0, 2).map((tag) => (
                 <Tag key={tag} label={tag} />
               ))}

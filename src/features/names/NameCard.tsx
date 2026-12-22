@@ -5,15 +5,6 @@ import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Heart } from "@phosphor-icons/react"
 import type { Origin, Meaning, Style } from "@/data/names"
 
-/**
- * Mobile-only heart glyph. The reference always renders the same outline
- * heart regardless of saved state — only its circular background toggles
- * color — so this stays a single constant burgundy-stroke glyph.
- */
-function MobileHeartGlyph() {
-  return <PhosphorIcon icon={Heart} size={16} color="#861b3b" weight="regular" />
-}
-
 export type NameCardData = {
   nameId: string
   text: string
@@ -38,7 +29,7 @@ const GENDER_LABEL: Record<"boy" | "girl" | "unisex", string> = {
 // made the desktop card read as a different product from mobile.
 function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center rounded-sm bg-[#f3ede8] px-2 text-caption font-medium text-[#76676a]">
+    <span data-tag className="inline-flex h-6 shrink-0 items-center rounded-sm bg-[#f3ede8] px-2 text-caption font-medium text-[#76676a]">
       {GENDER_LABEL[gender]}
     </span>
   )
@@ -52,7 +43,7 @@ function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
  */
 function TagDesktop({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-sm bg-[#f3ede8] px-2 text-caption font-medium text-[#76676a]">
+    <span data-tag className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-sm bg-[#f3ede8] px-2 text-caption font-medium text-[#76676a]">
       {tag.label}
     </span>
   )
@@ -67,7 +58,7 @@ function TagDesktop({ tag }: { tag: CardTag }) {
  */
 function TagMobile({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-sm bg-[#f3ede8] px-2.5 text-[13px] font-medium text-[#76676a]">
+    <span data-tag className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-sm bg-[#f3ede8] px-2.5 text-[13px] font-medium text-[#76676a]">
       {tag.label}
     </span>
   )
@@ -77,8 +68,10 @@ type NameCardProps = {
   name: NameCardData
   favorited: boolean
   onToggleFavorite: (nameId: string) => void
-  /** Hover feedback on/off (card shadow + heart). On by default. */
+  /** Hover feedback on/off (card border + heart). On by default. */
   hoverEffect?: boolean
+  /** Inside another card: a tint instead of a second bordered card. */
+  nested?: boolean
 }
 
 /**
@@ -99,7 +92,7 @@ type NameCardProps = {
  * rather than reproducing either layout faithfully. Desktop's block below
  * is untouched, byte-for-byte, from before this mobile pass.
  */
-export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true }: NameCardProps) {
+export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true, nested = false }: NameCardProps) {
   const tags: CardTag[] = [
     ...name.origins.slice(0, 1).map(originTag),
     ...name.meanings.slice(0, 1).map(meaningTag),
@@ -113,10 +106,15 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
           it, burgundy type, warm-neutral tags, heart pinned beside the
           text column (not in a header/footer split).
       ------------------------------------------------------------------ */}
-      <article className="flex w-full items-start justify-between gap-4 rounded-lg border border-[#d9cbc2] bg-white p-5 sm:hidden">
-        <div className="flex min-w-0 flex-1 flex-col items-start text-right">
-          <p dir="auto" className="mb-1 w-full text-right font-sans text-[20px] font-semibold leading-7 text-[#861b3b]">
-            {name.text}
+      <article
+        className={cn(
+          "flex w-full items-start justify-between gap-4 sm:hidden",
+          nested ? "rounded-md bg-bg [&_[data-tag]]:bg-white p-4" : "rounded-lg border border-[#d9cbc2] bg-white p-5",
+        )}
+      >
+        <div className="flex min-w-0 flex-1 flex-col items-start text-start">
+          <p className="mb-1 w-full text-start font-sans text-[20px] font-semibold leading-7 text-[#861b3b]">
+            <bdi>{name.text}</bdi>
           </p>
 
           {name.meaningHe ? (
@@ -149,11 +147,11 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
             onToggleFavorite(name.nameId)
           }}
           className={cn(
-            "flex size-10 shrink-0 items-center justify-center rounded-full transition-colors",
+            "flex size-11 shrink-0 items-center justify-center rounded-full transition-colors",
             favorited ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
           )}
         >
-          <MobileHeartGlyph />
+          <PhosphorIcon icon={Heart} size={16} color="#861b3b" weight={favorited ? "fill" : "regular"} />
         </button>
       </article>
 
@@ -162,7 +160,8 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
       ------------------------------------------------------------------ */}
       <article
         className={cn(
-          "hidden h-full min-h-[196px] w-full flex-col justify-between rounded-lg border border-[#d9cbc2] bg-surface p-6 sm:flex",
+          "hidden h-full min-h-[196px] w-full flex-col justify-between sm:flex",
+          nested ? "rounded-md bg-bg [&_[data-tag]]:bg-white p-4" : "rounded-lg border border-[#d9cbc2] bg-surface p-5",
           hoverEffect && "transition-colors duration-150 hover:border-[#861b3b]/40",
         )}
       >
@@ -173,10 +172,9 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
               name wider than the whole card still ends in an ellipsis. */}
           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
             <p
-              dir="auto"
               className="min-w-fit flex-1 overflow-hidden text-ellipsis whitespace-nowrap font-display text-quote font-bold leading-snug text-primary"
             >
-              {name.text}
+              <bdi>{name.text}</bdi>
             </p>
             {name.gender ? <GenderPill gender={name.gender} /> : null}
           </div>

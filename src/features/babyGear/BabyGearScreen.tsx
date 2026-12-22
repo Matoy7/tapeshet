@@ -93,7 +93,7 @@ export function BabyGearScreen({ checked, onToggle: toggle }: BabyGearScreenProp
         <span aria-hidden className="mt-0.5 shrink-0">
           <PhosphorIcon icon={Lightbulb} size={16} weight="duotone" color="#861b3b" />
         </span>
-        <p className="text-right text-[12px] leading-[16.5px] text-[#35252a] sm:text-[14px] sm:leading-5">
+        <p className="text-start text-[12px] leading-[16.5px] text-[#35252a] sm:text-[14px] sm:leading-5">
           <span className="font-semibold">טיפ: </span>
           <span className="font-normal">לא חייבים להשיג הכל ביום אחד. קחו נשימה עמוקה, סמנו מה שיש, ואתם מוכנים להמשיך!</span>
         </p>

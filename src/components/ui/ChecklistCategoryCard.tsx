@@ -33,7 +33,7 @@ export function ChecklistCategoryCard({ icon, title, items, checked, onToggle }:
           <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[rgba(255,217,222,0.4)]">
             {icon}
           </span>
-          <div className="flex min-w-0 flex-col items-start text-right">
+          <div className="flex min-w-0 flex-col items-start text-start">
             <span className="text-[20px] font-semibold leading-6 text-[#35252a]">{title}</span>
           </div>
         </div>

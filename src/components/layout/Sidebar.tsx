@@ -114,7 +114,7 @@ function SidebarBrand({ brandName }: SidebarBrandProps) {
         aria-hidden
         className="size-14 shrink-0 rounded-full bg-[#fff0f2] object-contain"
       />
-      <h1 className="min-w-0 truncate text-[20px] font-semibold text-white">{brandName}</h1>
+      <p className="min-w-0 truncate text-[20px] font-semibold text-white">{brandName}</p>
     </div>
   )
 }

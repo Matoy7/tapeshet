@@ -46,11 +46,13 @@ export function HomeScreen({
           purpose so header + hero + all four cards fit one screen without
           scrolling. */}
       <div className="flex flex-col items-center px-4 pb-1 pt-2 text-center">
-        <img
-          src={assets.heroWordmark}
-          alt="טפשת — המוח בהולד? אנחנו פה לעזור"
-          className="h-[74px] w-[296px] max-w-full object-contain"
-        />
+        <h1>
+          <img
+            src={assets.heroWordmark}
+            alt="טפשת — המוח בהולד? אנחנו פה לעזור"
+            className="h-[74px] w-[296px] max-w-full object-contain"
+          />
+        </h1>
 
         <img
           src={assets.brainMascotCheerful}

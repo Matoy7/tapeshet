@@ -42,7 +42,7 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
           aria-expanded={open}
           aria-controls={contentId}
           onClick={() => setOpen((v) => !v)}
-          className="flex w-full items-center justify-between gap-3 p-3.5 text-right transition-colors active:bg-[#fef8f3]"
+          className="flex w-full items-center justify-between gap-3 p-3.5 text-start transition-colors active:bg-[#fef8f3]"
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
@@ -54,7 +54,7 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
             >
               {icon}
             </span>
-            <div className="flex min-w-0 flex-col items-start text-right">
+            <div className="flex min-w-0 flex-col items-start text-start">
               <span className="text-[17px] font-semibold leading-6 text-[#35252a]">{title}</span>
               {subtitle ? (
                 <span className="text-[12px] font-normal leading-[18px] text-[#76676a]">{subtitle}</span>
