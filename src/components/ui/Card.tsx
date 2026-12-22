@@ -1,24 +1,12 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react"
 import { cn } from "@/lib/cn"
 
-export type CardVariant = "default" | "accent" | "premium"
+export type CardVariant = "default" | "accent"
 export type CardPadding = "md" | "lg"
 
 const variantStyles: Record<CardVariant, string> = {
-  default: "rounded-lg bg-surface border-border-subtle shadow-card",
-  accent: "rounded-lg bg-surface-secondary border-transparent shadow-panel",
-  // Extra-large radius and a diffuse, low-contrast shadow — the "clean and
-  // premium" name-card redesign's look, kept as its own variant rather than
-  // a className override so it can never silently lose a specificity fight
-  // with the default radius/shadow (cn() here is plain concatenation, not
-  // a merge utility — see lib/cn.ts).
-  premium: "rounded-xl bg-surface border-border-subtle shadow-name-card",
-}
-
-const hoverShadowStyles: Record<CardVariant, string> = {
-  default: "hover:shadow-card-hover",
-  accent: "hover:shadow-card-hover",
-  premium: "hover:shadow-name-card-hover",
+  default: "rounded-lg bg-surface border-border-subtle",
+  accent: "rounded-lg bg-surface-secondary border-transparent",
 }
 
 const paddingStyles: Record<CardPadding, string> = {
@@ -37,8 +25,8 @@ type CardProps = HTMLAttributes<HTMLDivElement> & {
 }
 
 /**
- * The single card specification for the product. Radius, border, background,
- * shadow and padding all come from tokens — never restyle a card inline.
+ * The single card specification for the product. Radius, border, background
+ * and padding all come from tokens — never restyle a card inline.
  */
 export function Card({
   variant = "default",
@@ -57,7 +45,7 @@ export function Card({
         "border",
         variantStyles[variant],
         paddingStyles[padding],
-        interactive && cn("transition-shadow duration-150", hoverShadowStyles[variant]),
+        interactive && "transition-colors duration-150 hover:border-border-strong",
         className,
       )}
       {...rest}

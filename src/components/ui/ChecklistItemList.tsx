@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { cn } from "@/lib/cn"
+import { CheckMark } from "@/components/ui/CheckMark"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
-import { Check, CaretDown } from "@phosphor-icons/react"
+import { CaretDown } from "@phosphor-icons/react"
 
 export type ChecklistRowItem = { id: string; label: string }
 
@@ -35,15 +36,7 @@ function Row({
         variant === "mobile" ? "py-1.5" : "rounded-lg px-1 py-1.5 transition-colors duration-150 hover:bg-[#fef8f3]",
       )}
     >
-      <span
-        aria-hidden
-        className={cn(
-          "flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors",
-          checked ? "border-[#861b3b] bg-[#861b3b]" : "border-[#877275] bg-white",
-        )}
-      >
-        {checked ? <PhosphorIcon icon={Check} size={10} color="white" weight="bold" /> : null}
-      </span>
+      <CheckMark checked={checked} size="md" />
       <span
         className={cn(
           variant === "mobile" ? "text-[14px] leading-5" : "text-[15px] leading-5",
@@ -111,7 +104,7 @@ export function ChecklistItemList({ items, checked, onToggle, variant }: Checkli
           <span>{expanded ? "הצג פחות" : `הצג עוד ${remaining} פריטים`}</span>
           <PhosphorIcon
             icon={CaretDown}
-            size={11}
+            size={16}
             color="currentColor"
             className={cn("shrink-0 transition-transform duration-200", expanded && "rotate-180")}
           />

@@ -1,26 +1,9 @@
-import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
-import { X } from "@phosphor-icons/react"
+import { FilterChip } from "@/components/ui/FilterChip"
 import { AREA_OPTIONS, PRICE_OPTIONS, RATING_OPTIONS, AVAILABILITY_OPTIONS, DISTANCE_OPTIONS, SERVICE_MODE_OPTIONS, CATEGORY_FIELDS, type FilterOption } from "./filterOptions"
 import { EMPTY_PROFESSIONAL_FILTERS, type ProfessionalFiltersValue } from "./useProfessionals"
 import type { ProfessionalCategory } from "@/data/professionals"
 
 type ChipData = { key: string; label: string; onRemove: () => void }
-
-function Chip({ chip }: { chip: ChipData }) {
-  return (
-    <span className="flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-[#f3ede8] ps-1 pe-2.5 text-[13px] font-medium text-[#35252a]">
-      <button
-        type="button"
-        onClick={chip.onRemove}
-        aria-label={`הסרת הסינון ${chip.label}`}
-        className="flex size-5 shrink-0 items-center justify-center rounded-full text-[#76676a] transition-colors duration-150 hover:bg-[#e9e1d9] hover:text-[#35252a]"
-      >
-        <PhosphorIcon icon={X} size={10} color="currentColor" weight="bold" />
-      </button>
-      <span>{chip.label}</span>
-    </span>
-  )
-}
 
 function labelFor(options: FilterOption[], value: string): string {
   return options.find((o) => o.value === value)?.label ?? value
@@ -70,12 +53,17 @@ export function ActiveFiltersRow({ category, value, onChange }: ActiveFiltersRow
     <div className="flex flex-wrap items-center gap-1.5">
       <span className="text-[13px] font-medium text-[#76676a]">סינון פעיל:</span>
       {chips.map((chip) => (
-        <Chip key={chip.key} chip={chip} />
+        <FilterChip
+          key={chip.key}
+          label={chip.label}
+          removeLabel={`הסרת הסינון ${chip.label}`}
+          onRemove={chip.onRemove}
+        />
       ))}
       <button
         type="button"
         onClick={() => onChange(EMPTY_PROFESSIONAL_FILTERS)}
-        className="ms-1 text-[13px] font-medium text-[#861b3b] hover:underline"
+        className="min-h-11 px-1 text-body-sm font-medium text-[#861b3b] underline-offset-4 hover:underline sm:min-h-8"
       >
         ניקוי הכל
       </button>

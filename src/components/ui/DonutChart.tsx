@@ -170,7 +170,7 @@ export function DonutChart({ segments, center }: DonutChartProps) {
         </ChartContainer>
         {center ? (
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-            <span className="text-[30px] font-extrabold leading-8 text-tafsheet-text-primary">{center.value}</span>
+            <span className="text-[30px] font-semibold leading-8 text-tafsheet-text-primary">{center.value}</span>
             <span className="mt-0.5 max-w-[96px] text-center text-[14px] leading-[18px] text-tafsheet-text-muted">
               {center.caption}
             </span>

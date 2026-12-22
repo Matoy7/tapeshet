@@ -17,7 +17,7 @@ export type AccordionItemProps = {
 /**
  * A single expand/collapse row: tap the header, the content below smoothly
  * grows/shrinks open. Built directly on the app's existing mobile card
- * language (white background, the established `rounded-xl` token, the same
+ * language (white background, the established `rounded-lg` token, the same
  * near-flat shadow already used on NameCard/HomeScreen cards) rather than
  * a new visual style — this is the first place the app needed a genuine
  * accordion, so it's a new component, but not a new *look*.
@@ -35,7 +35,7 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
   const bodyRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border-[0.5px] border-[#d9cbc2] bg-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="w-full overflow-hidden rounded-lg border border-[#d9cbc2] bg-white">
       <h3 id={headingId} className="m-0">
         <button
           type="button"

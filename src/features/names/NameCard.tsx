@@ -38,7 +38,7 @@ const GENDER_LABEL: Record<"boy" | "girl" | "unisex", string> = {
 // made the desktop card read as a different product from mobile.
 function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#76676a]">
+    <span className="inline-flex h-6 shrink-0 items-center rounded-sm bg-[#f3ede8] px-2 text-caption font-medium text-[#76676a]">
       {GENDER_LABEL[gender]}
     </span>
   )
@@ -52,7 +52,7 @@ function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
  */
 function TagDesktop({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#76676a]">
+    <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-sm bg-[#f3ede8] px-2 text-caption font-medium text-[#76676a]">
       {tag.label}
     </span>
   )
@@ -67,7 +67,7 @@ function TagDesktop({ tag }: { tag: CardTag }) {
  */
 function TagMobile({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-3 text-[13px] font-medium text-[#76676a]">
+    <span className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-sm bg-[#f3ede8] px-2.5 text-[13px] font-medium text-[#76676a]">
       {tag.label}
     </span>
   )
@@ -113,7 +113,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
           it, burgundy type, warm-neutral tags, heart pinned beside the
           text column (not in a header/footer split).
       ------------------------------------------------------------------ */}
-      <article className="flex w-full items-start justify-between gap-4 rounded-xl border-[0.5px] border-[#d9cbc2] bg-white p-5 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
+      <article className="flex w-full items-start justify-between gap-4 rounded-lg border border-[#d9cbc2] bg-white p-5 sm:hidden">
         <div className="flex min-w-0 flex-1 flex-col items-start text-right">
           <p dir="auto" className="mb-1 w-full text-right font-sans text-[20px] font-semibold leading-7 text-[#861b3b]">
             {name.text}
@@ -123,7 +123,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
             <p className="mb-3 font-sans text-[15px] leading-5 text-[#35252a]">
               {name.meaningHe}
               {name.meaningConfidence === "uncertain" ? (
-                <span className="me-1 opacity-70" title="מקור המשמעות אינו ודאי">
+                <span className="ms-1 text-[#76676a]" title="מקור המשמעות אינו ודאי">
                   (לא ודאי)
                 </span>
               ) : null}
@@ -162,8 +162,8 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
       ------------------------------------------------------------------ */}
       <article
         className={cn(
-          "hidden h-full min-h-[196px] w-full flex-col justify-between rounded-xl border-[0.5px] border-[#d9cbc2] bg-surface p-6 shadow-name-card sm:flex",
-          hoverEffect && "transition-shadow duration-150 hover:shadow-name-card-hover",
+          "hidden h-full min-h-[196px] w-full flex-col justify-between rounded-lg border border-[#d9cbc2] bg-surface p-6 sm:flex",
+          hoverEffect && "transition-colors duration-150 hover:border-[#861b3b]/40",
         )}
       >
         <div>
@@ -185,7 +185,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
             <p className="mt-2 line-clamp-2 text-body-sm leading-relaxed text-content-muted">
               {name.meaningHe}
               {name.meaningConfidence === "uncertain" ? (
-                <span className="ms-1 text-content-muted/70" title="מקור המשמעות אינו ודאי">
+                <span className="ms-1" title="מקור המשמעות אינו ודאי">
                   (לא ודאי)
                 </span>
               ) : null}

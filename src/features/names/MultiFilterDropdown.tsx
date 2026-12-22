@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "@/lib/cn"
+import { CheckMark } from "@/components/ui/CheckMark"
+import { FilterTrigger } from "@/components/ui/FilterTrigger"
 import { usePopoverAlign } from "@/lib/usePopoverAlign"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { CaretDown, Check } from "@phosphor-icons/react"
@@ -23,7 +25,7 @@ function ChevronDown({ className }: { className?: string }) {
   return (
     <PhosphorIcon
       icon={CaretDown}
-      size={13}
+      size={16}
       color="currentColor"
       className={cn("shrink-0 transition-transform duration-150", className)}
     />
@@ -124,19 +126,7 @@ export function MultiFilterDropdown<T extends string>({
               "hover:bg-[#fef8f3]",
             )}
           >
-            <span
-              aria-hidden
-              className={cn(
-                "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
-                checked
-                  ? "border-[#861b3b] bg-[#861b3b] text-white"
-                  : "border-[#877275] bg-white",
-              )}
-            >
-              {checked ? (
-                <PhosphorIcon icon={Check} size={10} color="currentColor" weight="bold" />
-              ) : null}
-            </span>
+            <CheckMark checked={checked} />
             <span className={checked ? "font-medium text-[#35252a]" : "text-[#76676a]"}>{opt.label}</span>
           </button>
         )
@@ -149,14 +139,14 @@ export function MultiFilterDropdown<T extends string>({
       <button
         type="button"
         onClick={() => setDraft([])}
-        className="text-caption font-medium text-[#76676a] hover:text-[#76676a]"
+        className="h-11 rounded-md px-2 text-body-sm font-medium text-[#76676a] transition-colors duration-150 hover:text-[#35252a] sm:h-8"
       >
         ניקוי
       </button>
       <button
         type="button"
         onClick={commitAndClose}
-        className="rounded-md bg-[#861b3b] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90"
+        className="h-11 rounded-md bg-[#861b3b] px-4 text-body-sm font-medium text-white transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
       >
         החלה
       </button>
@@ -165,26 +155,16 @@ export function MultiFilterDropdown<T extends string>({
 
   return (
     <div ref={containerRef} className={cn("relative shrink-0", className)}>
-      <button
-        type="button"
+      <FilterTrigger
+        count={values.length}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#861b3b]",
-          "shadow-[0px_2px_3px_rgba(0,0,0,0.05)] transition-colors duration-150 whitespace-nowrap",
-          "sm:h-9 sm:px-3.5 sm:font-medium sm:hover:bg-[#fff0f2]",
-        )}
+        iconEnd={<ChevronDown className={cn("text-[#76676a]", open ? "-scale-y-100" : undefined)} />}
       >
-        <span>{label}</span>
-        {active ? (
-          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#861b3b] text-[10px] font-semibold leading-none text-white">
-            {values.length}
-          </span>
-        ) : null}
-        <ChevronDown className={cn("text-[#76676a]", open ? "-scale-y-100" : undefined)} />
-      </button>
+        {label}
+      </FilterTrigger>
 
       {open && !isCompact ? (
         <div

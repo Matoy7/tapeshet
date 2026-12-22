@@ -114,7 +114,7 @@ function SidebarBrand({ brandName }: SidebarBrandProps) {
         aria-hidden
         className="size-14 shrink-0 rounded-full bg-[#fff0f2] object-contain"
       />
-      <h1 className="min-w-0 truncate text-[20px] font-bold text-white">{brandName}</h1>
+      <h1 className="min-w-0 truncate text-[20px] font-semibold text-white">{brandName}</h1>
     </div>
   )
 }
@@ -176,9 +176,9 @@ export function SidebarSearch({
           placeholder={placeholder}
           aria-label={placeholder}
           className={cn(
-            "h-11 w-full min-w-0 rounded-full border bg-white text-body shadow-[0px_2px_3px_rgba(0,0,0,0.05)]",
-            "border-transparent text-[#861b3b] placeholder:text-[#76676a] transition-colors duration-150",
-            "focus-visible:border-[#fce8ed]",
+            "h-11 w-full min-w-0 rounded-md border bg-white text-body",
+            "border-border-strong text-[#35252a] placeholder:text-[#76676a] transition-colors duration-150",
+            "focus-visible:border-[#861b3b]",
             "ps-10 pe-10",
           )}
         />

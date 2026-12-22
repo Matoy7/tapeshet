@@ -23,33 +23,33 @@ export const CHART_TICK_COLOR = "#76676a"
  * a light fill — `--color-tafsheet-text-primary`. */
 export const CHART_LABEL_COLOR = "#35252a"
 
-/** In-slice / on-fill % labels need to flip between the app's dark text
- * color and white depending on how light or dark the fill under them is —
- * a label is never assumed white just because it's "on the ramp", since a
- * ramp position near the pink-light end genuinely can't hold white text
- * legibly. Standard sRGB relative-luminance check: a fill lighter than the
- * threshold gets the dark text color, a darker fill gets white. */
+/** Standard sRGB relative luminance (WCAG). */
 function relativeLuminance(hex: string): number {
   const normalized = hex.replace("#", "")
   const value = normalized.length === 3
     ? normalized.split("").map((c) => c + c).join("")
     : normalized
-  const r = parseInt(value.slice(0, 2), 16) / 255
-  const g = parseInt(value.slice(2, 4), 16) / 255
-  const b = parseInt(value.slice(4, 6), 16) / 255
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const channel = parseInt(value.slice(i, i + 2), 16) / 255
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  })
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
+/** Dark or white text on a ramp fill, whichever contrasts more with it. */
 export function getOnFillLabelColor(fill: string): string {
-  return relativeLuminance(fill) > 0.6 ? CHART_LABEL_COLOR : "#ffffff"
+  const luminance = relativeLuminance(fill) + 0.05
+  const onDark = 1.05 / luminance
+  const onLight = luminance / (relativeLuminance(CHART_LABEL_COLOR) + 0.05)
+  return onLight > onDark ? CHART_LABEL_COLOR : "#ffffff"
 }
 
 /** The pink-light end of the ramp is close enough to white that a fill
  * there vanishes into the white card behind it. Fills this light get a
  * hairline edge (below) so every slice/swatch keeps a visible boundary —
- * same relative-luminance scale as the label check above. */
+ * the same luminance scale the label check uses. */
 export function isNearWhiteFill(fill: string): boolean {
-  return relativeLuminance(fill) > 0.85
+  return relativeLuminance(fill) > 0.7
 }
 
 /** Hairline edge for near-white fills — a light step of the brand ramp

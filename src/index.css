@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Rubik:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Rubik:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 
 /* ==========================================================================
    DESIGN TOKENS
    Single source of truth for every design decision in the product.
    Exposed through Tailwind v4's @theme so tokens become utilities
-   (bg-surface, text-content-secondary, rounded-lg, shadow-card ...).
+   (bg-surface, text-content-secondary, rounded-lg, shadow-overlay ...).
    Components must never hardcode a colour, radius, shadow or control height.
    ========================================================================== */
 @theme {
@@ -160,22 +160,14 @@
 
   /* --- Radius scale ----------------------------------------------------- */
   --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 6px; /* tags, chips */
+  --radius-md: 8px; /* buttons, fields, nested surfaces */
+  --radius-lg: 12px; /* cards, menus, dialogs */
 
   /* --- Elevation -------------------------------------------------------- */
-  --shadow-card: 0 1px 2px rgba(30, 36, 48, 0.05);
-  --shadow-card-hover: 0 4px 12px rgba(30, 36, 48, 0.08);
-  --shadow-panel: 0 2px 8px rgba(93, 26, 252, 0.06);
-  --shadow-primary: 0 4px 10px rgba(15, 48, 64, 0.18);
-  --shadow-overlay: 0 16px 40px rgba(30, 36, 48, 0.18);
-  /* Diffuse and low-contrast on purpose — for the name-card redesign, where
-     the brief calls for "extremely soft" elevation instead of the app's
-     ordinary card shadow. */
-  --shadow-name-card: 0 8px 30px rgba(15, 48, 64, 0.06);
-  --shadow-name-card-hover: 0 12px 36px rgba(15, 48, 64, 0.1);
+  /* Cards are drawn by their hairline border alone. A shadow means one thing
+     here: this surface floats above the page (menu, sheet, dialog, drawer). */
+  --shadow-overlay: 0 8px 24px rgba(53, 37, 42, 0.14);
 
   /* --- Layout ------------------------------------------------------------ */
   --container-page: 1440px;
@@ -197,6 +189,18 @@
     line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    accent-color: var(--color-primary);
+    caret-color: var(--color-primary);
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #d9cbc2 transparent;
+  }
+
+  ::selection {
+    background-color: var(--color-tafsheet-pink);
+    color: var(--color-tafsheet-primary);
   }
 
   /* Every tappable control gets its own deliberate pressed state (an
@@ -279,7 +283,7 @@
      short of the bounce a social feed would use. Neutralised automatically by
      the reduced-motion block below. */
   .animate-like-pop {
-    animation: like-pop 220ms cubic-bezier(0.34, 1.35, 0.64, 1);
+    animation: like-pop 220ms ease-out;
   }
 
   /* Small fade + settle for the notifications popover — not a slide from
@@ -295,7 +299,7 @@
     transform: scale(1);
   }
   45% {
-    transform: scale(1.2);
+    transform: scale(1.12);
   }
   100% {
     transform: scale(1);

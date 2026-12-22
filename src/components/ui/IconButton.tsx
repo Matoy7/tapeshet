@@ -10,7 +10,7 @@ const base =
 
 const variantStyles: Record<IconButtonVariant, string> = {
   secondary:
-    "bg-surface-muted text-content-primary border border-border-strong shadow-panel " +
+    "bg-surface-muted text-content-primary border border-border-strong " +
     "hover:bg-surface-secondary",
   ghost: "bg-transparent text-content-secondary hover:bg-surface-muted",
 }

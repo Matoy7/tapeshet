@@ -11,8 +11,8 @@ const base =
   "disabled:pointer-events-none disabled:opacity-45"
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: "bg-primary text-content-inverse shadow-primary active:bg-primary-active",
-  secondary: "bg-surface text-content-primary border border-border shadow-card active:bg-surface-muted",
+  primary: "bg-primary text-content-inverse active:bg-primary-active",
+  secondary: "bg-surface text-content-primary border border-border active:bg-surface-muted",
   ghost: "bg-transparent text-content-secondary active:bg-surface-secondary",
   destructive: "bg-danger text-content-inverse active:bg-danger-hover",
 }

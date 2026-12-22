@@ -58,7 +58,7 @@ export function NameFiltersBar({ value, onChange, onFilterClick }: NameFiltersBa
       <div
         role="radiogroup"
         aria-label="למי מיועד השם"
-        className="flex shrink-0 items-center gap-1.5 sm:gap-0.5 sm:rounded-full sm:bg-[#f3ede8] sm:p-1"
+        className="flex shrink-0 items-center gap-1.5 sm:gap-0.5 sm:rounded-md sm:bg-[#f3ede8] sm:p-1"
       >
         {GENDER_TABS.map((tab) => {
           const active = value.gender === tab.value
@@ -73,11 +73,11 @@ export function NameFiltersBar({ value, onChange, onFilterClick }: NameFiltersBa
                 set("gender", tab.value)
               }}
               className={cn(
-                "flex h-9 shrink-0 items-center rounded-full px-4 text-body-sm font-semibold transition-colors duration-150",
-                "sm:h-7 sm:px-3 sm:font-medium",
+                "flex h-11 shrink-0 items-center rounded-md border px-3 text-body-sm font-medium transition-colors duration-150",
+                "sm:h-7 sm:rounded-xs sm:border-0",
                 active
-                  ? "bg-[#fce8ed] text-[#861b3b] shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-                  : "bg-white text-[#76676a] sm:bg-transparent sm:hover:text-[#861b3b]",
+                  ? "border-[#fce8ed] bg-[#fce8ed] text-[#861b3b] sm:bg-white"
+                  : "border-border-strong bg-white text-[#35252a] sm:bg-transparent sm:text-[#76676a] sm:hover:text-[#861b3b]",
               )}
             >
               {tab.label}

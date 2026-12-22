@@ -28,7 +28,7 @@ export function BabyGearScreen({ checked, onToggle: toggle }: BabyGearScreenProp
       <div className="sm:hidden">
         <div className="flex flex-col items-center pb-2 pt-1 text-center">
           <img src={assets.homeBabyGear} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-          <h1 className="text-[26px] font-black leading-[34px] text-[#861b3b]">ציוד לתינוק</h1>
+          <h1 className="text-[26px] font-semibold leading-[34px] text-[#861b3b]">ציוד לתינוק</h1>
           <p className="mt-1 text-[14px] leading-[22px] text-[#76676a]">כל מה שצריך להכין לקראת הגעת הבייבי</p>
         </div>
 
@@ -47,7 +47,7 @@ export function BabyGearScreen({ checked, onToggle: toggle }: BabyGearScreenProp
                 badge={
                   <span
                     className={
-                      "rounded-full px-2 py-0.5 text-[13px] font-semibold leading-[18px] " +
+                      "rounded-full px-2 py-0.5 text-[13px] font-semibold tabular-nums leading-[18px] " +
                       (hasProgress ? "bg-[#fce8ed] text-[#861b3b]" : "bg-[#f3ede8] text-[#76676a]")
                     }
                   >
@@ -89,12 +89,12 @@ export function BabyGearScreen({ checked, onToggle: toggle }: BabyGearScreenProp
         </div>
       </div>
 
-      <div className="mx-1 mt-4 flex items-start gap-3 rounded-xl bg-[rgba(255,218,214,0.3)] p-3.5 sm:mx-0 sm:max-w-[1200px]">
+      <div className="mx-1 mt-4 flex items-start gap-3 rounded-lg bg-[rgba(255,218,214,0.3)] p-3.5 sm:mx-0 sm:max-w-[1200px]">
         <span aria-hidden className="mt-0.5 shrink-0">
           <PhosphorIcon icon={Lightbulb} size={16} weight="duotone" color="#861b3b" />
         </span>
         <p className="text-right text-[12px] leading-[16.5px] text-[#35252a] sm:text-[14px] sm:leading-5">
-          <span className="font-bold">טיפ: </span>
+          <span className="font-semibold">טיפ: </span>
           <span className="font-normal">לא חייבים להשיג הכל ביום אחד. קחו נשימה עמוקה, סמנו מה שיש, ואתם מוכנים להמשיך!</span>
         </p>
       </div>

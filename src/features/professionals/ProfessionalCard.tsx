@@ -9,8 +9,8 @@ function Tag({ label, size = "sm" }: { label: string; size?: "sm" | "md" }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] font-medium text-[#76676a]",
-        size === "md" ? "h-7 px-3 text-[13px]" : "h-6 px-2.5 text-caption",
+        "inline-flex shrink-0 items-center whitespace-nowrap rounded-sm bg-[#f3ede8] font-medium text-[#76676a]",
+        size === "md" ? "h-7 px-2.5 text-[13px]" : "h-6 px-2 text-caption",
       )}
     >
       {label}
@@ -24,7 +24,7 @@ function RatingRow({ rating, reviewCount }: { rating: number | null; reviewCount
   }
   return (
     <p className="flex items-center gap-1 text-[13px] font-medium text-[#35252a]">
-      <PhosphorIcon icon={Star} size={14} color="#f0a63a" weight="fill" />
+      <PhosphorIcon icon={Star} size={16} color="#861b3b" weight="fill" />
       <span>{rating.toFixed(1)}</span>
       <span className="text-[#76676a]">· {reviewCount} דירוגים</span>
     </p>
@@ -60,8 +60,8 @@ export function ShowPhoneButton({
         href={`tel:${phone}`}
         dir="ltr"
         className={cn(
-          "flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#fce8ed] text-[15px] font-bold text-[#861b3b]",
-          hoverEffect && "transition-opacity hover:opacity-90",
+          "flex h-10 w-full items-center justify-center gap-2 rounded-md bg-[#fce8ed] text-[15px] font-semibold text-[#861b3b]",
+          hoverEffect && "transition-colors duration-150 hover:bg-[#fff0f2]",
           className,
         )}
       >
@@ -75,12 +75,12 @@ export function ShowPhoneButton({
       type="button"
       onClick={() => setRevealed(true)}
       className={cn(
-        "flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[#fce8ed] text-[15px] font-bold text-[#861b3b]",
-        hoverEffect && "transition-opacity hover:opacity-90",
+        "flex h-10 w-full items-center justify-center gap-1.5 rounded-md bg-[#fce8ed] text-[15px] font-semibold text-[#861b3b]",
+        hoverEffect && "transition-colors duration-150 hover:bg-[#fff0f2]",
         className,
       )}
     >
-      <PhosphorIcon icon={Phone} size={15} color="#861b3b" weight="fill" />
+      <PhosphorIcon icon={Phone} size={16} color="#861b3b" weight="fill" />
       הצגת מספר
     </button>
   )
@@ -121,7 +121,7 @@ export function ProfessionalCard({
   return (
     <>
       {/* ---------------------------------------------------------------- Mobile */}
-      <article className="flex w-full flex-col gap-3 rounded-xl border-[0.5px] border-[#d9cbc2] bg-white p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
+      <article className="flex w-full flex-col gap-3 rounded-lg border border-[#d9cbc2] bg-white p-4 sm:hidden">
         <div className="flex items-start gap-3">
           {avatar ? (
             <img src={avatar} alt="" aria-hidden className="size-14 shrink-0 rounded-full bg-[#f8f3ee] object-cover" />
@@ -130,7 +130,7 @@ export function ProfessionalCard({
           )}
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[17px] font-bold leading-6 text-[#861b3b]">{p.name}</p>
+            <p className="truncate text-[17px] font-semibold leading-6 text-[#861b3b]">{p.name}</p>
             <p className="truncate text-[13px] leading-[18px] text-[#76676a]">{p.title}</p>
           </div>
 
@@ -151,7 +151,7 @@ export function ProfessionalCard({
         <RatingRow rating={p.rating} reviewCount={p.reviewCount} />
 
         <p className="flex items-center gap-1 text-[13px] text-[#76676a]">
-          <PhosphorIcon icon={MapPin} size={13} color="#76676a" />
+          <PhosphorIcon icon={MapPin} size={16} color="#76676a" />
           {p.areaLabel}
         </p>
 
@@ -169,8 +169,8 @@ export function ProfessionalCard({
       {/* --------------------------------------------------------------- Desktop */}
       <article
         className={cn(
-          "hidden h-full w-full flex-col justify-between gap-4 rounded-xl border-[0.5px] border-[#d9cbc2] bg-surface p-5 shadow-name-card sm:flex",
-          hoverEffect && "transition-shadow duration-150 hover:shadow-name-card-hover",
+          "hidden h-full w-full flex-col justify-between gap-4 rounded-lg border border-[#d9cbc2] bg-surface p-5 sm:flex",
+          hoverEffect && "transition-colors duration-150 hover:border-[#861b3b]/40",
         )}
       >
         <div className="flex flex-col gap-3">
@@ -189,7 +189,7 @@ export function ProfessionalCard({
                   <p className="mt-0.5 truncate text-body-sm text-content-muted">{p.title}</p>
                 </div>
                 <p className="flex items-center gap-1 text-body-sm text-content-secondary">
-                  <PhosphorIcon icon={MapPin} size={13} color="#76676a" />
+                  <PhosphorIcon icon={MapPin} size={16} color="#76676a" />
                   {p.areaLabel}
                 </p>
                 <RatingRow rating={p.rating} reviewCount={p.reviewCount} />
@@ -224,7 +224,7 @@ export function ProfessionalCard({
 
           <p className="flex items-center justify-end gap-1 text-body-sm text-content-secondary">
             {p.areaLabel}
-            <PhosphorIcon icon={MapPin} size={13} color="#76676a" />
+            <PhosphorIcon icon={MapPin} size={16} color="#76676a" />
           </p>
 
           <div className="flex items-center justify-end gap-1">

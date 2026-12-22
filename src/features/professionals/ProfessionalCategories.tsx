@@ -31,10 +31,10 @@ export function ProfessionalCategories({ value, onChange }: ProfessionalCategori
             aria-selected={active}
             onClick={() => onChange(tab.value)}
             className={cn(
-              "flex h-10 shrink-0 items-center rounded-full px-4 text-body-sm font-semibold transition-colors duration-150 sm:h-9 sm:px-4",
+              "flex h-11 shrink-0 items-center rounded-md border px-4 text-body-sm font-medium transition-colors duration-150 sm:h-9",
               active
-                ? "bg-[#fce8ed] text-[#861b3b] shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-                : "bg-white text-[#76676a] shadow-[0px_1px_1px_rgba(0,0,0,0.05)] hover:text-[#861b3b]",
+                ? "border-[#fce8ed] bg-[#fce8ed] text-[#861b3b]"
+                : "border-border-strong bg-white text-[#35252a] hover:text-[#861b3b]",
             )}
           >
             {tab.label}

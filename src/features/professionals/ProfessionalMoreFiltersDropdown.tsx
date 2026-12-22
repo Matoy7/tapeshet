@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "@/lib/cn"
+import { CheckMark } from "@/components/ui/CheckMark"
+import { FilterTrigger } from "@/components/ui/FilterTrigger"
 import { usePopoverAlign } from "@/lib/usePopoverAlign"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Funnel, Check } from "@phosphor-icons/react"
@@ -104,15 +106,7 @@ export function ProfessionalMoreFiltersDropdown({
                   onClick={() => toggle(field.id, opt.value)}
                   className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-start text-body-sm transition-colors duration-150 hover:bg-[#fef8f3]"
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
-                      checked ? "border-[#861b3b] bg-[#861b3b] text-white" : "border-[#877275] bg-white",
-                    )}
-                  >
-                    {checked ? <PhosphorIcon icon={Check} size={10} color="currentColor" weight="bold" /> : null}
-                  </span>
+                  <CheckMark checked={checked} />
                   <span className={checked ? "font-medium text-[#35252a]" : "text-[#76676a]"}>{opt.label}</span>
                 </button>
               )
@@ -128,14 +122,14 @@ export function ProfessionalMoreFiltersDropdown({
       <button
         type="button"
         onClick={() => setDraft({})}
-        className="text-caption font-medium text-[#76676a] hover:text-[#76676a]"
+        className="h-11 rounded-md px-2 text-body-sm font-medium text-[#76676a] transition-colors duration-150 hover:text-[#35252a] sm:h-8"
       >
         ניקוי
       </button>
       <button
         type="button"
         onClick={commitAndClose}
-        className="rounded-md bg-[#861b3b] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90"
+        className="h-11 rounded-md bg-[#861b3b] px-4 text-body-sm font-medium text-white transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
       >
         החלה
       </button>
@@ -144,28 +138,16 @@ export function ProfessionalMoreFiltersDropdown({
 
   return (
     <div ref={containerRef} className="relative shrink-0">
-      <button
-        type="button"
+      <FilterTrigger
+        count={activeCount}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#861b3b]",
-          "shadow-[0px_2px_3px_rgba(0,0,0,0.05)] transition-colors duration-150 whitespace-nowrap",
-          "sm:h-9 sm:px-3.5 sm:font-medium",
-        )}
+        iconStart={<PhosphorIcon icon={Funnel} size={16} color="#76676a" />}
       >
-        <span className="shrink-0 text-[#861b3b]/60">
-          <PhosphorIcon icon={Funnel} size={16} color="currentColor" />
-        </span>
-        <span>עוד פילטרים</span>
-        {activeCount > 0 ? (
-          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#861b3b] text-[10px] font-semibold leading-none text-white">
-            {activeCount}
-          </span>
-        ) : null}
-      </button>
+        עוד פילטרים
+      </FilterTrigger>
 
       {open && !isCompact ? (
         <div

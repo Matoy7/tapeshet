@@ -79,8 +79,8 @@ export function MobileNav({
         aria-label="ניווט ראשי"
         className={cn(
           "fixed inset-y-0 start-0 z-50 flex w-[300px] max-w-[85vw] flex-col gap-6",
-          "bg-surface px-4 py-6 shadow-overlay transition-transform duration-200",
-          open ? "translate-x-0" : "translate-x-full",
+          "bg-surface px-4 py-6 transition-transform duration-200",
+          open ? "translate-x-0 shadow-overlay" : "translate-x-full",
         )}
       >
         <nav aria-label="קטגוריות" className="flex flex-col gap-1.5">
@@ -98,7 +98,7 @@ export function MobileNav({
                   onClose()
                 }}
                 className={cn(
-                  "flex w-full items-center gap-3.5 rounded-2xl px-2.5 py-3 text-start transition-colors duration-150",
+                  "flex w-full items-center gap-3.5 rounded-md px-2.5 py-3 text-start transition-colors duration-150",
                   active ? "bg-[#fff0f2]" : "hover:bg-surface-hover",
                   category.disabled && "opacity-40",
                 )}
@@ -111,7 +111,7 @@ export function MobileNav({
                 >
                   <PhosphorIcon icon={category.icon} size={22} weight="duotone" color="#861b3b" />
                 </span>
-                <span className="min-w-0 truncate text-[21px] font-bold leading-7 text-[#861b3b]">
+                <span className="min-w-0 truncate text-[18px] font-medium leading-6 text-[#861b3b]">
                   {category.label}
                 </span>
               </button>

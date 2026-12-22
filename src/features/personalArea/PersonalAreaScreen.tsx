@@ -5,6 +5,7 @@ import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Button } from "@/components/ui/Button"
 import { cn } from "@/lib/cn"
 import { DonutChart, type DonutSegment } from "@/components/ui/DonutChart"
+import { FilterChip } from "@/components/ui/FilterChip"
 import { FitToBox } from "@/components/ui/FitToBox"
 import { assets } from "@/lib/assets"
 import { rampStep } from "@/lib/colorRamp"
@@ -18,7 +19,6 @@ import {
   Heart,
   UsersThree,
   WhatsappLogo,
-  X,
   CarSimple,
 } from "@phosphor-icons/react"
 
@@ -54,25 +54,6 @@ type PersonalAreaScreenProps = {
 
 type Chip = { key: string; label: string; onRemove: () => void }
 
-/** One removable saved item — the same pill/× convention the Leaving/
- * Professionals filter-chip rows already use, so "this is something you
- * chose and can undo" reads consistently across the app. */
-function RemovableChip({ chip }: { chip: Chip }) {
-  return (
-    <span className="flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f3ede8] ps-1 pe-3 text-[16px] font-medium text-[#35252a]">
-      <button
-        type="button"
-        onClick={chip.onRemove}
-        aria-label={`הסרת ${chip.label}`}
-        className="flex size-6 shrink-0 items-center justify-center rounded-full text-[#76676a]"
-      >
-        <PhosphorIcon icon={X} size={11} color="currentColor" weight="bold" />
-      </button>
-      <span>{chip.label}</span>
-    </span>
-  )
-}
-
 /** Card shell shared by every section — icon circle, title and a real
  * item-count badge, same language as `ChecklistCategoryCard`/`Card`
  * elsewhere in the app. Only ever rendered for a section that actually has
@@ -97,15 +78,15 @@ function PersonalAreaCard({
   children: ReactNode
 }) {
   return (
-    <div className="flex h-full flex-col gap-3 rounded-xl border-[0.5px] border-[#d9cbc2] bg-white p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="flex h-full flex-col gap-3 rounded-lg border border-[#d9cbc2] bg-white p-4">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[rgba(255,217,222,0.4)]">
             {icon}
           </span>
-          <span className="text-[18px] font-bold leading-7 text-[#35252a]">{title}</span>
+          <span className="text-[18px] font-semibold leading-7 text-[#35252a]">{title}</span>
         </div>
-        <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[#f3ede8] px-2 text-[14px] font-medium text-[#76676a]">
+        <span className="flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-[#f3ede8] px-2 text-[14px] font-medium tabular-nums text-[#76676a]">
           {count}
         </span>
       </div>
@@ -330,7 +311,7 @@ export function PersonalAreaScreen({
         aria-label="שמות שמורים"
         className={cn(
           "grid h-[256px] auto-rows-[256px] grid-cols-1 gap-3 overflow-y-auto overscroll-y-contain scroll-smooth",
-          "snap-y snap-mandatory rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
+          "snap-y snap-mandatory rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
           "@xs:grid-cols-2 @[26rem]:grid-cols-3",
           "scrollbar-none",
         )}
@@ -351,7 +332,7 @@ export function PersonalAreaScreen({
         aria-label="בעלי מקצוע שמורים"
         className={cn(
           "flex h-[248px] gap-4 overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory",
-          "rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
+          "rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#861b3b]/25",
           "scrollbar-none",
         )}
       >
@@ -458,9 +439,11 @@ export function PersonalAreaScreen({
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {group.items.map((item) => (
-                    <RemovableChip
+                    <FilterChip
                       key={item.id}
-                      chip={{ key: item.id, label: item.label, onRemove: () => onToggleLeaving(item.id) }}
+                      label={item.label}
+                      removeLabel={`הסרת ${item.label}`}
+                      onRemove={() => onToggleLeaving(item.id)}
                     />
                   ))}
                 </div>
@@ -553,7 +536,7 @@ export function PersonalAreaScreen({
       <div className="sm:hidden">
         <div className="flex flex-col items-center pb-2 pt-1 text-center">
           <img src={assets.homePersonalArea} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-          <h1 className="text-[26px] font-black leading-[34px] text-[#861b3b]">אזור אישי</h1>
+          <h1 className="text-[26px] font-semibold leading-[34px] text-[#861b3b]">אזור אישי</h1>
           <p className="mt-1 text-[16px] leading-[22px] text-[#76676a]">כל מה ששמרת בטפשת במקום אחד</p>
         </div>
 

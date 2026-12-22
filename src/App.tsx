@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { DashboardLayout } from "@/components/layout/DashboardLayout"
 import { DesktopScreenHeader } from "@/components/layout/DesktopScreenHeader"
+import { SortSelect } from "@/components/ui/SortSelect"
 import { Section } from "@/components/layout/Section"
 import { SidebarSearch } from "@/components/layout/Sidebar"
 import { EmptyState } from "@/components/ui/EmptyState"
@@ -47,6 +48,11 @@ import { cn } from "@/lib/cn"
 const PRODUCT_NAME = "טפשת"
 const TAGLINE = "עוזרים לך לזכור את מה שחשוב"
 const PRIVACY_NOTE = "השמות שאתם שומרים גלויים רק לכם."
+
+const NAME_SORT_OPTIONS: { value: "alphabetical" | "popularity"; label: string }[] = [
+  { value: "alphabetical", label: "לפי א-ב" },
+  { value: "popularity", label: "לפי פופולריות" },
+]
 
 // Desktop sidebar navigation: one flat list of the product's functional
 // areas, names included as just another item rather than a visually split-
@@ -390,7 +396,7 @@ export default function App() {
               <div className="sm:hidden">
                 <div className="flex flex-col items-center pb-2 pt-1 text-center">
                   <img src={assets.homeNames} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-                  <h1 className="text-[26px] font-black leading-[34px] text-[#861b3b]">בחירת שם</h1>
+                  <h1 className="text-[26px] font-semibold leading-[34px] text-[#861b3b]">בחירת שם</h1>
                   <p className="mt-1 text-[14px] leading-[22px] text-[#76676a]">
                     עיינו, חפשו וסננו מתוך הקטלוג המשותף של טפשת, ושמרו את השמות שאהבתם.
                   </p>
@@ -429,17 +435,7 @@ export default function App() {
                 <p className="text-[15px] font-medium text-[#76676a] sm:text-body-sm sm:text-content-secondary">
                   {names.length} שמות נמצאו
                 </p>
-                <label className="flex items-center gap-1.5 text-[15px] font-medium text-[#861b3b] sm:text-caption sm:font-normal sm:text-content-muted">
-                  מיון:
-                  <select
-                    value={sort}
-                    onChange={(e) => setSort(e.target.value as "alphabetical" | "popularity")}
-                    className="rounded-md border-0 bg-transparent px-1 py-1 text-[15px] font-medium text-[#861b3b] sm:border sm:border-border sm:bg-surface sm:px-2 sm:text-caption sm:text-content-primary"
-                  >
-                    <option value="alphabetical">לפי א-ב</option>
-                    <option value="popularity">לפי פופולריות</option>
-                  </select>
-                </label>
+                <SortSelect value={sort} options={NAME_SORT_OPTIONS} onChange={setSort} />
               </div>
             ) : null}
 
