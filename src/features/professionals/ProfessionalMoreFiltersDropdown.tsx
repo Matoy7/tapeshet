@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "@/lib/cn"
+import { usePopoverAlign } from "@/lib/usePopoverAlign"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Funnel, Check } from "@phosphor-icons/react"
 import type { CategoryFieldDef } from "./filterOptions"
@@ -36,6 +37,7 @@ export function ProfessionalMoreFiltersDropdown({
   )
   const containerRef = useRef<HTMLDivElement>(null)
   const panelId = useId()
+  const align = usePopoverAlign(containerRef, open, 288)
   const activeCount = activeCountOf(value)
 
   useEffect(() => {
@@ -171,7 +173,8 @@ export function ProfessionalMoreFiltersDropdown({
           role="dialog"
           aria-label="עוד פילטרים"
           className={cn(
-            "absolute end-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
+            align,
+            "absolute top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
             "bg-surface shadow-overlay animate-notifications-in",
           )}
         >

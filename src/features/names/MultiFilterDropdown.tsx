@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "@/lib/cn"
+import { usePopoverAlign } from "@/lib/usePopoverAlign"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { CaretDown, Check } from "@phosphor-icons/react"
 import type { FilterCategory as FilterCategoryLog } from "@/data/filterClickLogs"
@@ -61,6 +62,7 @@ export function MultiFilterDropdown<T extends string>({
   )
   const containerRef = useRef<HTMLDivElement>(null)
   const panelId = useId()
+  const align = usePopoverAlign(containerRef, open, 240)
   const active = values.length > 0
 
   useEffect(() => {
@@ -191,7 +193,8 @@ export function MultiFilterDropdown<T extends string>({
           aria-multiselectable="true"
           aria-label={label}
           className={cn(
-            "absolute end-0 top-full z-20 mt-2 w-60 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
+            align,
+            "absolute top-full z-20 mt-2 w-60 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
             "bg-surface shadow-overlay animate-notifications-in",
           )}
         >
