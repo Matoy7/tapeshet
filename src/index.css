@@ -43,8 +43,8 @@
      ====================================================================== */
 
   /* --- Colors ------------------------------------------------------------ */
-  --color-tafsheet-primary: #8a2f42;
-  --color-tafsheet-primary-dark: #722736;
+  --color-tafsheet-primary: #762b40;
+  --color-tafsheet-primary-dark: #602334;
   --color-tafsheet-bg: #faf3ed;
   --color-tafsheet-surface: #ffffff;
   --color-tafsheet-surface-secondary: #fffdfc;
@@ -239,7 +239,7 @@
 
     --color-primary: var(--color-tafsheet-primary);
     --color-primary-hover: var(--color-tafsheet-primary-dark);
-    --color-primary-active: #5c1f2c;
+    --color-primary-active: #4c1b29;
     --color-accent: var(--color-tafsheet-primary);
 
     --color-focus: var(--color-tafsheet-primary);
