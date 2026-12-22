@@ -12,7 +12,7 @@ markup/behavior, not rebuilding it.
 | Role | Value | Usage |
 |---|---|---|
 | Page background | `#fef8f3` | warm cream, mobile only (`--color-mobile-cream`) |
-| Primary / headings | `#a65f70` (`--color-primary`, use `text-primary` / `bg-primary`) | dusty rose — sidebar, primary buttons, hero title, card titles, icons |
+| Primary / headings | `#713b4b` (`--color-primary`, use `text-primary` / `bg-primary`) | deep mauve — sidebar, primary buttons, hero title, card titles, icons |
 | Secondary text | `#8a5a63` / `#544245` | hero subtitle, card subtitles, muted body copy |
 | Body text | `#1d1b19` | checklist item labels, primary readable text |
 | Placeholder text | `#877275` | |
