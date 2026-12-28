@@ -1,7 +1,8 @@
 import { DesktopScreenHeader } from "@/components/layout/DesktopScreenHeader"
+import { SortSelect } from "@/components/ui/SortSelect"
 import { SidebarSearch } from "@/components/layout/Sidebar"
 import { assets } from "@/lib/assets"
-import { useProfessionals, type ProfessionalSort } from "./useProfessionals"
+import { useProfessionals } from "./useProfessionals"
 import { ProfessionalCategories } from "./ProfessionalCategories"
 import { ProfessionalFilters } from "./ProfessionalFilters"
 import { ActiveFiltersRow } from "./ActiveFiltersRow"
@@ -39,8 +40,8 @@ export function ProfessionalsScreen({ favorites, onToggleFavorite: toggleFavorit
       <div className="sm:hidden">
         <div className="flex flex-col items-center pb-2 pt-1 text-center">
           <img src={assets.homeProfessionals} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-          <h1 className="text-[26px] font-black leading-[34px] text-[#861b3b]">בעלי מקצוע</h1>
-          <p className="mt-1 text-[14px] leading-[22px] text-[#76676a]">
+          <h1 className="text-[26px] font-semibold leading-[34px] text-primary">בעלי מקצוע</h1>
+          <p className="mt-1 text-[14px] leading-[22px] text-content-secondary">
             אנשים שיכולים לעזור לך בתקופת ההריון, הלידה והחודשים הראשונים
           </p>
         </div>
@@ -70,23 +71,10 @@ export function ProfessionalsScreen({ favorites, onToggleFavorite: toggleFavorit
         <ActiveFiltersRow category={category} value={filters} onChange={setFilters} />
 
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[15px] font-medium text-[#76676a] sm:text-body-sm sm:text-content-secondary">
+          <p className="text-[15px] font-medium text-content-secondary sm:text-body-sm sm:text-content-secondary">
             נמצאו {results.length} בעלי מקצוע
           </p>
-          <label className="flex items-center gap-1.5 text-[15px] font-medium text-[#861b3b] sm:text-caption sm:font-normal sm:text-content-muted">
-            מיון:
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as ProfessionalSort)}
-              className="rounded-md border-0 bg-transparent px-1 py-1 text-[15px] font-medium text-[#861b3b] sm:border sm:border-border sm:bg-surface sm:px-2 sm:text-caption sm:text-content-primary"
-            >
-              {SORT_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <SortSelect value={sort} options={SORT_OPTIONS} onChange={setSort} />
         </div>
 
         <ProfessionalResults results={results} favorites={favorites} onToggleFavorite={toggleFavorite} />

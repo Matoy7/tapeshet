@@ -31,7 +31,7 @@ function MenuItem({ icon, children, onClick, emphasis }: ItemProps) {
         "flex w-full items-center gap-3 rounded-md px-3 text-start transition-colors duration-150",
         emphasis ? "h-11 text-body font-medium" : "h-10 text-body",
         emphasis
-          ? "border border-border bg-surface text-content-primary shadow-card hover:bg-surface-hover hover:border-border-strong"
+          ? "border border-border bg-surface text-content-primary hover:bg-surface-hover hover:border-border-strong"
           : "text-content-secondary hover:bg-surface-hover hover:text-content-primary",
       )}
     >

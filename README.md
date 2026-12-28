@@ -192,3 +192,19 @@ nothing in between. After deploying a change, test with a URL it has not seen:
 append `?v=2` (`https://matoy7.github.io/Shem-Tov/?v=2`). Facebook's
 [Sharing Debugger](https://developers.facebook.com/tools/debug/) shows exactly
 what the crawlers read and can force a re-scrape.
+
+## Design system and component catalogue (Storybook)
+
+The design system lives in one place: the tokens in `src/index.css`. Storybook
+documents them (Foundations: colors, typography, radius and elevation, spacing,
+icons) and shows every component with its variants and states (Components,
+Layout, Features). Foundation pages read the live CSS, so they cannot drift.
+
+- Online: `<site>/storybook/`, built and deployed together with the site by
+  `.github/workflows/deploy.yml` (`npm run build-storybook` writes `dist/storybook`).
+- Locally, only if needed: `npm run storybook`.
+- Adding a component means adding a `*.stories.tsx` next to it, and listing it in
+  `.storybook/main.ts` only if it lives outside `src/components/ui`,
+  `src/components/layout` or `src/features`.
+- Components use tokens, never raw hex values: `bg-surface`, `text-content-secondary`,
+  `border-tafsheet-card-border`, `rounded-lg`. New repeated values become tokens first.

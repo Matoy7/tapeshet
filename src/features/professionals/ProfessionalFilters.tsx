@@ -40,7 +40,7 @@ export function ProfessionalFilters({ category, value, onChange, categoryResults
   const overflowFields = fields.filter((f) => !f.primary)
 
   return (
-    <div className="scrollbar-none flex flex-wrap items-center gap-1.5 overflow-x-auto sm:flex-wrap">
+    <div className="flex flex-wrap items-center gap-1.5">
       <MultiFilterDropdown label="אזור" options={AREA_OPTIONS} values={value.area} onChange={(v) => set("area", v)} />
       <MultiFilterDropdown label="מחיר" options={PRICE_OPTIONS} values={value.price} onChange={(v) => set("price", v)} />
       <MultiFilterDropdown label="דירוג" options={RATING_OPTIONS} values={value.rating} onChange={(v) => set("rating", v)} />

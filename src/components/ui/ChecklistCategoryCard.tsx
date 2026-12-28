@@ -27,27 +27,27 @@ export function ChecklistCategoryCard({ icon, title, items, checked, onToggle }:
   const hasProgress = doneCount > 0
 
   return (
-    <div className="flex h-full flex-col gap-3 rounded-xl border-[0.5px] border-[#d9cbc2] bg-white p-4 shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="flex h-full flex-col gap-3 rounded-lg border border-tafsheet-card-border bg-surface p-4">
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[rgba(255,217,222,0.4)]">
             {icon}
           </span>
-          <div className="flex min-w-0 flex-col items-start text-right">
-            <span className="text-[20px] font-semibold leading-6 text-[#35252a]">{title}</span>
+          <div className="flex min-w-0 flex-col items-start text-start">
+            <span className="text-[20px] font-semibold leading-6 text-content-primary">{title}</span>
           </div>
         </div>
         <span
           className={
-            "shrink-0 rounded-full px-2 py-0.5 text-[13px] font-semibold leading-[18px] " +
-            (hasProgress ? "bg-[#fce8ed] text-[#861b3b]" : "bg-[#f3ede8] text-[#76676a]")
+            "shrink-0 rounded-full px-2 py-0.5 text-[13px] font-semibold tabular-nums leading-[18px] " +
+            (hasProgress ? "bg-tafsheet-pink text-primary" : "bg-surface-muted text-content-secondary")
           }
         >
           {doneCount}/{total}
         </span>
       </div>
 
-      <div className="border-t border-[#f0e8e0] pt-2">
+      <div className="border-t border-tafsheet-border pt-2">
         <ChecklistItemList items={items} checked={checked} onToggle={onToggle} variant="desktop" />
       </div>
     </div>

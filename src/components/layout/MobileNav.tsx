@@ -63,7 +63,7 @@ export function MobileNav({
   return (
     <div
       className={cn("lg:hidden", !open && "pointer-events-none")}
-      aria-hidden={!open}
+      inert={!open}
     >
       <div
         onClick={onClose}
@@ -79,8 +79,8 @@ export function MobileNav({
         aria-label="ניווט ראשי"
         className={cn(
           "fixed inset-y-0 start-0 z-50 flex w-[300px] max-w-[85vw] flex-col gap-6",
-          "bg-surface px-4 py-6 shadow-overlay transition-transform duration-200",
-          open ? "translate-x-0" : "translate-x-full",
+          "bg-surface px-4 py-6 transition-transform duration-200",
+          open ? "translate-x-0 shadow-overlay" : "translate-x-full",
         )}
       >
         <nav aria-label="קטגוריות" className="flex flex-col gap-1.5">
@@ -98,20 +98,20 @@ export function MobileNav({
                   onClose()
                 }}
                 className={cn(
-                  "flex w-full items-center gap-3.5 rounded-2xl px-2.5 py-3 text-start transition-colors duration-150",
-                  active ? "bg-[#fff0f2]" : "hover:bg-surface-hover",
+                  "flex w-full items-center gap-3.5 rounded-md px-2.5 py-3 text-start transition-colors duration-150",
+                  active ? "bg-tafsheet-pink-light" : "hover:bg-surface-hover",
                   category.disabled && "opacity-40",
                 )}
               >
                 <span
                   className={cn(
                     "flex size-11 shrink-0 items-center justify-center rounded-full",
-                    active ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
+                    active ? "bg-tafsheet-pink" : "bg-tafsheet-surface-quiet",
                   )}
                 >
-                  <PhosphorIcon icon={category.icon} size={22} weight="duotone" color="#861b3b" />
+                  <PhosphorIcon icon={category.icon} size={22} weight="duotone" />
                 </span>
-                <span className="min-w-0 truncate text-[21px] font-bold leading-7 text-[#861b3b]">
+                <span className="min-w-0 truncate text-[18px] font-medium leading-6 text-primary">
                   {category.label}
                 </span>
               </button>

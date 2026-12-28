@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "@/lib/cn"
+import { CheckMark } from "@/components/ui/CheckMark"
+import { FilterTrigger } from "@/components/ui/FilterTrigger"
+import { usePopoverAlign } from "@/lib/usePopoverAlign"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Funnel, Check } from "@phosphor-icons/react"
 import type { CategoryFieldDef } from "./filterOptions"
@@ -36,6 +39,7 @@ export function ProfessionalMoreFiltersDropdown({
   )
   const containerRef = useRef<HTMLDivElement>(null)
   const panelId = useId()
+  const align = usePopoverAlign(containerRef, open, 288)
   const activeCount = activeCountOf(value)
 
   useEffect(() => {
@@ -89,7 +93,7 @@ export function ProfessionalMoreFiltersDropdown({
     <div className={cn("flex flex-col gap-4", isCompact ? "max-h-[60vh] overflow-y-auto px-4" : "max-h-96 overflow-y-auto p-3")}>
       {fields.map((field) => (
         <div key={field.id}>
-          <p className="px-1 pb-1.5 text-caption font-semibold text-[#76676a]">{field.label}</p>
+          <p className="px-1 pb-1.5 text-caption font-semibold text-content-secondary">{field.label}</p>
           <div className="flex flex-col gap-0.5">
             {field.options.map((opt) => {
               const checked = (draft[field.id] ?? []).includes(opt.value)
@@ -100,18 +104,10 @@ export function ProfessionalMoreFiltersDropdown({
                   role="option"
                   aria-selected={checked}
                   onClick={() => toggle(field.id, opt.value)}
-                  className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-start text-body-sm transition-colors duration-150 hover:bg-[#fef8f3]"
+                  className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-start text-body-sm transition-colors duration-150 hover:bg-tafsheet-cream"
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
-                      checked ? "border-[#861b3b] bg-[#861b3b] text-white" : "border-[#877275] bg-white",
-                    )}
-                  >
-                    {checked ? <PhosphorIcon icon={Check} size={10} color="currentColor" weight="bold" /> : null}
-                  </span>
-                  <span className={checked ? "font-medium text-[#35252a]" : "text-[#76676a]"}>{opt.label}</span>
+                  <CheckMark checked={checked} />
+                  <span className={checked ? "font-medium text-content-primary" : "text-content-secondary"}>{opt.label}</span>
                 </button>
               )
             })}
@@ -126,14 +122,14 @@ export function ProfessionalMoreFiltersDropdown({
       <button
         type="button"
         onClick={() => setDraft({})}
-        className="text-caption font-medium text-[#76676a] hover:text-[#76676a]"
+        className="h-11 rounded-md px-2 text-body-sm font-medium text-content-secondary transition-colors duration-150 hover:text-content-primary sm:h-8"
       >
         ניקוי
       </button>
       <button
         type="button"
         onClick={commitAndClose}
-        className="rounded-md bg-[#861b3b] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90"
+        className="h-11 rounded-md bg-primary px-4 text-body-sm font-medium text-content-inverse transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
       >
         החלה
       </button>
@@ -142,28 +138,16 @@ export function ProfessionalMoreFiltersDropdown({
 
   return (
     <div ref={containerRef} className="relative shrink-0">
-      <button
-        type="button"
+      <FilterTrigger
+        count={activeCount}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#861b3b]",
-          "shadow-[0px_2px_3px_rgba(0,0,0,0.05)] transition-colors duration-150 whitespace-nowrap",
-          "sm:h-9 sm:px-3.5 sm:font-medium",
-        )}
+        iconStart={<PhosphorIcon icon={Funnel} size={16} color="#76676a" />}
       >
-        <span className="shrink-0 text-[#861b3b]/60">
-          <PhosphorIcon icon={Funnel} size={16} color="currentColor" />
-        </span>
-        <span>עוד פילטרים</span>
-        {activeCount > 0 ? (
-          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#861b3b] text-[10px] font-semibold leading-none text-white">
-            {activeCount}
-          </span>
-        ) : null}
-      </button>
+        עוד פילטרים
+      </FilterTrigger>
 
       {open && !isCompact ? (
         <div
@@ -171,7 +155,8 @@ export function ProfessionalMoreFiltersDropdown({
           role="dialog"
           aria-label="עוד פילטרים"
           className={cn(
-            "absolute end-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
+            align,
+            "absolute top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
             "bg-surface shadow-overlay animate-notifications-in",
           )}
         >
@@ -191,8 +176,8 @@ export function ProfessionalMoreFiltersDropdown({
                 dir="rtl"
                 className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col rounded-t-lg border border-border-subtle bg-surface pb-6 shadow-overlay"
               >
-                <span aria-hidden className="mx-auto mb-2 mt-3 block h-1 w-10 shrink-0 rounded-full bg-[#e0d5cd]/50" />
-                <p className="px-4 pb-2 text-body font-semibold text-[#35252a]">עוד פילטרים</p>
+                <span aria-hidden className="mx-auto mb-2 mt-3 block h-1 w-10 shrink-0 rounded-full bg-border-strong/50" />
+                <p className="px-4 pb-2 text-body font-semibold text-content-primary">עוד פילטרים</p>
                 {body}
                 {footer}
               </div>

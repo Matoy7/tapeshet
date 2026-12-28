@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "@/lib/cn"
+import { CheckMark } from "@/components/ui/CheckMark"
+import { FilterTrigger } from "@/components/ui/FilterTrigger"
+import { usePopoverAlign } from "@/lib/usePopoverAlign"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Funnel, Check } from "@phosphor-icons/react"
 import { MORE_FILTER_LABELS } from "./filterOptions"
@@ -37,24 +40,6 @@ type MoreFiltersDropdownProps = {
   onOptionClick?: (category: FilterCategoryLog, value: string, selected: boolean) => void
 }
 
-function Checkbox({ checked }: { checked: boolean }) {
-  return (
-    <span
-      aria-hidden
-      className={cn(
-        "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
-        checked
-          ? "border-[#861b3b] bg-[#861b3b] text-white sm:border-accent sm:bg-accent sm:text-content-inverse"
-          : "border-border-strong bg-surface",
-      )}
-    >
-      {checked ? (
-        <PhosphorIcon icon={Check} size={10} color="currentColor" weight="bold" />
-      ) : null}
-    </span>
-  )
-}
-
 function LetterPicker({
   label,
   selected,
@@ -74,9 +59,9 @@ function LetterPicker({
             type="button"
             onClick={() => onSelect(letter === selected ? undefined : letter)}
             className={cn(
-              "flex size-7 shrink-0 items-center justify-center rounded-full border text-caption font-medium transition-colors duration-150",
+              "flex size-11 shrink-0 items-center justify-center rounded-sm border text-body-sm font-medium transition-colors duration-150 sm:size-7",
               selected === letter
-                ? "border-[#861b3b] bg-[#861b3b] text-white sm:border-accent sm:bg-accent sm:text-content-inverse"
+                ? "border-primary bg-primary text-content-inverse"
                 : "border-border bg-surface text-content-secondary hover:bg-surface-hover",
             )}
           >
@@ -103,6 +88,7 @@ export function MoreFiltersDropdown({ value, onChange, onOptionClick }: MoreFilt
   )
   const containerRef = useRef<HTMLDivElement>(null)
   const panelId = useId()
+  const align = usePopoverAlign(containerRef, open, 288)
   const activeCount = moreFiltersActiveCount(value)
 
   useEffect(() => {
@@ -161,7 +147,7 @@ export function MoreFiltersDropdown({ value, onChange, onOptionClick }: MoreFilt
             }}
             className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2.5 text-start text-body-sm transition-colors duration-150 hover:bg-surface-hover"
           >
-            <Checkbox checked={draft[key]} />
+            <CheckMark checked={draft[key]} />
             <span className={draft[key] ? "font-medium text-content-primary" : "text-content-secondary"}>
               {MORE_FILTER_LABELS[key]}
             </span>
@@ -196,14 +182,14 @@ export function MoreFiltersDropdown({ value, onChange, onOptionClick }: MoreFilt
       <button
         type="button"
         onClick={() => setDraft(EMPTY_MORE)}
-        className="text-caption font-medium text-content-muted hover:text-content-secondary"
+        className="h-11 rounded-md px-2 text-body-sm font-medium text-content-secondary transition-colors duration-150 hover:text-content-primary sm:h-8"
       >
         ניקוי
       </button>
       <button
         type="button"
         onClick={commitAndClose}
-        className="rounded-md bg-[#861b3b] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90 sm:bg-accent sm:text-content-inverse"
+        className="h-11 rounded-md bg-primary px-4 text-body-sm font-medium text-content-inverse transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
       >
         החלה
       </button>
@@ -212,29 +198,16 @@ export function MoreFiltersDropdown({ value, onChange, onOptionClick }: MoreFilt
 
   return (
     <div ref={containerRef} className="relative shrink-0">
-      <button
-        type="button"
+      <FilterTrigger
+        count={activeCount}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#861b3b]",
-          "shadow-[0px_2px_3px_rgba(0,0,0,0.05)] transition-colors duration-150 whitespace-nowrap",
-          "sm:h-9 sm:rounded-full sm:border sm:bg-surface sm:px-3.5 sm:font-medium sm:text-content-secondary sm:shadow-none sm:hover:bg-surface-hover",
-          activeCount > 0 ? "sm:border-accent/40" : "sm:border-border",
-        )}
+        iconStart={<PhosphorIcon icon={Funnel} size={16} color="#76676a" />}
       >
-        <span className="shrink-0 text-[#861b3b]/60 sm:text-content-muted">
-          <PhosphorIcon icon={Funnel} size={16} color="currentColor" />
-        </span>
-        <span>עוד פילטרים</span>
-        {activeCount > 0 ? (
-          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#861b3b] text-[10px] font-semibold leading-none text-white sm:bg-accent sm:text-content-inverse">
-            {activeCount}
-          </span>
-        ) : null}
-      </button>
+        עוד פילטרים
+      </FilterTrigger>
 
       {open && !isCompact ? (
         <div
@@ -242,7 +215,8 @@ export function MoreFiltersDropdown({ value, onChange, onOptionClick }: MoreFilt
           role="dialog"
           aria-label="עוד פילטרים"
           className={cn(
-            "absolute end-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
+            align,
+            "absolute top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
             "bg-surface shadow-overlay animate-notifications-in",
           )}
         >

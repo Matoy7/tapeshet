@@ -1,18 +1,9 @@
 import { FavoriteButton } from "./FavoriteButton"
-import { originTag, meaningTag, styleTag, type CardTag } from "./tagColors"
+import { originTag, meaningTag, styleTag, type CardTag } from "./tagLabels"
 import { cn } from "@/lib/cn"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { Heart } from "@phosphor-icons/react"
 import type { Origin, Meaning, Style } from "@/data/names"
-
-/**
- * Mobile-only heart glyph. The reference always renders the same outline
- * heart regardless of saved state — only its circular background toggles
- * color — so this stays a single constant burgundy-stroke glyph.
- */
-function MobileHeartGlyph() {
-  return <PhosphorIcon icon={Heart} size={16} color="#861b3b" weight="regular" />
-}
 
 export type NameCardData = {
   nameId: string
@@ -38,7 +29,7 @@ const GENDER_LABEL: Record<"boy" | "girl" | "unisex", string> = {
 // made the desktop card read as a different product from mobile.
 function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#76676a]">
+    <span data-tag className="inline-flex h-6 shrink-0 items-center rounded-sm bg-surface-muted px-2 text-caption font-medium text-content-secondary">
       {GENDER_LABEL[gender]}
     </span>
   )
@@ -46,13 +37,13 @@ function GenderPill({ gender }: { gender: "boy" | "girl" | "unisex" }) {
 
 /**
  * Desktop tag — same warm-neutral fill/text as the mobile tag (TagMobile
- * below), not the old per-value rainbow swatch from tagColors.ts. Filters
+ * below). Filters
  * and name cards now share one color language across breakpoints, per the
  * Tafsheet visual language: no rainbow tag system anywhere.
  */
 function TagDesktop({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-2.5 text-caption font-medium text-[#76676a]">
+    <span data-tag className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-sm bg-surface-muted px-2 text-caption font-medium text-content-secondary">
       {tag.label}
     </span>
   )
@@ -62,12 +53,11 @@ function TagDesktop({ tag }: { tag: CardTag }) {
  * Mobile tag — one shared warm-neutral treatment for every tag regardless
  * of origin/meaning/style, per the approved Tafsheet visual language: no
  * rainbow tag system, everything stays inside the cream/burgundy/pink
- * family. `tag.swatch` (the desktop rainbow color) is deliberately unused
- * here — mobile tags are visually uniform on purpose.
+ * family.
  */
 function TagMobile({ tag }: { tag: CardTag }) {
   return (
-    <span className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-full bg-[#ede7e2] px-3 text-[13px] font-medium text-[#76676a]">
+    <span data-tag className="inline-flex h-7 shrink-0 items-center whitespace-nowrap rounded-sm bg-surface-muted px-2.5 text-[13px] font-medium text-content-secondary">
       {tag.label}
     </span>
   )
@@ -77,8 +67,10 @@ type NameCardProps = {
   name: NameCardData
   favorited: boolean
   onToggleFavorite: (nameId: string) => void
-  /** Hover feedback on/off (card shadow + heart). On by default. */
+  /** Hover feedback on/off (card border + heart). On by default. */
   hoverEffect?: boolean
+  /** Inside another card: a tint instead of a second bordered card. */
+  nested?: boolean
 }
 
 /**
@@ -99,7 +91,7 @@ type NameCardProps = {
  * rather than reproducing either layout faithfully. Desktop's block below
  * is untouched, byte-for-byte, from before this mobile pass.
  */
-export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true }: NameCardProps) {
+export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true, nested = false }: NameCardProps) {
   const tags: CardTag[] = [
     ...name.origins.slice(0, 1).map(originTag),
     ...name.meanings.slice(0, 1).map(meaningTag),
@@ -113,17 +105,22 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
           it, burgundy type, warm-neutral tags, heart pinned beside the
           text column (not in a header/footer split).
       ------------------------------------------------------------------ */}
-      <article className="flex w-full items-start justify-between gap-4 rounded-xl border-[0.5px] border-[#d9cbc2] bg-white p-5 shadow-[0px_1px_1px_rgba(0,0,0,0.05)] sm:hidden">
-        <div className="flex min-w-0 flex-1 flex-col items-start text-right">
-          <p dir="auto" className="mb-1 w-full text-right font-sans text-[20px] font-semibold leading-7 text-[#861b3b]">
-            {name.text}
+      <article
+        className={cn(
+          "flex w-full items-start justify-between gap-4 sm:hidden",
+          nested ? "rounded-md bg-bg [&_[data-tag]]:bg-surface p-4" : "rounded-lg border border-tafsheet-card-border bg-surface p-5",
+        )}
+      >
+        <div className="flex min-w-0 flex-1 flex-col items-start text-start">
+          <p className="mb-1 w-full text-start font-sans text-[20px] font-semibold leading-7 text-primary">
+            <bdi>{name.text}</bdi>
           </p>
 
           {name.meaningHe ? (
-            <p className="mb-3 font-sans text-[15px] leading-5 text-[#35252a]">
+            <p className="mb-3 font-sans text-[15px] leading-5 text-content-primary">
               {name.meaningHe}
               {name.meaningConfidence === "uncertain" ? (
-                <span className="me-1 opacity-70" title="מקור המשמעות אינו ודאי">
+                <span className="ms-1 text-content-secondary" title="מקור המשמעות אינו ודאי">
                   (לא ודאי)
                 </span>
               ) : null}
@@ -149,11 +146,11 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
             onToggleFavorite(name.nameId)
           }}
           className={cn(
-            "flex size-10 shrink-0 items-center justify-center rounded-full transition-colors",
-            favorited ? "bg-[#fce8ed]" : "bg-[#f8f3ee]",
+            "flex size-11 shrink-0 items-center justify-center rounded-full transition-colors",
+            favorited ? "bg-tafsheet-pink" : "bg-tafsheet-surface-quiet",
           )}
         >
-          <MobileHeartGlyph />
+          <PhosphorIcon icon={Heart} size={16} weight={favorited ? "fill" : "regular"} />
         </button>
       </article>
 
@@ -162,8 +159,9 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
       ------------------------------------------------------------------ */}
       <article
         className={cn(
-          "hidden h-full min-h-[196px] w-full flex-col justify-between rounded-xl border-[0.5px] border-[#d9cbc2] bg-surface p-6 shadow-name-card sm:flex",
-          hoverEffect && "transition-shadow duration-150 hover:shadow-name-card-hover",
+          "hidden h-full min-h-[196px] w-full flex-col justify-between sm:flex",
+          nested ? "rounded-md bg-bg [&_[data-tag]]:bg-surface p-4" : "rounded-lg border border-tafsheet-card-border bg-surface p-5",
+          hoverEffect && "transition-colors duration-150 hover:border-primary/40",
         )}
       >
         <div>
@@ -173,10 +171,9 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
               name wider than the whole card still ends in an ellipsis. */}
           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
             <p
-              dir="auto"
               className="min-w-fit flex-1 overflow-hidden text-ellipsis whitespace-nowrap font-display text-quote font-bold leading-snug text-primary"
             >
-              {name.text}
+              <bdi>{name.text}</bdi>
             </p>
             {name.gender ? <GenderPill gender={name.gender} /> : null}
           </div>
@@ -185,7 +182,7 @@ export function NameCard({ name, favorited, onToggleFavorite, hoverEffect = true
             <p className="mt-2 line-clamp-2 text-body-sm leading-relaxed text-content-muted">
               {name.meaningHe}
               {name.meaningConfidence === "uncertain" ? (
-                <span className="ms-1 text-content-muted/70" title="מקור המשמעות אינו ודאי">
+                <span className="ms-1" title="מקור המשמעות אינו ודאי">
                   (לא ודאי)
                 </span>
               ) : null}

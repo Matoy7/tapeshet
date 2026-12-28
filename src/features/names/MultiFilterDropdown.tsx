@@ -1,6 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { cn } from "@/lib/cn"
+import { CheckMark } from "@/components/ui/CheckMark"
+import { FilterTrigger } from "@/components/ui/FilterTrigger"
+import { usePopoverAlign } from "@/lib/usePopoverAlign"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { CaretDown, Check } from "@phosphor-icons/react"
 import type { FilterCategory as FilterCategoryLog } from "@/data/filterClickLogs"
@@ -22,7 +25,7 @@ function ChevronDown({ className }: { className?: string }) {
   return (
     <PhosphorIcon
       icon={CaretDown}
-      size={13}
+      size={16}
       color="currentColor"
       className={cn("shrink-0 transition-transform duration-150", className)}
     />
@@ -61,6 +64,7 @@ export function MultiFilterDropdown<T extends string>({
   )
   const containerRef = useRef<HTMLDivElement>(null)
   const panelId = useId()
+  const align = usePopoverAlign(containerRef, open, 240)
   const active = values.length > 0
 
   useEffect(() => {
@@ -119,23 +123,11 @@ export function MultiFilterDropdown<T extends string>({
             onClick={() => toggle(opt.value)}
             className={cn(
               "flex w-full items-center gap-2.5 rounded-md px-2.5 py-2.5 text-start text-body-sm transition-colors duration-150",
-              "hover:bg-[#fef8f3]",
+              "hover:bg-tafsheet-cream",
             )}
           >
-            <span
-              aria-hidden
-              className={cn(
-                "flex size-4 shrink-0 items-center justify-center rounded border transition-colors duration-150",
-                checked
-                  ? "border-[#861b3b] bg-[#861b3b] text-white"
-                  : "border-[#877275] bg-white",
-              )}
-            >
-              {checked ? (
-                <PhosphorIcon icon={Check} size={10} color="currentColor" weight="bold" />
-              ) : null}
-            </span>
-            <span className={checked ? "font-medium text-[#35252a]" : "text-[#76676a]"}>{opt.label}</span>
+            <CheckMark checked={checked} />
+            <span className={checked ? "font-medium text-content-primary" : "text-content-secondary"}>{opt.label}</span>
           </button>
         )
       })}
@@ -147,14 +139,14 @@ export function MultiFilterDropdown<T extends string>({
       <button
         type="button"
         onClick={() => setDraft([])}
-        className="text-caption font-medium text-[#76676a] hover:text-[#76676a]"
+        className="h-11 rounded-md px-2 text-body-sm font-medium text-content-secondary transition-colors duration-150 hover:text-content-primary sm:h-8"
       >
         ניקוי
       </button>
       <button
         type="button"
         onClick={commitAndClose}
-        className="rounded-md bg-[#861b3b] px-3 py-1.5 text-caption font-semibold text-white hover:opacity-90"
+        className="h-11 rounded-md bg-primary px-4 text-body-sm font-medium text-content-inverse transition-colors duration-150 hover:bg-primary-hover sm:h-8 sm:px-3"
       >
         החלה
       </button>
@@ -163,26 +155,16 @@ export function MultiFilterDropdown<T extends string>({
 
   return (
     <div ref={containerRef} className={cn("relative shrink-0", className)}>
-      <button
-        type="button"
+      <FilterTrigger
+        count={values.length}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "flex h-10 shrink-0 items-center gap-1.5 rounded-full border-0 bg-white px-4 text-body-sm font-semibold text-[#861b3b]",
-          "shadow-[0px_2px_3px_rgba(0,0,0,0.05)] transition-colors duration-150 whitespace-nowrap",
-          "sm:h-9 sm:px-3.5 sm:font-medium sm:hover:bg-[#fff0f2]",
-        )}
+        iconEnd={<ChevronDown className={cn("text-content-secondary", open ? "-scale-y-100" : undefined)} />}
       >
-        <span>{label}</span>
-        {active ? (
-          <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-[#861b3b] text-[10px] font-semibold leading-none text-white">
-            {values.length}
-          </span>
-        ) : null}
-        <ChevronDown className={cn("text-[#76676a]", open ? "-scale-y-100" : undefined)} />
-      </button>
+        {label}
+      </FilterTrigger>
 
       {open && !isCompact ? (
         <div
@@ -191,11 +173,12 @@ export function MultiFilterDropdown<T extends string>({
           aria-multiselectable="true"
           aria-label={label}
           className={cn(
-            "absolute end-0 top-full z-20 mt-2 w-60 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
+            align,
+            "absolute top-full z-20 mt-2 w-60 max-w-[calc(100vw-2rem)] overflow-hidden rounded-lg border border-border-subtle",
             "bg-surface shadow-overlay animate-notifications-in",
           )}
         >
-          <p className="px-3 pt-3 pb-1 text-caption font-semibold text-[#76676a]">{label}</p>
+          <p className="px-3 pt-3 pb-1 text-caption font-semibold text-content-secondary">{label}</p>
           {optionsList}
           {footer}
         </div>
@@ -213,8 +196,8 @@ export function MultiFilterDropdown<T extends string>({
                 dir="rtl"
                 className="fixed inset-x-0 bottom-0 z-50 flex max-h-[80vh] flex-col rounded-t-lg border border-border-subtle bg-surface pb-6 shadow-overlay"
               >
-                <span aria-hidden className="mx-auto mb-2 mt-3 block h-1 w-10 shrink-0 rounded-full bg-[#e0d5cd]/50" />
-                <p className="px-4 pb-2 text-body font-semibold text-[#35252a]">{label}</p>
+                <span aria-hidden className="mx-auto mb-2 mt-3 block h-1 w-10 shrink-0 rounded-full bg-border-strong/50" />
+                <p className="px-4 pb-2 text-body font-semibold text-content-primary">{label}</p>
                 <div className="px-2.5">{optionsList}</div>
                 {footer}
               </div>

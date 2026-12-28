@@ -1,4 +1,5 @@
 import type { ProfessionalCategory } from "@/data/professionals"
+import type { ProfessionalSort } from "./useProfessionals"
 
 export type FilterOption = { value: string; label: string }
 
@@ -74,7 +75,7 @@ export const SERVICE_MODE_OPTIONS: FilterOption[] = [
   { value: "in_person_and_online", label: "פרונטלי ואונליין" },
 ]
 
-export const SORT_OPTIONS: { value: string; label: string }[] = [
+export const SORT_OPTIONS: { value: ProfessionalSort; label: string }[] = [
   { value: "relevance", label: "רלוונטיות" },
   { value: "rating", label: "דירוג" },
   { value: "reviews", label: "מספר דירוגים" },

@@ -5,9 +5,10 @@ import { ChecklistCategoryGrid } from "@/components/ui/ChecklistCategoryGrid"
 import { ChecklistItemList } from "@/components/ui/ChecklistItemList"
 import { DesktopScreenHeader } from "@/components/layout/DesktopScreenHeader"
 import { assets } from "@/lib/assets"
+import { FilterChip } from "@/components/ui/FilterChip"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
 import { MultiFilterDropdown, type FilterOption } from "@/features/names/MultiFilterDropdown"
-import { X, ShieldCheck } from "@phosphor-icons/react"
+import { ShieldCheck } from "@phosphor-icons/react"
 import {
   LEAVING_CATEGORIES as CATEGORIES,
   EMPTY_LEAVING_FILTERS as EMPTY_FILTERS,
@@ -62,22 +63,6 @@ const BABY_FIT_OPTIONS: FilterOption<BabyFit>[] = [
 ]
 
 type ChipData = { key: string; label: string; onRemove: () => void }
-
-function Chip({ chip }: { chip: ChipData }) {
-  return (
-    <span className="flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-[#f3ede8] ps-1 pe-2.5 text-[13px] font-medium text-[#35252a]">
-      <button
-        type="button"
-        onClick={chip.onRemove}
-        aria-label={`הסרת הסינון ${chip.label}`}
-        className="flex size-5 shrink-0 items-center justify-center rounded-full text-[#76676a] transition-colors duration-150 hover:bg-[#e9e1d9] hover:text-[#35252a]"
-      >
-        <PhosphorIcon icon={X} size={10} color="currentColor" weight="bold" />
-      </button>
-      <span>{chip.label}</span>
-    </span>
-  )
-}
 
 type LeavingScreenProps = {
   /** Lifted to App.tsx (not local state here anymore) so "אזור אישי" can
@@ -164,8 +149,8 @@ export function LeavingScreen({ checked, onToggle: toggle }: LeavingScreenProps)
       <div className="sm:hidden">
         <div className="flex flex-col items-center pb-2 pt-1 text-center">
           <img src={assets.homeLeaving} alt="" aria-hidden className="mb-1 h-28 w-28 object-contain" />
-          <h1 className="text-[26px] font-black leading-[34px] text-[#861b3b]">לפני שיוצאים</h1>
-          <p className="mt-1 text-[14px] leading-[22px] text-[#76676a]">
+          <h1 className="text-[26px] font-semibold leading-[34px] text-primary">לפני שיוצאים</h1>
+          <p className="mt-1 text-[14px] leading-[22px] text-content-secondary">
             רשימת הדברים שכדאי לבדוק לפני היציאה מהבית, כדי לצאת בראש שקט
           </p>
         </div>
@@ -216,21 +201,26 @@ export function LeavingScreen({ checked, onToggle: toggle }: LeavingScreenProps)
 
         {chips.length > 0 ? (
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[13px] font-medium text-[#76676a]">סינון פעיל:</span>
+            <span className="text-[13px] font-medium text-content-secondary">סינון פעיל:</span>
             {chips.map((chip) => (
-              <Chip key={chip.key} chip={chip} />
+              <FilterChip
+          key={chip.key}
+          label={chip.label}
+          removeLabel={`הסרת הסינון ${chip.label}`}
+          onRemove={chip.onRemove}
+        />
             ))}
             <button
               type="button"
               onClick={() => setFilters(EMPTY_FILTERS)}
-              className="ms-1 text-[13px] font-medium text-[#861b3b] hover:underline"
+              className="min-h-11 px-1 text-body-sm font-medium text-primary underline-offset-4 hover:underline sm:min-h-8"
             >
               ניקוי הכל
             </button>
           </div>
         ) : null}
 
-        <p className="text-[14px] font-medium text-[#76676a]">
+        <p className="text-[14px] font-medium text-content-secondary">
           הושלמו {totalDone} מתוך {totalItems}
         </p>
       </div>
@@ -244,14 +234,14 @@ export function LeavingScreen({ checked, onToggle: toggle }: LeavingScreenProps)
           return (
             <AccordionItem
               key={category.id}
-              icon={<PhosphorIcon icon={category.icon} size={22} weight="duotone" color="#861b3b" />}
+              icon={<PhosphorIcon icon={category.icon} size={22} weight="duotone" />}
               title={category.title}
               subtitle={category.subtitle}
               badge={
                 <span
                   className={
-                    "rounded-full px-2 py-0.5 text-[13px] font-semibold leading-[18px] " +
-                    (hasProgress ? "bg-[#fce8ed] text-[#861b3b]" : "bg-[#f3ede8] text-[#76676a]")
+                    "rounded-full px-2 py-0.5 text-[13px] font-semibold tabular-nums leading-[18px] " +
+                    (hasProgress ? "bg-tafsheet-pink text-primary" : "bg-surface-muted text-content-secondary")
                   }
                 >
                   {doneCount}/{total}
@@ -272,7 +262,7 @@ export function LeavingScreen({ checked, onToggle: toggle }: LeavingScreenProps)
           {orderedCategories.map((category) => (
             <ChecklistCategoryCard
               key={category.id}
-              icon={<PhosphorIcon icon={category.icon} size={22} weight="duotone" color="#861b3b" />}
+              icon={<PhosphorIcon icon={category.icon} size={22} weight="duotone" />}
               title={category.title}
               items={category.items}
               checked={checked}
@@ -282,12 +272,12 @@ export function LeavingScreen({ checked, onToggle: toggle }: LeavingScreenProps)
         </ChecklistCategoryGrid>
       </div>
 
-      <div className="mx-1 mt-4 flex items-start gap-3 rounded-xl bg-[rgba(255,218,214,0.3)] p-3.5 sm:mx-0 sm:max-w-[1200px]">
+      <div className="mx-1 mt-4 flex items-start gap-3 rounded-lg bg-[rgba(255,218,214,0.3)] p-3.5 sm:mx-0 sm:max-w-[1200px]">
         <span aria-hidden className="mt-0.5 shrink-0">
-          <PhosphorIcon icon={ShieldCheck} size={16} weight="duotone" color="#861b3b" />
+          <PhosphorIcon icon={ShieldCheck} size={16} weight="duotone" />
         </span>
-        <p className="text-right text-[12px] leading-[16.5px] text-[#35252a] sm:text-[14px] sm:leading-5">
-          <span className="font-bold">טיפ: </span>
+        <p className="text-start text-[12px] leading-[16.5px] text-content-primary sm:text-[14px] sm:leading-5">
+          <span className="font-semibold">טיפ: </span>
           <span className="font-normal">
             עדיף להכין מראש כדי לצאת בנחת ולהינות מהרגע. גם אם שכחתם משהו — את עדיין עושה את זה מעולה.
           </span>

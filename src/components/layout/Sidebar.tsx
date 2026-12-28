@@ -44,7 +44,7 @@ export function SidebarFooter({
 }: SidebarFooterProps) {
   const dark = tone === "dark"
   return (
-    <div className={cn("mt-auto flex flex-col gap-3 border-t pt-4", dark ? "border-white/15" : "border-[#f0e8e0]")}>
+    <div className={cn("mt-auto flex flex-col gap-3 border-t pt-4", dark ? "border-white/15" : "border-tafsheet-border")}>
       <div className="flex items-center gap-3 px-3">
         <img
           src={avatarUrl}
@@ -55,11 +55,11 @@ export function SidebarFooter({
           className="size-10 shrink-0 rounded-full border-2 border-border-strong bg-surface-secondary object-cover"
         />
         <div className="flex min-w-0 flex-col">
-          <span className={cn("truncate text-body-sm font-medium leading-snug", dark ? "text-white" : "text-content-primary")}>
+          <span className={cn("truncate text-body-sm font-medium leading-snug", dark ? "text-content-inverse" : "text-content-primary")}>
             {userName}
           </span>
           {canUpgrade ? (
-            <span className={cn("text-caption", dark ? "text-white/70" : "text-content-muted")}>אורח</span>
+            <span className={cn("text-caption", dark ? "text-content-inverse" : "text-content-muted")}>אורח</span>
           ) : null}
         </div>
       </div>
@@ -83,7 +83,7 @@ export function SidebarFooter({
         fullWidth
         onClick={onSignOut}
         hoverEffect={!dark}
-        className={cn("justify-start px-3", dark && "!text-white/85 hover:!bg-white/10 hover:!text-white active:!bg-white/15")}
+        className={cn("justify-start px-3", dark && "!text-content-inverse hover:!bg-surface/10 hover:!text-content-inverse active:!bg-surface/15")}
       >
         התנתקות
       </Button>
@@ -112,9 +112,9 @@ function SidebarBrand({ brandName }: SidebarBrandProps) {
         src={assets.brainMascotCheerful}
         alt=""
         aria-hidden
-        className="size-14 shrink-0 rounded-full bg-[#fff0f2] object-contain"
+        className="size-14 shrink-0 rounded-full bg-tafsheet-pink-light object-contain"
       />
-      <h1 className="min-w-0 truncate text-[20px] font-bold text-white">{brandName}</h1>
+      <p className="min-w-0 truncate text-[20px] font-semibold text-content-inverse">{brandName}</p>
     </div>
   )
 }
@@ -156,7 +156,7 @@ export function SidebarSearch({
           type="button"
           aria-label="חיפוש"
           onClick={submit}
-          className="absolute start-0 z-10 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#861b3b]/60 transition-colors duration-150 hover:text-[#861b3b]"
+          className="absolute start-0 z-10 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-primary/60 transition-colors duration-150 hover:text-primary"
         >
           <PhosphorIcon icon={MagnifyingGlass} size={18} color="currentColor" />
         </button>
@@ -176,9 +176,9 @@ export function SidebarSearch({
           placeholder={placeholder}
           aria-label={placeholder}
           className={cn(
-            "h-11 w-full min-w-0 rounded-full border bg-white text-body shadow-[0px_2px_3px_rgba(0,0,0,0.05)]",
-            "border-transparent text-[#861b3b] placeholder:text-[#76676a] transition-colors duration-150",
-            "focus-visible:border-[#fce8ed]",
+            "h-11 w-full min-w-0 rounded-md border bg-surface text-body",
+            "border-border-strong text-content-primary placeholder:text-content-secondary transition-colors duration-150",
+            "focus-visible:border-primary",
             "ps-10 pe-10",
           )}
         />
@@ -191,7 +191,7 @@ export function SidebarSearch({
               setDraft("")
               onClear()
             }}
-            className="absolute end-0 z-10 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#861b3b]/60 transition-colors duration-150 hover:text-[#861b3b]"
+            className="absolute end-0 z-10 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-primary/60 transition-colors duration-150 hover:text-primary"
           >
             <PhosphorIcon icon={X} size={16} color="currentColor" />
           </button>
@@ -229,15 +229,15 @@ export function SidebarNav({ groups, activeId, onSelect }: SidebarNavProps) {
                       "flex h-10 w-full items-center gap-3 rounded-md px-3 transition-colors duration-150",
                       "text-body font-medium",
                       active
-                        ? "bg-[#fce8ed] text-[#861b3b]"
-                        : "text-white/85 hover:bg-white/10 hover:text-white",
+                        ? "bg-tafsheet-pink text-primary"
+                        : "text-content-inverse hover:bg-surface/10 hover:text-content-inverse",
                     )}
                   >
-                    <PhosphorIcon icon={item.icon} size={20} color={active ? "#861b3b" : "currentColor"} />
+                    <PhosphorIcon icon={item.icon} size={20} color="currentColor" />
                     <span className="flex min-w-0 items-baseline gap-1">
                       <span className="truncate">{item.label}</span>
                       {typeof item.count === "number" ? (
-                        <span className={cn("shrink-0 text-body-sm font-normal", active ? "text-content-muted" : "text-white/70")}>
+                        <span className={cn("shrink-0 text-body-sm font-normal", active ? "text-content-muted" : "text-content-inverse")}>
                           ({item.count})
                         </span>
                       ) : null}
@@ -281,7 +281,7 @@ export function Sidebar({
     <aside
       className={cn(
         "fixed inset-y-0 start-0 z-30 hidden w-[264px] shrink-0 lg:flex",
-        "flex-col gap-8 bg-[#861b3b] px-4 py-6",
+        "flex-col gap-8 bg-primary px-4 py-6",
       )}
     >
       <SidebarBrand brandName={brandName} />

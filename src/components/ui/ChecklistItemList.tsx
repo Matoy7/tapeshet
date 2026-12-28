@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { cn } from "@/lib/cn"
+import { CheckMark } from "@/components/ui/CheckMark"
 import { Icon as PhosphorIcon } from "@/components/ui/PhosphorIcon"
-import { Check, CaretDown } from "@phosphor-icons/react"
+import { CaretDown } from "@phosphor-icons/react"
 
 export type ChecklistRowItem = { id: string; label: string }
 
@@ -31,23 +32,15 @@ function Row({
       onClick={onToggle}
       aria-pressed={checked}
       className={cn(
-        "flex w-full items-center gap-2.5 text-right",
-        variant === "mobile" ? "py-1.5" : "rounded-lg px-1 py-1.5 transition-colors duration-150 hover:bg-[#fef8f3]",
+        "flex w-full items-center gap-2.5 text-start",
+        variant === "mobile" ? "min-h-11 py-1.5" : "rounded-lg px-1 py-1.5 transition-colors duration-150 hover:bg-tafsheet-cream",
       )}
     >
-      <span
-        aria-hidden
-        className={cn(
-          "flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors",
-          checked ? "border-[#861b3b] bg-[#861b3b]" : "border-[#877275] bg-white",
-        )}
-      >
-        {checked ? <PhosphorIcon icon={Check} size={10} color="white" weight="bold" /> : null}
-      </span>
+      <CheckMark checked={checked} size="md" />
       <span
         className={cn(
           variant === "mobile" ? "text-[14px] leading-5" : "text-[15px] leading-5",
-          checked ? "text-[#76676a] line-through" : "text-[#35252a]",
+          checked ? "text-content-secondary line-through" : "text-content-primary",
         )}
       >
         {item.label}
@@ -97,7 +90,7 @@ export function ChecklistItemList({ items, checked, onToggle, variant }: Checkli
   const remaining = items.length - VISIBLE_COUNT
 
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col">
       {visible.map((item) => (
         <Row key={item.id} item={item} checked={checked.has(item.id)} onToggle={() => onToggle(item.id)} variant="mobile" />
       ))}
@@ -106,12 +99,12 @@ export function ChecklistItemList({ items, checked, onToggle, variant }: Checkli
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-1 flex items-center gap-1 self-start text-[13px] font-medium text-[#861b3b]/70"
+          className="flex min-h-11 items-center gap-1 self-start text-body-sm font-medium text-primary"
         >
           <span>{expanded ? "הצג פחות" : `הצג עוד ${remaining} פריטים`}</span>
           <PhosphorIcon
             icon={CaretDown}
-            size={11}
+            size={16}
             color="currentColor"
             className={cn("shrink-0 transition-transform duration-200", expanded && "rotate-180")}
           />

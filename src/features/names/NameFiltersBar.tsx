@@ -58,7 +58,7 @@ export function NameFiltersBar({ value, onChange, onFilterClick }: NameFiltersBa
       <div
         role="radiogroup"
         aria-label="למי מיועד השם"
-        className="flex shrink-0 items-center gap-1.5 sm:gap-0.5 sm:rounded-full sm:bg-[#f3ede8] sm:p-1"
+        className="flex shrink-0 items-center gap-1.5 sm:gap-0.5 sm:rounded-md sm:bg-surface-muted sm:p-1"
       >
         {GENDER_TABS.map((tab) => {
           const active = value.gender === tab.value
@@ -73,11 +73,11 @@ export function NameFiltersBar({ value, onChange, onFilterClick }: NameFiltersBa
                 set("gender", tab.value)
               }}
               className={cn(
-                "flex h-9 shrink-0 items-center rounded-full px-4 text-body-sm font-semibold transition-colors duration-150",
-                "sm:h-7 sm:px-3 sm:font-medium",
+                "flex h-11 shrink-0 items-center rounded-md border px-3 text-body-sm font-medium transition-colors duration-150",
+                "sm:h-7 sm:rounded-xs sm:border-0",
                 active
-                  ? "bg-[#fce8ed] text-[#861b3b] shadow-[0px_1px_1px_rgba(0,0,0,0.05)]"
-                  : "bg-white text-[#76676a] sm:bg-transparent sm:hover:text-[#861b3b]",
+                  ? "border-tafsheet-pink bg-tafsheet-pink text-primary sm:bg-surface"
+                  : "border-border-strong bg-surface text-content-primary sm:bg-transparent sm:text-content-secondary sm:hover:text-primary",
               )}
             >
               {tab.label}
@@ -86,7 +86,7 @@ export function NameFiltersBar({ value, onChange, onFilterClick }: NameFiltersBa
         })}
       </div>
 
-      <span aria-hidden className="mx-0.5 hidden h-5 w-px shrink-0 bg-[#f0e8e0] sm:block" />
+      <span aria-hidden className="mx-0.5 hidden h-5 w-px shrink-0 bg-tafsheet-border sm:block" />
 
       <div className="flex flex-wrap items-center gap-1.5">
         <MultiFilterDropdown

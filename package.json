@@ -8,7 +8,9 @@
     "build": "vite build && node scripts/verify-assets.mjs && node scripts/verify-social-card.mjs",
     "preview": "vite preview",
     "format": "oxfmt src scripts && tsc --noEmit",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o dist/storybook"
   },
   "dependencies": {
     "@dicebear/collection": "^9.4.2",
@@ -21,12 +23,15 @@
     "recharts": "^2.15.4"
   },
   "devDependencies": {
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/react-vite": "^11.1.2",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
     "oxfmt": "^0.2.0",
+    "storybook": "^11.1.2",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.23.12",
     "typescript": "^5.7.0",

@@ -46,11 +46,13 @@ export function HomeScreen({
           purpose so header + hero + all four cards fit one screen without
           scrolling. */}
       <div className="flex flex-col items-center px-4 pb-1 pt-2 text-center">
-        <img
-          src={assets.heroWordmark}
-          alt="טפשת — המוח בהולד? אנחנו פה לעזור"
-          className="h-[74px] w-[296px] max-w-full object-contain"
-        />
+        <h1>
+          <img
+            src={assets.heroWordmark}
+            alt="טפשת — המוח בהולד? אנחנו פה לעזור"
+            className="h-[74px] w-[296px] max-w-full object-contain"
+          />
+        </h1>
 
         <img
           src={assets.brainMascotCheerful}
@@ -72,10 +74,10 @@ export function HomeScreen({
             // effect below silently never showed up on iPhone.
             onTouchStart={() => {}}
             disabled={!card.onNavigate}
-            className="flex min-h-[168px] flex-col items-center justify-center gap-1 rounded-[28px] border-[0.5px] border-[#d9cbc2] bg-white p-4 text-center shadow-[0px_1px_1px_rgba(0,0,0,0.05)] transition-transform duration-100 active:scale-[0.96] active:bg-[#fff0f2] disabled:active:scale-100 disabled:active:bg-white"
+            className="flex min-h-[168px] flex-col items-center justify-center gap-1 rounded-lg border border-tafsheet-card-border bg-surface p-4 text-center transition-transform duration-100 active:scale-[0.96] active:bg-tafsheet-pink-light disabled:active:scale-100 disabled:active:bg-surface"
           >
             <img src={card.img} alt="" aria-hidden className="mb-1 h-14 w-14 object-contain" />
-            <p className="text-[17px] font-bold leading-[23px] text-[#861b3b]">{card.title}</p>
+            <p className="text-[17px] font-semibold leading-[23px] text-primary">{card.title}</p>
           </button>
         ))}
       </div>
@@ -84,7 +86,7 @@ export function HomeScreen({
         type="button"
         onClick={onNavigateToPersonal}
         onTouchStart={() => {}}
-        className="mt-4 flex h-14 w-full items-center justify-center rounded-full bg-[#861b3b] text-[17px] font-bold text-white transition-transform duration-100 active:scale-[0.98]"
+        className="mt-4 flex h-14 w-full items-center justify-center rounded-md bg-primary text-[17px] font-semibold text-content-inverse transition-transform duration-100 active:scale-[0.98]"
       >
         אזור אישי
       </button>

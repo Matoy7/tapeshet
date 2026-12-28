@@ -11,7 +11,8 @@
  *    category" effect falls out of the data rather than being hardcoded).
  */
 const PINK_LIGHT = "#fff0f2"
-const BURGUNDY = "#861b3b"
+/** Same value as --color-tafsheet-primary in index.css; the ramp needs the raw hex to mix. */
+const BURGUNDY = "#5b0f2a"
 
 function mixHex(from: string, to: string, t: number): string {
   const clamped = Math.max(0, Math.min(1, t))

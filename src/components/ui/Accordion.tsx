@@ -17,7 +17,7 @@ export type AccordionItemProps = {
 /**
  * A single expand/collapse row: tap the header, the content below smoothly
  * grows/shrinks open. Built directly on the app's existing mobile card
- * language (white background, the established `rounded-xl` token, the same
+ * language (white background, the established `rounded-lg` token, the same
  * near-flat shadow already used on NameCard/HomeScreen cards) rather than
  * a new visual style — this is the first place the app needed a genuine
  * accordion, so it's a new component, but not a new *look*.
@@ -35,14 +35,14 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
   const bodyRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border-[0.5px] border-[#d9cbc2] bg-white shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+    <div className="w-full overflow-hidden rounded-lg border border-tafsheet-card-border bg-surface">
       <h3 id={headingId} className="m-0">
         <button
           type="button"
           aria-expanded={open}
           aria-controls={contentId}
           onClick={() => setOpen((v) => !v)}
-          className="flex w-full items-center justify-between gap-3 p-3.5 text-right transition-colors active:bg-[#fef8f3]"
+          className="flex w-full items-center justify-between gap-3 p-3.5 text-start transition-colors active:bg-tafsheet-cream"
         >
           <div className="flex min-w-0 items-center gap-3">
             <span
@@ -54,10 +54,10 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
             >
               {icon}
             </span>
-            <div className="flex min-w-0 flex-col items-start text-right">
-              <span className="text-[17px] font-semibold leading-6 text-[#35252a]">{title}</span>
+            <div className="flex min-w-0 flex-col items-start text-start">
+              <span className="text-[17px] font-semibold leading-6 text-content-primary">{title}</span>
               {subtitle ? (
-                <span className="text-[12px] font-normal leading-[18px] text-[#76676a]">{subtitle}</span>
+                <span className="text-[12px] font-normal leading-[18px] text-content-secondary">{subtitle}</span>
               ) : null}
             </div>
           </div>
@@ -65,7 +65,7 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
           <div className="flex shrink-0 items-center gap-2">
             {badge}
             <span className={cn("shrink-0 transition-transform duration-200", open ? "rotate-180" : "")}>
-              <PhosphorIcon icon={CaretDown} size={16} color="#861b3b" />
+              <PhosphorIcon icon={CaretDown} size={16} />
             </span>
           </div>
         </button>
@@ -79,7 +79,7 @@ export function AccordionItem({ icon, title, subtitle, badge, children, defaultO
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div ref={bodyRef} className="overflow-hidden">
-          <div className="border-t border-[#f0e8e0] px-3.5 pb-3.5 pt-3">{children}</div>
+          <div className="border-t border-tafsheet-border px-3.5 pb-3.5 pt-3">{children}</div>
         </div>
       </div>
     </div>

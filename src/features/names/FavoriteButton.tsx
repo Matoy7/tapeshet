@@ -41,7 +41,7 @@ export function FavoriteButton({ favorited, onToggle, hoverEffect = true }: Favo
         onToggle()
       }}
       className={cn(
-        "group -my-2 -ms-2 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 py-2",
+        "-my-2 -ms-2 inline-flex min-h-11 items-center gap-1.5 rounded-md px-2 py-2",
         "text-label transition-colors duration-150 select-none",
         favorited ? "text-accent" : "text-content-muted",
         hoverEffect &&
@@ -51,8 +51,7 @@ export function FavoriteButton({ favorited, onToggle, hoverEffect = true }: Favo
     >
       <span
         className={cn(
-          "relative inline-flex size-4 shrink-0 items-center justify-center transition-transform duration-200 ease-out",
-          hoverEffect && "[@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-110",
+          "relative inline-flex size-4 shrink-0 items-center justify-center",
           pop && "animate-like-pop",
         )}
       >
